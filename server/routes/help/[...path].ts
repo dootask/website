@@ -1,72 +1,42 @@
-import { readFileSync, existsSync, statSync } from 'node:fs'
-import { join, extname } from 'node:path'
-
-const mimeTypes: Record<string, string> = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css',
-  '.js': 'application/javascript',
-  '.json': 'application/json',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.gif': 'image/gif',
-  '.ico': 'image/x-icon',
-  '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
-}
-
-let _helpDir: string | null = null
-
-function getHelpDir() {
-  if (_helpDir) return _helpDir
-  const candidates = [
-    join(process.cwd(), '.output', 'public', 'help'),
-    join(process.cwd(), 'public', 'help'),
-  ]
-  for (const dir of candidates) {
-    if (existsSync(dir) && statSync(dir).isDirectory()) {
-      _helpDir = dir
-      return dir
-    }
-  }
-  _helpDir = candidates[0]
-  return _helpDir
-}
-
-function serveFile(event: any, filePath: string) {
-  const ext = extname(filePath)
-  const contentType = mimeTypes[ext] || 'application/octet-stream'
-  setHeader(event, 'Content-Type', contentType)
-  if (ext !== '.html') {
-    setHeader(event, 'Cache-Control', 'public, max-age=31536000, immutable')
-  }
-  return readFileSync(filePath)
+// Legacy /help/* → /docs/* permanent 301 redirect
+const legacyPathMap: Record<string, string> = {
+  'basic/quick-start': 'quickstart',
+  'basic/dashboard': 'guide/dashboard',
+  'basic/clander': 'guide/calendar',
+  'basic/Aiass-dootask': 'ai/assistant',
+  'deploy': 'deploy/quickstart',
+  'deploy/offline': 'deploy/offline',
+  'deploy/faq': 'deploy/faq',
+  'changelog': 'changelog',
+  'functions/ai': 'ai/overview',
+  'functions/file/type': 'guide/files',
+  'functions/file/share': 'guide/files',
+  'functions/file/show': 'guide/files',
+  'functions/account/system-setting': 'guide/system-settings',
+  'functions/account/personal-setting': 'guide/account',
+  'functions/account/account-login': 'guide/account',
+  'functions/account/account-register': 'guide/account',
+  'functions/team/member-management': 'guide/team',
+  'functions/approval/submit': 'apps/approve',
+  'functions/approval/approve': 'apps/approve',
+  'functions/approval/process': 'apps/approve',
+  'functions/okr/okr-basic': 'apps/okr',
+  'functions/okr/okr-analysis': 'apps/okr',
 }
 
 export default defineEventHandler((event) => {
-  const path = event.context.params?.path || ''
-  const helpDir = getHelpDir()
+  const docsBase = (useRuntimeConfig(event).public.docsUrl || '/docs').replace(/\/+$/, '')
+  const raw = (event.context.params?.path || '').replace(/^\/+|\/+$/g, '').replace(/\.html$/, '')
 
-  const candidates = [
-    join(helpDir, path),
-    join(helpDir, path + '.html'),
-    join(helpDir, path, 'index.html'),
-  ]
-
-  for (const filePath of candidates) {
-    if (existsSync(filePath) && statSync(filePath).isFile()) {
-      return serveFile(event, filePath)
-    }
+  if (!raw) {
+    return sendRedirect(event, `${docsBase}/`, 301)
   }
 
-  const notFoundPage = join(helpDir, '404.html')
-  if (existsSync(notFoundPage)) {
-    setResponseStatus(event, 404)
-    setHeader(event, 'Content-Type', 'text/html; charset=utf-8')
-    return readFileSync(notFoundPage)
-  }
+  const isEn = raw === 'en' || raw.startsWith('en/')
+  const stripped = isEn ? raw.replace(/^en\/?/, '') : raw
+  const mapped = legacyPathMap[stripped] || ''
+  const localePrefix = isEn ? '/en' : ''
+  const target = mapped ? `${docsBase}${localePrefix}/${mapped}` : `${docsBase}${localePrefix}/`
 
-  setResponseStatus(event, 404)
-  return 'Not Found'
+  return sendRedirect(event, target, 301)
 })

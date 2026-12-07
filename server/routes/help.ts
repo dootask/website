@@ -1,3 +1,4 @@
 export default defineEventHandler((event) => {
-  return sendRedirect(event, '/help/', 301)
+  const docsBase = (useRuntimeConfig(event).public.docsUrl || '/docs').replace(/\/+$/, '')
+  return sendRedirect(event, `${docsBase}/`, 301)
 })
