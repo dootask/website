@@ -1,0 +1,280 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "DooTask",
+  "colors": {
+    "primary": "#52AD36",
+    "light": "#7BC95E",
+    "dark": "#256814"
+  },
+  "favicon": "/images/favicon.ico",
+  "logo": {
+    "light": "/images/logo-light.svg",
+    "dark": "/images/logo-dark.svg",
+    "href": "https://www.dootask.com"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "官网",
+        "href": "https://www.dootask.com"
+      },
+      {
+        "label": "应用商城",
+        "href": "https://appstore.dootask.com"
+      },
+      {
+        "label": "下载",
+        "href": "https://www.dootask.com/download"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/kuaifan/dootask"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "免费体验",
+      "href": "https://demo.dootask.com"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/kuaifan/dootask",
+      "website": "https://www.dootask.com"
+    }
+  },
+  "navigation": {
+    "languages": [
+      {
+        "language": "cn",
+        "default": true,
+        "tabs": [
+          {
+            "tab": "使用指南",
+            "groups": [
+              {
+                "group": "快速开始",
+                "pages": [
+                  "index",
+                  "quickstart",
+                  "clients"
+                ]
+              },
+              {
+                "group": "工作台与项目管理",
+                "pages": [
+                  "guide/dashboard",
+                  "guide/projects",
+                  "guide/tasks",
+                  "guide/calendar"
+                ]
+              },
+              {
+                "group": "沟通与文件协作",
+                "pages": [
+                  "guide/messenger",
+                  "guide/files",
+                  "guide/webdav"
+                ]
+              },
+              {
+                "group": "组织、账号与系统设置",
+                "pages": [
+                  "guide/team",
+                  "guide/account",
+                  "guide/system-settings"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "AI 能力",
+            "groups": [
+              {
+                "group": "AI 工作台",
+                "pages": [
+                  "ai/overview",
+                  "ai/employees",
+                  "ai/assistant",
+                  "ai/documents"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "应用与插件",
+            "groups": [
+              {
+                "group": "应用生态",
+                "pages": [
+                  "apps/appstore",
+                  "apps/approve",
+                  "apps/okr",
+                  "apps/search",
+                  "apps/editors",
+                  "apps/office-tools"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "部署与运维",
+            "groups": [
+              {
+                "group": "私有化部署",
+                "pages": [
+                  "deploy/quickstart",
+                  "deploy/offline",
+                  "deploy/upgrade",
+                  "deploy/license",
+                  "deploy/integrations",
+                  "deploy/faq"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "开发者",
+            "groups": [
+              {
+                "group": "扩展与集成",
+                "pages": [
+                  "developers/microapps",
+                  "developers/sdk",
+                  "developers/cli",
+                  "developers/api"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "更新日志",
+            "groups": [
+              {
+                "group": "版本历史",
+                "pages": [
+                  "changelog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "en",
+        "tabs": [
+          {
+            "tab": "User Guide",
+            "groups": [
+              {
+                "group": "Getting Started",
+                "pages": [
+                  "en/index",
+                  "en/quickstart",
+                  "en/clients"
+                ]
+              },
+              {
+                "group": "Workspace & Projects",
+                "pages": [
+                  "en/guide/dashboard",
+                  "en/guide/projects",
+                  "en/guide/tasks",
+                  "en/guide/calendar"
+                ]
+              },
+              {
+                "group": "Chat & File Collaboration",
+                "pages": [
+                  "en/guide/messenger",
+                  "en/guide/files",
+                  "en/guide/webdav"
+                ]
+              },
+              {
+                "group": "Organization & Settings",
+                "pages": [
+                  "en/guide/team",
+                  "en/guide/account",
+                  "en/guide/system-settings"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "AI Capabilities",
+            "groups": [
+              {
+                "group": "AI Workspace",
+                "pages": [
+                  "en/ai/overview",
+                  "en/ai/employees",
+                  "en/ai/assistant",
+                  "en/ai/documents"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Apps & Plugins",
+            "groups": [
+              {
+                "group": "App Ecosystem",
+                "pages": [
+                  "en/apps/appstore",
+                  "en/apps/approve",
+                  "en/apps/okr",
+                  "en/apps/search",
+                  "en/apps/editors",
+                  "en/apps/office-tools"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Self-Hosting",
+            "groups": [
+              {
+                "group": "Deployment & Ops",
+                "pages": [
+                  "en/deploy/quickstart",
+                  "en/deploy/offline",
+                  "en/deploy/upgrade",
+                  "en/deploy/license",
+                  "en/deploy/integrations",
+                  "en/deploy/faq"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Developers",
+            "groups": [
+              {
+                "group": "Extensibility",
+                "pages": [
+                  "en/developers/microapps",
+                  "en/developers/sdk",
+                  "en/developers/cli",
+                  "en/developers/api"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Release History",
+                "pages": [
+                  "en/changelog"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

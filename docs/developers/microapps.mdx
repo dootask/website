@@ -1,0 +1,46 @@
+---
+title: "微应用开发指南"
+description: "基于应用商店 0.8.0 与窗口协议 v2 开发、打包并发布 DooTask 扩展应用。"
+---
+
+DooTask 应用商店支持将任意 Web 应用或容器服务无缝集成为工作台微应用，具备原生的窗口管理、主题语言同步、菜单角标与细粒度权限令牌体系。
+
+## 标准目录结构
+
+```text
+my-dootask-app/
+├── config.yml           # 应用元数据、菜单项、窗口模式与服务权限声明
+├── docker-compose.yml   # 容器编排配置
+├── nginx.conf           # 可选：自定义反向代理规则
+├── logo.png             # 应用图标
+├── ai-kb/               # 可选：随应用提供的产品 RAG 知识库 chunk
+└── README.md            # 说明文档（支持多语言）
+```
+
+## 核心配置示例（`config.yml`）
+
+```yaml
+id: my-enterprise-app
+version: "1.0.0"
+name:
+  zh: 企业工单系统
+  en: Ticket Center
+min_dootask_version: "1.11.0"
+menu_items:
+  - key: home
+    title:
+      zh: 工单中心
+      en: Tickets
+    path: /
+    mode: drawer
+    width: 720
+service_permissions:
+  - "project:read"
+  - "task:write"
+```
+
+## 窗口协议 v2 与鉴权要点
+
+- **窗口展示模式**：支持整页（`page`）、自定义宽度右侧抽屉（`drawer`，如 `500 / 600 / 720 / 800`）以及桌面端独立窗口；移动端自动适配顶部刘海与底部安全区。
+- **应用令牌与后台服务令牌**：前端通过宿主注入的 Bearer 应用令牌调用接口；无用户会话的后台定时同步或 Webhook 场景可通过 `service_permissions` 与 `api/apps/service_token` 申请受控后台服务令牌。
+- **安装方式**：支持在应用商店后台通过上传 `.zip / .tar.gz` 本地包、填写下载 URL 或 GitHub 仓库地址一键安装。

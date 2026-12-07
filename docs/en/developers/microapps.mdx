@@ -1,0 +1,30 @@
+---
+title: "Microapp Development"
+description: "Build, configure, and package custom DooTask microapps using App Store 0.8.0 and Window Protocol v2."
+---
+
+Package any web app or Docker service into a native DooTask extension with `config.yml`, `docker-compose.yml`, optional `nginx.conf`, `logo.png`, and optional `ai-kb/` chunks.
+
+```yaml
+id: my-enterprise-app
+version: "1.0.0"
+name:
+  zh: 企业工单系统
+  en: Ticket Center
+min_dootask_version: "1.11.0"
+menu_items:
+  - key: home
+    title:
+      zh: 工单中心
+      en: Tickets
+    path: /
+    mode: drawer
+    width: 720
+service_permissions:
+  - "project:read"
+  - "task:write"
+```
+
+- Supports full-page, custom-width drawers (`500 / 600 / 720 / 800`), and detached desktop windows.
+- Authenticate user requests via host-injected Bearer App Tokens and background jobs via `api/apps/service_token`.
+- Install via `.zip / .tar.gz` upload, direct URL, or GitHub repository URL.

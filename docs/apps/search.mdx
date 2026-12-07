@@ -1,0 +1,18 @@
+---
+title: "智能语义搜索（Manticore Search）"
+description: "基于 Manticore Search 与 Auto Embeddings 自动向量嵌入的毫秒级全站语义与全文检索。"
+---
+
+DooTask 全局搜索已全面升级为 **Manticore Search（v29.9+）**，结合 **Auto Embeddings** 自动向量检索与 AI 问答入口，即使记不清准确措辞也能按意思秒速找回资料。
+
+<Frame caption="全局搜索实机界面（Ctrl + F）：支持全部、任务、项目、消息、联系人与文件分类检索，顶部按 Tab 键直达 AI 语义搜索">
+  <img className="block dark:hidden" src="/images/app-search.png" alt="DooTask Global AI Semantic Search" />
+  <img className="hidden dark:block" src="/images/app-search-dark.png" alt="DooTask Global AI Semantic Search" />
+</Frame>
+
+## 核心特性
+
+- **语义 + 全文混合检索**：同时理解字面关键词与语义相关性，毫秒级检索聊天记录、项目与任务、成员以及云盘文档（含 Word / PDF / Markdown 等正文内容）。
+- **一键切换 AI 语义整理**：在任意页面按 `Ctrl + F`（macOS 为 `Cmd + K` / 点击搜索栏）输入关键词，按 `Tab` 键即可切换为 **AI 搜索**，由 AI 跨任务、消息与文件帮你归纳出结构化答案。
+- **增量自动同步**：内容新增或更新时在后台异步保持向量索引同步，不阻塞日常业务操作。
+- **可视化索引监控**：管理员可在「搜索状态」仪表盘直观查看各类数据的索引覆盖率、同步进度与一键重灌状态。

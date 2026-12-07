@@ -1,0 +1,22 @@
+---
+title: "Deployment & Ops FAQ"
+description: "Quick fixes for file permissions, HTTPS proxy headers, WebSockets, and support channels."
+---
+
+<AccordionGroup>
+  <Accordion title="403 Forbidden on static assets, upload errors, or AI knowledge base read issues?">
+    Run the built-in non-destructive permission repair script from the DooTask root directory:
+    ```bash
+    sudo ./cmd permission
+    ```
+  </Accordion>
+  <Accordion title="Mixed content or http:// links behind an HTTPS reverse proxy?">
+    Ensure your proxy forwards `X-Forwarded-Proto $scheme` and `Host`, verify `.env`, and run `./cmd php restart`.
+  </Accordion>
+  <Accordion title="Messages require a page refresh to appear?">
+    Verify that your reverse proxy and firewall allow WebSocket upgrade headers (`Upgrade` and `Connection "upgrade"`).
+  </Accordion>
+  <Accordion title="Where can I get community or enterprise support?">
+    Open an issue on [GitHub Issues](https://github.com/kuaifan/dootask/issues) or email `service@hitosea.com`.
+  </Accordion>
+</AccordionGroup>

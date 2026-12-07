@@ -1,0 +1,38 @@
+---
+title: "开放 API 与鉴权"
+description: "了解 DooTask HTTP 接口规范、响应结构与个人访问令牌鉴权方式。"
+---
+
+DooTask 提供完整的 HTTP API，便于企业将现有 ERP、CRM、OA、HR 或内部 CI/CD 系统与工作台打通。
+
+## 鉴权方式
+
+推荐使用在 **个人设置 → 访问令牌** 中生成的 **个人访问令牌（PAT）**，通过 HTTP 请求头传递：
+
+```bash
+curl -X GET "https://your-dootask.example.com/api/project/lists" \
+  -H "Authorization: Bearer <YOUR_PERSONAL_ACCESS_TOKEN>"
+```
+
+微应用后台无用户会话任务可使用应用商店签发的 **后台服务令牌**（`api/apps/service_token`）。
+
+## 统一响应结构
+
+所有 API 统一返回以下 JSON 结构：
+
+```json
+{
+  "ret": 1,
+  "msg": "success",
+  "data": {
+    "lists": []
+  }
+}
+```
+
+- `ret === 1` 表示业务请求成功；
+- `ret !== 1` 表示业务校验失败或权限不足，具体原因见 `msg` 字段。
+
+## 在线接口参考
+
+每个 DooTask 实例均随服务端提供完整的接口对照说明；您也可以直接访问演示环境的 [在线 API 文档](https://demo.dootask.com/docs/index.html) 浏览全部接口参数与响应示例。

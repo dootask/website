@@ -1,0 +1,23 @@
+---
+title: "Upgrades & Backups"
+description: "Upgrade safely from the browser or CLI and back up critical workspace data."
+---
+
+## Browser One-Click Upgrade (v1.9.59+)
+
+Administrators can upgrade directly from **Avatar Menu → System Update**:
+1. Re-enter your admin password to confirm;
+2. The updater automatically backs up the database first and safely aborts if uncommitted local modifications are detected;
+3. Follow live progress and logs in real time.
+
+## CLI Upgrade
+
+```bash
+sudo ./cmd update
+```
+
+## Recommended Backup Scope
+
+1. **MariaDB database** (mandatory — all projects, tasks, chats, users, and settings);
+2. **`public/uploads/`** (all drive, chat, and task attachments; `tmp` can be excluded);
+3. **`docker/appstore/config/`** (installed App Store plugin configurations).

@@ -1,0 +1,56 @@
+---
+title: "快速部署（一键安装 / Docker）"
+description: "5 分钟在企业自有 Linux / macOS 服务器上私有化部署 DooTask。"
+---
+
+DooTask 基于 Docker 容器编排（Laravel 13 / PHP 8.4 / Swoole + Vue 3），提供**一行命令一键安装脚本**与源码部署两种标准方式。
+
+## 环境要求
+
+- **操作系统**：Linux（Ubuntu / Debian / CentOS / Rocky 等）或 macOS
+- **硬件建议**：2 核 4G 内存起步；如需同时运行 OnlyOffice、Manticore 语义搜索等插件，建议 4 核 8G 以上
+- **依赖软件**：Docker `20.10+` 与 Docker Compose `v2.0+`
+
+## 方式一：一键安装脚本（推荐）
+
+执行官方双语安装脚本，按交互提示完成端口设置与初始化（支持中文与英文 CLI 提示）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kuaifan/dootask/pro/bin/install | bash
+```
+
+<Note>
+  脚本会自动检测 Docker 环境、拉取最新稳定版本并完成数据库初始化。重复运行同一脚本也可执行安全升级。
+</Note>
+
+## 方式二：源码克隆部署
+
+<Steps>
+  <Step title="克隆主程序仓库">
+    ```bash
+    git clone --depth=1 https://github.com/kuaifan/dootask.git
+    cd dootask
+    ```
+  </Step>
+  <Step title="执行首次安装">
+    ```bash
+    sudo ./cmd install
+    ```
+    如需指定访问端口（默认 `2222`）：
+    ```bash
+    sudo ./cmd install --port 8080
+    ```
+  </Step>
+  <Step title="访问工作台">
+    安装完成后终端会输出默认管理员账号与密码。打开 `http://<服务器IP>:<端口>` 登录，建议立即修改默认密码并在 **系统设置** 中配置域名与 HTTPS。
+  </Step>
+</Steps>
+
+## 常用运维命令
+
+| 命令 | 说明 |
+| --- | --- |
+| `./cmd start` / `./cmd stop` | 启动或停止所有容器服务 |
+| `./cmd restart` | 重启服务 |
+| `./cmd php restart` | 配置或路由变更后重启 PHP/Swoole 服务 |
+| `sudo ./cmd permission` | 一键修复项目静态文件、上传目录与 AI 知识库权限 |

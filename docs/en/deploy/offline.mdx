@@ -1,0 +1,21 @@
+---
+title: "Offline & Air-Gapped Deployment"
+description: "Deploy DooTask inside isolated enterprise intranets with zero public internet access."
+---
+
+<Steps>
+  <Step title="Export images on an online staging machine">
+    Clone DooTask, run `docker compose pull`, and export all images (plus any required plugins like OnlyOffice or Manticore):
+    ```bash
+    docker save -o dootask-images.tar $(docker compose config --images)
+    ```
+  </Step>
+  <Step title="Transfer and load on the intranet host">
+    ```bash
+    docker load -i dootask-images.tar
+    ```
+  </Step>
+  <Step title="Install and activate offline license">
+    Run `sudo ./cmd install`, open **System Settings → License → Offline License**, share your server hardware fingerprint (SN / MAC) with our advisors, and import the issued offline license file.
+  </Step>
+</Steps>

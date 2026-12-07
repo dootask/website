@@ -1,0 +1,38 @@
+---
+title: "Quick Deployment (Installer / Docker)"
+description: "Deploy DooTask privately on your own Linux or macOS server in 5 minutes."
+---
+
+DooTask runs on Docker Compose (Laravel 13 / PHP 8.4 / Swoole + Vue 3).
+
+## Prerequisites
+
+- **OS**: Linux (Ubuntu, Debian, CentOS, Rocky, etc.) or macOS
+- **Specs**: Minimum 2 vCPU / 4 GB RAM (4 vCPU / 8 GB+ recommended when running OnlyOffice & Manticore Search)
+- **Software**: Docker `20.10+` & Docker Compose `v2.0+`
+
+## Option 1: One-Line Installer (Recommended)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kuaifan/dootask/pro/bin/install | bash
+```
+
+The bilingual CLI installer checks Docker, pulls the latest stable build, and initializes the database automatically. Re-running it also performs safe upgrades.
+
+## Option 2: Clone & Install
+
+```bash
+git clone --depth=1 https://github.com/kuaifan/dootask.git
+cd dootask
+sudo ./cmd install
+```
+
+Access your workspace at `http://<SERVER_IP>:2222` (or your custom `--port`).
+
+## Common Operations
+
+| Command | Action |
+| --- | --- |
+| `./cmd start` / `./cmd stop` / `./cmd restart` | Control all services |
+| `./cmd php restart` | Reload Swoole/PHP after config or route updates |
+| `sudo ./cmd permission` | Repair static, upload, and AI knowledge-base permissions |

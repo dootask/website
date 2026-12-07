@@ -1,0 +1,23 @@
+---
+title: "Open API & Authentication"
+description: "Authenticate HTTP API requests with Personal Access Tokens and understand DooTask's response envelope."
+---
+
+Authenticate API requests using a **Personal Access Token (PAT)** created under **Personal Settings → Access Tokens**:
+
+```bash
+curl -X GET "https://your-dootask.example.com/api/project/lists" \
+  -H "Authorization: Bearer <YOUR_PERSONAL_ACCESS_TOKEN>"
+```
+
+All endpoints return a consistent JSON envelope:
+
+```json
+{
+  "ret": 1,
+  "msg": "success",
+  "data": {}
+}
+```
+
+Explore interactive endpoint definitions directly on the [Demo API Reference](https://demo.dootask.com/docs/index.html).

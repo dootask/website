@@ -1,0 +1,47 @@
+---
+title: "doo CLI 与 AI Agent 集成"
+description: "通过 doo 命令行工具与结构化信封协议，让自动化脚本与 AI Agent 高效操作 DooTask。"
+---
+
+`doo` 是随 `@dootask/tools` 3.x 提供的官方命令行工具，既可用于日常终端效率操作，更是专为 **AI Agent 自动化调用** 设计的结构化交互接口。
+
+## 安装与登录
+
+```bash
+npm install -g @dootask/tools
+doo auth login --server https://your-dootask.example.com --token <YOUR_PAT>
+```
+
+> 个人访问令牌（PAT）可在 DooTask 的 **个人设置 → 访问令牌** 中生成。
+
+## 面向 AI Agent 的输出规范
+
+`doo` 默认返回机器可读的结构化 JSON 信封，包含清晰的状态码、错误码、`needs_confirm` 确认标记与 `doo meta` 命令元数据自省：
+
+```bash
+# 查看命令结构与参数自省清单
+doo meta
+
+# 查询项目与任务
+doo project list
+doo task list --project 42 --status open
+```
+
+## 深度文件读写与 OnlyOffice 原地协同
+
+最新版 `doo` CLI 完整支持全格式文档的深度读写、无损修补、版本回滚与实时 OnlyOffice 协同指令：
+
+```bash
+# 1. 读取文件结构大纲与指定章节
+doo file outline --id 891
+doo file read --id 891 --section 2
+
+# 2. 按草稿修补、整篇写入或一键回滚到历史版本
+doo file patch --id 891 --patch ./changes.json
+doo file rollback --id 891 --version 11
+
+# 3. 与当前打开的编辑器及 OnlyOffice 10.0 原地交互
+doo page context
+doo page apply-draft --mode diff --file ./draft.html
+doo page office-exec ppt_generate_deck --theme emerald_dark --slides ./deck.json
+```

@@ -1,0 +1,18 @@
+---
+title: "Semantic Search (Manticore Search)"
+description: "Millisecond workspace-wide hybrid semantic and full-text search powered by Manticore Search and Auto Embeddings."
+---
+
+DooTask's global search engine runs on **Manticore Search (`v29.9+`)** with **Auto Embeddings**, allowing teams to retrieve chats, tasks, people, and document contents by meaning rather than exact wording.
+
+<Frame caption="Real Global Search modal (Ctrl + F): filter across All, Tasks, Projects, Messages, People, and Files, or press Tab for AI Search">
+  <img className="block dark:hidden" src="/images/en/app-search.png" alt="DooTask Global AI Semantic Search" />
+  <img className="hidden dark:block" src="/images/en/app-search-dark.png" alt="DooTask Global AI Semantic Search" />
+</Frame>
+
+## Key Capabilities
+
+- **Hybrid Vector + Full-Text Search**: Matches both exact keywords and semantic intent across chats, tasks, and full document bodies (Word, PDF, Markdown).
+- **One-Key AI Search (`Tab`)**: Press `Ctrl + F` anywhere, type a question, and press `Tab` to have AI synthesize an answer across matching tasks, messages, and files.
+- **Incremental Background Sync**: Automatically keeps vector indices updated as new content arrives without impacting workspace latency.
+- **Visual Index Dashboard**: Admins monitor index coverage and trigger re-indexing directly from the Search Status panel.

@@ -1,0 +1,23 @@
+---
+title: "WebDAV Drive Mounting"
+description: "Mount your DooTask Cloud Drive directly in macOS Finder or Windows File Explorer."
+---
+
+With **WebDAV** enabled, teammates can browse and edit **My Files** and **Shared Files** natively from macOS Finder, Windows File Explorer, or any WebDAV client.
+
+## Setup Steps
+
+<Steps>
+  <Step title="Enable WebDAV (Admin)">
+    Go to **System Settings → Files / WebDAV**, enable the service, and define allowed users or departments.
+  </Step>
+  <Step title="Create a Device App Password">
+    Open **Personal Settings → WebDAV** and create a dedicated app password for each device. You will receive your server URL, username, and one-time password.
+  </Step>
+  <Step title="Connect from Desktop">
+    - **macOS Finder**: Press `Cmd + K` (Go → Connect to Server), enter the WebDAV URL, and authenticate with your app password.
+    - **Windows Explorer**: Choose **Map network drive**, enter the HTTPS WebDAV URL, check "Connect using different credentials", and sign in.
+  </Step>
+</Steps>
+
+Revoke any individual device password anytime without affecting your main login or other devices.

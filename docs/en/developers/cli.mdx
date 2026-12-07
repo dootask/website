@@ -1,0 +1,22 @@
+---
+title: "doo CLI & AI Agent Integration"
+description: "Automate projects, deep document editing, and in-place OnlyOffice commands with doo CLI."
+---
+
+```bash
+npm install -g @dootask/tools
+doo auth login --server https://your-dootask.example.com --token <YOUR_PAT>
+```
+
+`doo` outputs structured JSON envelopes (`ok`, error codes, exit codes, `needs_confirm`, and `doo meta` introspection) tailored for AI Agents and CI scripts:
+
+```bash
+doo meta
+doo file outline --id 891
+doo file read --id 891 --section 2
+doo file patch --id 891 --patch ./changes.json
+doo file rollback --id 891 --version 11
+doo page context
+doo page apply-draft --mode diff --file ./draft.html
+doo page office-exec ppt_generate_deck --theme emerald_dark --slides ./deck.json
+```

@@ -1,0 +1,40 @@
+---
+title: "企业集成（LDAP / 邮件 / DooPush / 反向代理）"
+description: "配置 Active Directory / LDAP 统一认证、邮件通知、全厂商 App 推送与 HTTPS 反向代理。"
+---
+
+## LDAP / Active Directory 统一认证
+
+在 **应用 → LDAP** 中配置企业目录服务器地址、Base DN、绑定账号与属性映射：
+- 完美兼容 Windows Active Directory 与 OpenLDAP；
+- 支持非邮箱形式的工号 / 用户名直接登录；
+- 成员首次使用域账号登录时自动同步创建工作台账号，离职禁用域账号后同步失效。
+
+## 邮件通知（SMTP）
+
+在 **应用 → 邮件通知** 中填写企业邮箱 SMTP 服务器与凭据后，系统可在以下场景自动发送邮件提醒：
+- 未读重要聊天消息与任务指派提醒；
+- 账号注册验证与密码找回。
+
+## App 推送（DooPush）
+
+从 **v1.10.12** 起，DooTask 移除旧版友盟推送，全面升级为自研 **DooPush** 通道（接入小米、OPPO、vivo、荣耀、魅族与苹果 APNs）：
+- 进入 **系统设置 → App 推送**，支持「**系统配置 / 自定义 / 关闭**」三档模式；
+- 默认的「系统配置」无需申请任何第三方厂商开发者账号即可开箱使用，App 在后台也能及时收到通知。
+
+## HTTPS 反向代理（Nginx）
+
+生产环境建议在最外层通过 Nginx / Caddy 配置 HTTPS 证书并转发 WebSocket 连接：
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:2222;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+```

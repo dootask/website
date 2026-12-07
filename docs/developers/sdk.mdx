@@ -1,0 +1,62 @@
+---
+title: "@dootask/tools SDK（v3.x）"
+description: "使用官方 @dootask/tools 3.x SDK 实现微应用与 DooTask 宿主之间的原生交互。"
+---
+
+`@dootask/tools` 是 DooTask 官方前端微应用桥接 SDK（最新 `v3.3.0`），帮助您的应用在样式、主题、导航与弹窗上与主程序保持 100% 原生一致。
+
+## 安装
+
+```bash
+npm install @dootask/tools
+```
+
+## 核心能力示例
+
+### 1. 原生轻提示与弹窗（支持复选框与输入框）
+
+```ts
+import { dialog, toast } from '@dootask/tools'
+
+// 轻提示（自动采用主程序样式与深浅色）
+toast.success('保存成功')
+
+// 带危险按钮与复选框的确认弹窗
+const { confirmed, checked } = await dialog.confirmCheck({
+  title: '归档项目',
+  message: '归档后项目将移入只读历史区。',
+  checkboxLabel: '同时归档项目关联文件',
+  okType: 'danger',
+})
+
+// 原生输入框弹窗
+const name = await dialog.input({
+  title: '重命名分组',
+  placeholder: '请输入新名称',
+})
+```
+
+### 2. 返回拦截与胶囊避让
+
+```ts
+import { onNativeBack, setCapsulePosition, openUserCard } from '@dootask/tools'
+
+// 区分桌面端 Esc 与移动端侧滑返回，优先关闭内部抽屉
+onNativeBack(({ source }) => {
+  if (hasOpenDrawer()) {
+    closeTopDrawer()
+    return true // 拦截默认关闭
+  }
+  return false
+})
+
+// 沉浸式页面临时调整右上角胶囊位置（传 null 恢复默认）
+await setCapsulePosition({ top: 12, right: 16 })
+
+// 打开主程序成员资料卡
+await openUserCard(userId)
+```
+
+<Tip>
+  如需兼容旧版主程序，可在调用新接口前先使用 `isSupported('openUserCard')` 做能力探测。
+</Tip>

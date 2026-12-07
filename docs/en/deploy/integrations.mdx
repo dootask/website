@@ -1,0 +1,9 @@
+---
+title: "Enterprise Integrations (LDAP / SMTP / DooPush / Proxy)"
+description: "Integrate Active Directory, corporate email, multi-vendor mobile push notifications, and HTTPS reverse proxies."
+---
+
+- **LDAP / Active Directory**: Configure directory sync under **Apps → LDAP**. Supports non-email usernames and automatic account provisioning on first login.
+- **SMTP Email**: Configure outbound SMTP under **Apps → Email** for unread alerts, verification codes, and password resets.
+- **Mobile Push (DooPush)**: Under **System Settings → App Push**, choose **System Default**, **Custom**, or **Off**. System Default delivers background alerts across Apple APNs, Xiaomi, OPPO, vivo, Honor, and Meizu with zero third-party app registrations.
+- **HTTPS Reverse Proxy**: Forward `Upgrade`, `Connection "upgrade"`, `Host`, and `X-Forwarded-Proto $scheme` headers so WebSockets and HTTPS URLs work seamlessly.

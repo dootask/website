@@ -1,0 +1,36 @@
+---
+title: "内网离线部署"
+description: "在完全无法访问公网的企业内网、政企专网环境中部署 DooTask。"
+---
+
+针对政企专网、涉密研发内网等无公网环境，DooTask 支持全套离线镜像打包与离线授权部署。
+
+## 部署流程
+
+<Steps>
+  <Step title="在有网机器准备源码与容器镜像">
+    1. 克隆 DooTask 代码包并执行 `docker compose pull` 拉取全部所需镜像；
+    2. 使用 `docker save` 将镜像导出为 `.tar.gz` 归档包：
+    ```bash
+    docker save -o dootask-images.tar $(docker compose config --images)
+    ```
+    3. 如需内网使用 OnlyOffice、Draw.io、Manticore 搜索等插件，可在同一环境一并导出对应插件镜像。
+  </Step>
+  <Step title="拷贝至内网服务器并导入镜像">
+    将源码目录与 `dootask-images.tar` 拷贝至内网目标服务器，然后加载镜像：
+    ```bash
+    docker load -i dootask-images.tar
+    ```
+  </Step>
+  <Step title="执行安装并导入离线授权">
+    ```bash
+    cd dootask
+    sudo ./cmd install
+    ```
+    系统启动后，使用管理员账号登录，进入 **系统设置 → 授权管理 → 离线授权**，获取当前服务器的硬件指纹（SN / MAC），联系官方顾问签发离线 License 文件并导入即可永久离线使用。
+  </Step>
+</Steps>
+
+<Tip>
+  如需官方直接协助准备整套内网离线交付包与上门/远程部署，可通过官网「联系顾问」获取企业交付支持。
+</Tip>

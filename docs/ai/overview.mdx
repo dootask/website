@@ -1,0 +1,36 @@
+---
+title: "AI 工作台全景"
+description: "了解 DooTask 的 AI 员工、AI 助手、全格式 AI 文档协同与多模型接入体系。"
+---
+
+DooTask 将 AI 深度嵌入日常项目管理、即时通讯与全格式文档编辑中，通过 **AI 中心** 统一管理模型、员工与权限。
+
+<CardGroup cols={3}>
+  <Card title="专属 AI 员工" icon="robot" href="/ai/employees">
+    按岗位配置角色、长期记忆与三档权限，支持任务委派与定时主动触达。
+  </Card>
+  <Card title="全格式 AI 文档协同" icon="file-pen" href="/ai/documents">
+    覆盖 6 大编辑器，富文本红绿 Diff 审阅、OnlyOffice 原地改稿与主题 PPT 生成。
+  </Card>
+  <Card title="随叫随到的 AI 助手" icon="sparkles" href="/ai/assistant">
+    全局浮窗呼出，内置产品知识库与结构化结果卡片，一键跳转或采纳任务。
+  </Card>
+</CardGroup>
+
+## 模型接入与 Doo AI
+
+<Frame caption="AI 中心 · 模型来源：统一管理即用型 Doo AI、云端大模型与内网 Ollama 私有模型">
+  <img className="block dark:hidden" src="/images/story-models.png" alt="DooTask AI Models" />
+  <img className="hidden dark:block" src="/images/story-models-dark.png" alt="DooTask AI Models" />
+</Frame>
+
+在 **应用 → AI 中心 → 模型来源** 中，管理员可灵活配置以下模型服务：
+- **官方 Doo AI 服务**：免繁琐申请即开即用，下拉列表默认置顶分组；支持查看实时额度分区，并支持后台无人值守自动同步最新模型列表。
+- **主流云端大模型**：支持接入 OpenAI、Claude、DeepSeek、Gemini、通义千问、智谱等 OpenAI/Anthropic 兼容接口，并支持自定义服务地址。
+- **企业私有部署模型**：支持接入 Ollama / vLLM 等内网自托管模型，满足高安全合规场景。
+
+## 模型管控与思考深度
+
+- **思考深度设置**：管理员可按模型配置默认思考深度，平衡响应速度与推理质量。
+- **模型可见性隐藏**：支持对普通成员隐藏指定模型，保持选择列表整洁；若某成员正在使用的模型被隐藏，系统会自动平滑切换至可用模型。
+- **后台功能专用模型**：支持单独指定翻译、摘要、语义搜索嵌入等后台自动化任务所使用的模型。

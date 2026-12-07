@@ -1,0 +1,32 @@
+---
+title: "常见部署与运维 FAQ"
+description: "快速排查静态资源 403、权限异常、WebSocket 断连、推送与知识库读取问题。"
+---
+
+<AccordionGroup>
+  <Accordion title="静态文件返回 403、上传失败或 AI 知识库无法读取怎么办？">
+    这通常是宿主机目录权限或属主异常导致。在 DooTask 根目录执行内置权限修复命令即可无损恢复：
+    ```bash
+    sudo ./cmd permission
+    ```
+    该命令会修复根目录、缓存、存储、上传目录以及 AI 知识库的读写权限，不会删除任何业务数据。
+  </Accordion>
+
+  <Accordion title="通过反向代理启用 HTTPS 后，部分资源提示混合内容或回调地址变成 http？">
+    请确认外层 Nginx / 负载均衡已正确透传 `X-Forwarded-Proto $scheme` 与 `Host` 请求头，并确保 `.env` 中的站点地址配置一致，修改配置后执行 `./cmd php restart`。
+  </Accordion>
+
+  <Accordion title="为什么消息列表收不到实时推送，需要刷新页面才显示？">
+    请检查反向代理是否放行了 WebSocket 协议升级头（`Upgrade` 与 `Connection "upgrade"`），以及防火墙或 CDN 是否拦截了长连接。
+  </Accordion>
+
+  <Accordion title="如何修改默认端口或迁移到新服务器？">
+    修改 `.env` 中的 `APP_PORT` 后执行 `./cmd restart` 即可更换端口；迁移服务器时完整备份数据库与 `public/uploads`、`docker/appstore/config`，在新机还原后重新运行 `./cmd start`。
+  </Accordion>
+
+  <Accordion title="哪里可以获取更多社区帮助或企业级技术支持？">
+    - 开源问题反馈：[GitHub Issues](https://github.com/kuaifan/dootask/issues)
+    - 社区交流 QQ 群：`546574618`
+    - 企业技术支持：邮箱 `service@hitosea.com` 或微信扫码联系专属顾问
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,29 @@
+---
+title: "@dootask/tools SDK (v3.x)"
+description: "Integrate microapps with native DooTask dialogs, toasts, back navigation, and user cards."
+---
+
+```bash
+npm install @dootask/tools
+```
+
+```ts
+import { dialog, toast, onNativeBack, openUserCard } from '@dootask/tools'
+
+toast.success('Saved')
+
+const { confirmed, checked } = await dialog.confirmCheck({
+  title: 'Archive Project',
+  message: 'This moves the project to read-only archive.',
+  checkboxLabel: 'Also archive linked drive files',
+  okType: 'danger',
+})
+
+onNativeBack(({ source }) => {
+  if (hasOpenDrawer()) {
+    closeTopDrawer()
+    return true
+  }
+  return false
+})
+```
