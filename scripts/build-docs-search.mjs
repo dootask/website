@@ -1,7 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const ROOT = '/home/coder/workspaces/dootask-website'
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(__dirname, '..')
 const DOCS_DIR = path.join(ROOT, 'docs')
 const OUT_FILE = path.join(DOCS_DIR, 'search-index.js')
 
