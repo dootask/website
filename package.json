@@ -1,47 +1,36 @@
 {
-  "name": "nuxt-app",
+  "name": "dootask-website",
   "version": "1.0.6",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "npm run build:help && nuxt build",
-    "build:nuxt": "nuxt build",
-    "build:help": "npm --prefix help install && npm --prefix help run docs:build && rm -rf public/help && cp -r help/docs/.vitepress/dist public/help",
+    "build": "npm run kb:sync && nuxt build",
+    "kb:sync": "node scripts/build-ai-kb.mjs && node scripts/build-docs-search.mjs",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "generate-playwright": "ENABLE_PLAYWRIGHT=true nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "format": "prettier --write .",
-    "lint": "eslint ."
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write ."
   },
   "dependencies": {
-    "@nuxt/content": "^2.13.4",
-    "@nuxt/types": "^2.18.1",
     "@nuxtjs/i18n": "^9.1.1",
-    "@nuxtjs/markdownit": "^2.0.0",
     "@nuxtjs/seo": "^2.1.1",
-    "@pinia/nuxt": "^0.9.0",
-    "axios": "^1.7.9",
-    "highlight.js": "^11.11.1",
-    "markdown-it": "^14.1.0",
+    "@tailwindcss/vite": "^4.1.4",
+    "lucide-vue-next": "^0.511.0",
     "marked": "^15.0.6",
-    "normalize.css": "^8.0.1",
     "nuxt": "^3.15.0",
     "nuxt-gtag": "^3.0.2",
-    "pinia": "^2.3.0",
-    "qs": "^6.13.1",
+    "tailwindcss": "^4.1.4",
     "typescript": "^5.7.3",
     "vue": "^3.5.13",
-    "vue-markdown": "^2.2.4",
-    "vue-router": "latest",
-    "vue3-markdown-it": "^1.0.10"
+    "vue-router": "^4.5.0"
   },
   "devDependencies": {
     "@nuxt/eslint": "^0.7.5",
     "eslint": "^9.18.0",
-    "playwright": "^1.52.0",
     "prettier": "^3.4.2",
-    "sass": "^1.83.4"
+    "vue-tsc": "^2.2.8"
   }
 }

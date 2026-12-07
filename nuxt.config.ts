@@ -1,115 +1,135 @@
-//nuxt.config.ts
-// https://nuxt.com/docs/api/configuration/nuxt-config
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   ssr: true,
+  compatibilityDate: '2025-05-01',
+  devtools: { enabled: false },
+
+  devServer: {
+    host: '0.0.0.0',
+  },
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
+
+  css: ['~/assets/css/main.css'],
+
   components: [
     {
       path: '~/components',
       pathPrefix: false,
     },
   ],
-  compatibilityDate: '2024-11-01',
-  devtools: { enabled: true },
-  devServer: {
-    host: '0.0.0.0',
-  },
-  nitro: {
-    plugins: ['~/server/plugins/playwright.server.ts'],
-  },
-  css: ['~/assets/scss/theme.scss'],
-  app: {
-    head: {
-      title: 'DooTask - 协作项目管理工具',
-      meta: [
-        { charset: 'utf-8' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        {
-          hid: 'description',
-          name: 'description',
-          content:
-            'DooTask是一款轻量级的开源在线项目任务管理工具，提供各类文档协作工具、在线思维导图、在线流程图、项目管理、任务分发、即时IM，文件管理等工具。助力团队高效推进项目，让工作更简单。',
-        },
-        { name: 'format-detection', content: 'telephone=no' },
-        { name: 'theme-color', content: '#ffffff' },
-        {
-          name: 'keywords',
-          content:
-            '中国 DooTask 开源在线项目 任务管理工具 任务管理 轻量级 海豚有海 团队协作',
-        },
-      ],
-      link: [{ rel: 'icon', type: 'image/x-icon', href: '/img/favicon.ico' }],
-    },
-  },
+
   modules: [
     '@nuxtjs/i18n',
-    '@nuxt/content',
-    '@pinia/nuxt',
-    '@nuxt/eslint',
     '@nuxtjs/seo',
     'nuxt-gtag',
+    '@nuxt/eslint',
   ],
-  // SEO配置
-  seo: {},
+
   site: {
-    url: 'https://www.dootask.com',
+    url: process.env.SITE_URL || 'https://www.dootask.com',
     name: 'DooTask',
     defaultLocale: 'zh',
-    cacheMaxAgeSeconds: 1 * 3600, // 缓存时间设置为1小时
-    autoLastmod: true,
   },
+
+  seo: {
+    fallbackTitle: false,
+  },
+
+  robots: {
+    disallow: ['/cookie', '/privacy', '/ad'],
+  },
+
+  sitemap: {
+    cacheMaxAgeSeconds: 3600,
+    exclude: ['/cookie', '/privacy', '/zh/cookie', '/zh/privacy', '/en/cookie', '/en/privacy'],
+  },
+
+  ogImage: {
+    enabled: false,
+  },
+
+  i18n: {
+    locales: [
+      { code: 'zh', language: 'zh-CN', name: '简体中文', file: 'zh.json' },
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+    ],
+    defaultLocale: 'zh',
+    strategy: 'prefix_and_default',
+    lazy: false,
+    langDir: 'locales',
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'dootask_lang',
+      redirectOn: 'root',
+      fallbackLocale: 'zh',
+    },
+  },
+
   runtimeConfig: {
     privacyRedirectUrl: process.env.PRIVACY_REDIRECT_URL || '',
+    aiApiKey: process.env.AI_API_KEY || '',
+    aiBaseUrl: process.env.AI_BASE_URL || 'https://api.openai.com/v1',
+    aiModel: process.env.AI_MODEL || 'gpt-4o-mini',
+    aiRateLimitPerMin: Number(process.env.AI_RATE_LIMIT_PER_MIN || 12),
+    aiRateLimitPerDay: Number(process.env.AI_RATE_LIMIT_PER_DAY || 80),
+    leadNotifyUrl: process.env.LEAD_NOTIFY_URL || 'https://t.hitosea.com/api/dialog/msg/sendtext',
+    leadNotifyToken: process.env.LEAD_NOTIFY_TOKEN || '',
+    leadNotifyDialogId: Number(process.env.LEAD_NOTIFY_DIALOG_ID || 10466),
+    leadNotifyVersion: process.env.LEAD_NOTIFY_VERSION || '0.22.0',
+    leadRateLimitPerMin: Number(process.env.LEAD_RATE_LIMIT_PER_MIN || 3),
+    leadRateLimitPerDay: Number(process.env.LEAD_RATE_LIMIT_PER_DAY || 15),
     public: {
       siteUrl: process.env.SITE_URL || 'https://www.dootask.com',
       demoUrl: process.env.DEMO_URL || 'https://demo.dootask.com',
       saasUrl: process.env.SAAS_URL || '',
-      r2PublicUrl: process.env.R2_PUBLIC_URL || ''
-    }
-  },
-  robots: {
-    disallow: ['/cookie', '/privacy', '/ad'],
-  },
-  sitemap: {
-    cacheMaxAgeSeconds: 3600, // 缓存时间设置为1小时
-  },
-  ogImage: {
-    defaults: {
-      renderer: 'chromium',
+      docsUrl: process.env.DOCS_URL || '/docs',
+      r2PublicUrl: process.env.R2_PUBLIC_URL || '',
     },
   },
-  i18n: {
-    locales: [
-      { code: 'en', iso: 'en-US', name: 'English' },
-      { code: 'zh', iso: 'zh-CN', name: '简体中文' },
-    ],
-    defaultLocale: 'zh',
-    strategy: 'prefix_and_default', // 语言前缀策略
-    vueI18n: './i18n.config.ts',
+
+  routeRules: {
+    '/solutions': { redirect: { to: '/product', statusCode: 301 } },
+    '/zh/solutions': { redirect: { to: '/zh/product', statusCode: 301 } },
+    '/en/solutions': { redirect: { to: '/en/product', statusCode: 301 } },
+    '/appstore': { redirect: { to: '/product#apps', statusCode: 301 } },
+    '/zh/appstore': { redirect: { to: '/zh/product#apps', statusCode: 301 } },
+    '/en/appstore': { redirect: { to: '/en/product#apps', statusCode: 301 } },
   },
+
+  app: {
+    head: {
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'format-detection', content: 'telephone=no' },
+        { name: 'theme-color', content: '#ffffff' },
+      ],
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+      ],
+      script: [
+        {
+          // Prevent FOUC when dark mode is stored in localStorage
+          innerHTML: `(function(){try{var t=localStorage.getItem('dootask-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`,
+        },
+      ],
+    },
+  },
+
   gtag: {
-    enabled: true,
+    enabled: process.env.NODE_ENV === 'production',
     tags: [
       {
-        id: 'G-PE77P6491J', // Google Analytics ID
-        config: {
-          anonymize_ip: true, // 例如：匿名化 IP 地址
-        },
+        id: 'G-PE77P6491J',
+        config: { anonymize_ip: true },
       },
       {
-        id: 'AW-16660800396', // Google Ads ID
-        config: {
-          // 可以添加 Google Ads 相关的配置
-        },
+        id: 'AW-16660800396',
       },
     ],
   },
-  router: {
-    options: {
-      strict: false, // 允许更灵活的路由匹配
-    },
-  },
-  generate: {
-    // routes: ['/zh', '/en'], // 生成的语言版本页面
-  },
-  eslint: {},
-});
+})

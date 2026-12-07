@@ -1,637 +1,598 @@
 {
-  "common": {
-    "lang_zh": "简体中文",
-    "lang_en": "English",
-    "title": "DooTask - Collaborative Project Management Tool",
-    "description": "Simple and efficient team collaboration and project management platform",
-    "try_now": "Try Now",
-    "try_saas_now": "Try SaaS",
-    "get_started": "Get Started",
-    "learn_more": "Learn More",
-    "features": "Features",
-    "solutions": "Solutions"
+  "brand": {
+    "name": "DooTask",
+    "tagline": "Projects, chat, documents, and AI employees unified in one self-hosted workspace."
   },
   "seo": {
-    "keywords": "China DooTask Task management Lightweight Hitosea Teamwork"
+    "homeTitle": "DooTask — Projects, Chat, Docs & AI in One Self-Hosted Workspace",
+    "homeDesc": "Deploy on your own servers with one-time licensing and unlimited seats. Projects, instant messaging, full-format AI document & PPT collaboration, and dedicated AI employees.",
+    "productTitle": "Product Overview — DooTask",
+    "productDesc": "Explore DooTask's project management, team messaging, cloud drive, approvals, OKRs, CRM, app ecosystem, and enterprise self-hosting.",
+    "aiTitle": "AI Workspace — DooTask",
+    "aiDesc": "Meet DooTask AI Employees, one-click AI presentation decks, live Excel charts, and daily morning briefings.",
+    "priceTitle": "Pricing — DooTask",
+    "priceDesc": "Transparent one-time licensing: Open Source ¥0, Basic ¥8,888, Pro ¥18,888 for unlimited users, and custom Enterprise plans.",
+    "downloadTitle": "Downloads — DooTask",
+    "downloadDesc": "Download DooTask for macOS, Windows, Linux, iOS, and Android, and browse the latest changelog.",
+    "logTitle": "Changelog — DooTask",
+    "logDesc": "Track every major feature upgrade and product milestone in DooTask.",
+    "aboutTitle": "About Us — DooTask",
+    "aboutDesc": "Meet the team behind DooTask and our mission to give every organization a modern, private, AI-ready workspace.",
+    "privacyTitle": "Privacy Policy — DooTask",
+    "cookieTitle": "Cookie Policy — DooTask"
   },
-  "navigation": {
-    "home": "Home",
-    "product": "Product",
-    "solution": "Solutions",
-    "pricing": "Pricing",
+  "nav": {
+    "product": "Products",
+    "ai": "AI",
     "appstore": "App Store",
-    "about_us": "About Us",
-    "support": "Support",
-    "download": "Download Center",
-    "help_center": "Help Center",
-    "privacy_policy": "Privacy Policy",
-    "api_docs": "API Document",
-    "try_now": "Try Now",
-    "language": "Language",
-    "lang_switch": "Language switching",
-    "theme": "Theme",
-    "menu": "menu"
+    "visitAppstore": "Visit App Store",
+    "price": "Pricing",
+    "download": "Download",
+    "docs": "Docs",
+    "saas": "Cloud",
+    "consult": "Book a Demo",
+    "tryFree": "Try Free",
+    "switchTheme": "Toggle theme",
+    "switchLang": "简体中文"
   },
-  "theme": {
-    "light": "Light Mode",
-    "dark": "Dark Mode"
+  "navMenu": {
+    "workspaceTitle": "Projects & Dashboard",
+    "workspaceDesc": "Lists, matrix, Kanban boards, and Gantt timelines in sync",
+    "imTitle": "Team Messaging",
+    "imDesc": "Dedicated project channels with one-click message-to-task",
+    "filesTitle": "Cloud Drive & Office",
+    "filesDesc": "Co-edit Word, Excel, PowerPoint, mind maps & flowcharts",
+    "appsTitle": "App Ecosystem",
+    "appsDesc": "Approvals, OKRs, CRM, Assets, KPIs & Payslips on demand",
+    "securityTitle": "Self-Hosting & Security",
+    "securityDesc": "Air-gapped intranet ready, LDAP/AD sync & custom branding",
+    "clientsTitle": "Native Clients",
+    "clientsDesc": "Web, macOS, Windows, Linux, iOS & Android",
+    "aiEmpTitle": "AI Employees",
+    "aiEmpDesc": "Role-based assistants that proactively monitor delivery",
+    "aiPptTitle": "AI Docs & Presentations",
+    "aiPptDesc": "Polish Word, chart Excel & generate themed PPTX decks",
+    "aiAsstTitle": "AI Assistant & Briefings",
+    "aiAsstDesc": "Daily morning digests and workspace-wide semantic answers",
+    "aiModelsTitle": "Any Model Provider",
+    "aiModelsDesc": "Works with managed AI, OpenAI, Claude, DeepSeek & local Ollama"
   },
-  "language": {
-    "zh": "中文",
-    "en": "English"
-  },
-  "homepage": {
-    "headtitle": "DooTask - The most popular open source project collaboration tool",
-    "hero": {
-      "title": "Make Team Collaboration Easier",
-      "subtitle": ",Lightweight task management tool",
-      "description": "Lightweight open source online project task management tool to help teams efficiently advance their projects and make work easier.",
-      "deployment": "Self Hosting",
-      "trusted": "Trusted by many companies"
+  "home": {
+    "announcementTag": "NEW",
+    "announcementText": "DooTask v1.11 · New AI Center & Apps",
+    "heroTitleLine1": "Projects, chat & AI.",
+    "heroTitleLine2": "All in one place.",
+    "heroSub": "Unify task boards, team messaging, collaborative docs, and dedicated AI employees — self-hosted on your own servers with one-time licensing.",
+    "ctaPrimary": "Try Live Demo",
+    "ctaSecondary": "Book a Demo",
+    "heroFootnote": "Open source self-hosting · One-time Pro license with unlimited seats · Web, Desktop & Mobile",
+    "heroTabs": {
+      "live": "Auto Walkthrough",
+      "dashboard": "Dashboard Shot",
+      "kanban": "Kanban Board",
+      "gantt": "Gantt",
+      "im": "Team Chat",
+      "ai": "AI Center"
     },
-    "scenarios": {
-      "title": "Our Features you cab get",
-      "scen_promana_ti": "Project Management",
-      "scen_promana_desc": "Support a variety of project management modes, suitable for all sizes and types of project management, real-time control of project progress, optimize work.",
-      "scen_team_ti": "Teamwork",
-      "scen_team_desc": "Provide rich and practical online document collaboration tools to facilitate communication and collaboration among team members and improve work efficiency.",
-      "scen_task_ti": "Task Synergy",
-      "scen_task_desc": "A task-oriented approach keeps the team's work organized and ensures efficient teamwork and a clear division of tasks.",
-      "scen_okr_ti": "Performance Measurement",
-      "scen_okr_desc": "Establishing quantifiable evaluation standards, data presentation of work effectiveness, and cohesion of core talents.",
-      "scen_communit_ti": "Communication Report",
-      "scen_communit_desc": "Instant messaging and sharing based on work scenarios for better team communication."
+    "metrics": [
+      { "val": "10,000+", "label": "Self-hosted deployments" },
+      { "val": "20+", "label": "Official & community apps" },
+      { "val": "5 Platforms", "label": "Web, Mac, Win, iOS & Android" },
+      { "val": "100%", "label": "Data stays on your servers" }
+    ],
+    "trustCaption": "Trusted by engineering, consulting, manufacturing, and enterprise teams",
+    "flowEyebrow": "Connected Workflow",
+    "flowTitle": "Five disconnected apps,\nreplaced by one flow.",
+    "flowSub": "Connect daily conversations, schedules, documents, and executive decks without copy-pasting across tabs.",
+    "flowSteps": [
+      {
+        "title": "01 · Turn chat decisions into tracked tasks",
+        "desc": "Convert any message into an assigned task or timed to-do right inside your team channel — nothing slips through.",
+        "key": "im"
+      },
+      {
+        "title": "02 · Kanban boards & schedules stay in sync",
+        "desc": "Task status, assignees, and due dates stay synced across Kanban boards, Gantt timelines, and your team dashboard.",
+        "key": "workflow"
+      },
+      {
+        "title": "03 · Online docs & AI Assistant in one window",
+        "desc": "Open any project doc and summon the AI Assistant with full document context to summarize, polish copy, or extract action items.",
+        "key": "ppt"
+      }
+    ],
+    "aiEyebrow": "DooTask AI Center",
+    "aiTitle": "Put AI employees\nright inside your work.",
+    "aiSub": "Move beyond copy-pasting into external chatbots. Deploy role-based AI employees inside projects, documents, and presentations — including private local LLMs.",
+    "aiBtnPrimary": "Explore AI Capabilities",
+    "aiBtnSecondary": "Read AI Docs",
+    "aiTabs": {
+      "ppt": "AI Docs & PPT",
+      "employees": "AI Employees",
+      "doc": "Real Doc View",
+      "brief": "Morning Briefings",
+      "models": "Model Providers"
     },
-    "whychoose": {
-      "title": "Why Choose Us",
-      "reason_one_ti": "Efficient and convenient team communication tools",
-      "reason_one_desc": "Establish groups for projects and tasks, work issues can be communicated in a timely manner to promote rapid teamwork and improve team efficiency.",
-      "reason_two_ti": "Powerful and easy-to-use collaborative document creation",
-      "reason_two_desc": "It brings together a variety of online tools such as documents, spreadsheets, thinking notes, etc., bringing together corporate knowledge resources in one  place and supporting real-time collaborative editing by multiple people, making teamwork more convenient.",
-      "reason_three_ti": "Convenient and diverse project management templates",
-      "reason_three_desc": "Template to meet a variety of team collaboration scenarios, while  supporting custom templates to meet the team's personalized scenario management needs, you can intuitively view the progress of the project, team collaboration more convenient.",
-      "reason_four_ti": "Clear and intuitive task calendar",
-      "reason_four_desc": "Easily schedule each day with a flexible task calendar that breaks down tasks to each day, allowing for clearer work goals and more reasonable time allocation.",
-      "reason_five_ti": "Support for multi-platform applications",
-      "reason_five_desc": " With multi-platform application support, you can track the progress of your project anytime, anywhere while having a more efficient and enjoyable experience at every step of your work."
+    "aiTabCaptions": {
+      "ppt": "Interactive 1:1 Desktop Window: click slides, switch 4 executive themes, or apply live red/green AI diffs on the right",
+      "employees": "Real AI Center roster: enable delivery monitors, doc specialists, customer success & local Ollama agents",
+      "doc": "Real rich-text document + floating AI Assistant: auto-aware of open doc context for instant polish & task creation",
+      "brief": "Real AI Morning Briefing: daily digest of overdue tasks, upcoming deadlines, and pending mentions",
+      "models": "Real Model Provider management: built-in Doo AI plus DeepSeek, ChatGPT, Claude, Gemini & self-hosted Ollama"
     },
-    "coll": {
-      "desc": "Turn on your DooTask team collaboration"
-    }
+    "bentoEyebrow": "Complete Platform",
+    "bentoTitle": "One workspace for\nevery team workflow.",
+    "bentoSub": "Built for real day-to-day execution — zero seat-tax surprises as your company grows.",
+    "bentoLink": "Explore full product tour",
+    "bentoCards": [
+      {
+        "title": "Executive Dashboard & Views",
+        "desc": "Switch between lists, priority matrix, Kanban boards, Gantt timelines, and department load at a glance.",
+        "tag": "Projects"
+      },
+      {
+        "title": "Cloud Drive & Full-Format Office",
+        "desc": "Personal, shared, and team files with built-in Word, Excel, PowerPoint, Draw.io diagrams, and Minder mind maps.",
+        "tag": "Cloud Docs"
+      },
+      {
+        "title": "OKR Alignment & Reviews",
+        "desc": "Align company, department, and personal objectives with quantitative KR tracking and cycle reviews.",
+        "tag": "Goals"
+      },
+      {
+        "title": "Visual Approval Workflows",
+        "desc": "Configure leave, expense, procurement, and contract workflows with mobile sign-off and instant chat cards.",
+        "tag": "Approvals"
+      },
+      {
+        "title": "Workspace Semantic Search",
+        "desc": "Powered by Manticore vector search to find tasks, chats, people, and document content by meaning.",
+        "tag": "AI Search"
+      },
+      {
+        "title": "CRM, Assets & HR Extensions",
+        "desc": "Enable CRM pipelines, asset lifecycle tracking, KPI reviews, and payslips from the built-in App Store.",
+        "tag": "Ecosystem"
+      }
+    ],
+    "ecoEyebrow": "App Ecosystem",
+    "ecoTitle": "20+ modular apps,\nenabled on demand.",
+    "ecoSub": "Install official extensions in one click, hide what you don't need, or integrate internal ERP and directory systems via SDK.",
+    "ecoLink": "Browse App Docs",
+    "storiesEyebrow": "Built for Real Teams",
+    "storiesTitle": "How organizations run\ntheir day on DooTask.",
+    "storiesLink": "View Pricing",
+    "stories": [
+      {
+        "org": "Product & Engineering Teams",
+        "headline": "Connect backlogs, sprint boards, Gantt releases, and architecture diagrams in one hub.",
+        "metrics": ["35% faster release handoffs", "Multi-project Gantt scheduling", "Git & Webhook chat alerts"],
+        "tags": "Projects · Gantt · Draw.io · Task Handoffs"
+      },
+      {
+        "org": "Delivery & Consulting Firms",
+        "headline": "Keep client CRM deals, project milestones, expense approvals, and AI review decks unified.",
+        "metrics": ["Replaces 5+ per-seat SaaS tools", "Centralized client files", "One-click AI review PPTX"],
+        "tags": "CRM · Approvals · AI Slides · Cloud Drive"
+      },
+      {
+        "org": "Enterprise & Private Intranets",
+        "headline": "Deploy air-gapped with local Ollama models, LDAP sync, and custom corporate branding.",
+        "metrics": ["100% on-premise data sovereignty", "White-label logo & domain", "One-time license, unlimited seats"],
+        "tags": "Docker Self-Host · Local LLMs · White-Label · Open Source"
+      }
+    ],
+    "priceEyebrow": "Transparent Licensing",
+    "priceTitle": "Try free first. Pay once when ready.",
+    "priceSub": "Say goodbye to per-seat annual subscriptions — scale your headcount without scaling your bill.",
+    "priceLink": "Compare all plans",
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Frequently asked\nquestions.",
+    "faqs": [
+      {
+        "q": "Is DooTask billed per user per year, or a one-time license?",
+        "a": "Commercial editions use transparent one-time licensing: Basic is ¥8,888 (up to 10 seats) and Pro is ¥18,888 for unlimited seats, projects, and tasks — no recurring per-seat tax."
+      },
+      {
+        "q": "Does all our data really stay on our own servers?",
+        "a": "Yes. Every message, task, approval, and document lives strictly on your own cloud or on-premise server. Both Docker one-click deployment and full offline intranet packages are supported."
+      },
+      {
+        "q": "Can we use private local AI models so company files never leave our network?",
+        "a": "Absolutely. DooTask AI Center lets admins connect managed AI, DeepSeek, OpenAI, Claude, or self-hosted Ollama / vLLM instances running inside your private GPU cluster."
+      },
+      {
+        "q": "How easy is ongoing maintenance and upgrading?",
+        "a": "Deploy in 5 minutes with Docker, and perform future upgrades right from the admin web panel with automatic database backups before every update."
+      },
+      {
+        "q": "Can we evaluate everything before purchasing?",
+        "a": "Yes — launch the public live demo immediately, self-host the free Open Source edition (up to 3 users), or request a zero-setup 7-day hosted trial from our team."
+      }
+    ],
+    "ctaTitle": "Give your team a workspace\nyou truly own.",
+    "ctaSub": "Explore the live demo in under a minute, or talk to our team about private deployment.",
+    "ctaBtnPrimary": "Launch Free Demo",
+    "ctaBtnSecondary": "Book a Demo"
   },
-
-  "produpage": {
-    "headtitle": "Product - DooTask",
-    "title": "One product, multiple powerful tools",
-    "desc": "The product brings together various document collaboration, online mind mapping, online flowcharting, project management, task distribution, instant IM, document management and other functions",
-    "choose": {
-      "cocre": "Co-creation",
-      "im": "Instant Messaging",
-      "proj": "Project Mgmt",
-      "dash": "Task Dashboard",
-      "calendar": "Task Calendar",
-      "botass": "Bot Assistant",
-      "team": "Team Mgmt",
-      "e2e": "End-to-End Encryption",
-      "multi": "Multi-platform",
-      "cocre_de": {
-        "title_one": "Teamwork without boundaries",
-        "desc_one": "Bring together a variety of online tools such as documents, spreadsheets, thinking notes, etc., bringing together enterprise knowledge resources in one place and supporting real-time collaborative editing by multiple people, making teamwork more convenient.",
-        "title_two": "No more document silos",
-        "desc_two": "Multiple file formats support, internal team file sharing, controllable file permissions, historical version tracking, etc. to facilitate file collaboration and discussion among team members and improve work efficiency."
+  "product": {
+    "heroTitle": "One Calm Workspace for Everything Your Team Does",
+    "heroSub": "Stop jumping between disconnected apps. Unify project tracking, messaging, full-format docs, modular apps, and private security under one roof.",
+    "modules": {
+      "dashboard": {
+        "eyebrow": "Executive Dashboard",
+        "title": "See What Matters Today at a Single Glance",
+        "desc": "Switch effortlessly between list, Eisenhower matrix, and department overview — paired with a daily AI briefing so leaders never chase updates in chat."
       },
-      "im_de": {
-        "title_one": "Focused communication, efficient communication",
-        "desc_one": "Establishing groups for projects and tasks, the instant IM function can help team members communicate with each other in real time, add comments, attachments, reminders, etc. in task cards to promote fast team collaboration and improve team work efficiency.",
-        "title_two": "Messages must reach communication without hindrance",
-        "desc_two": "Messages support checking read and unread, and unread messages are notified to each other through official emails for efficient communication.",
-        "title_three": "Cloud synchronization for unrestricted access to historical information",
-        "desc_three": "Information is synchronized at multiple ends without loss. New employees join the organization, support to view chat history messages, seamless integration into the team.",
-        "title_four": "Attend meetings anytime, anywhere",
-        "desc_four": "Using communication group video conferencing, project staff can participate in meetings anytime and anywhere to enhance the convenience of online meetings and ensure that the entire meeting is secure and controlled and orderly."
+      "projects": {
+        "eyebrow": "Projects & Tasks",
+        "title": "Kanban, Gantt & Clear Task Handoffs",
+        "desc": "Switch between Kanban boards, grouped tables, Gantt timelines, and custom workflows with multi-filter search, shared templates, and full handoff history."
       },
-      "proj_de": {
-        "title_one": "Multi-style management templates",
-        "desc_one": "Templates to meet a variety of team collaboration scenarios, while supporting custom templates to meet the team's personalized scenario management needs, you can intuitively view the progress of the project, team collaboration more convenient.",
-        "title_two": "Project-based office, action visualization",
-        "desc_two": "Use multiple views such as Kanban boards, tables, and lists to make the overall project visible at a glance; members can filter, sort, and group tasks flexibly to give priority to what's important and stay focused.",
-        "title_three": "Dynamic management, real-time monitoring",
-        "desc_three": "Real-time changes to project dynamics, specific task changes are recorded and reminded so that the team can control the overall project process and make corresponding plans.",
-        "title_four": "One-click archiving of associated documents",
-        "desc_four": "Project and related task files are automatically archived and stored for easy access later."
+      "im": {
+        "eyebrow": "Team Messaging",
+        "title": "Conversations Connected to Real Work",
+        "desc": "Every project and task gets its own channel. Turn messages into scheduled to-dos, forward threads, edit recalled messages, and let AI summarize progress."
       },
-      "dash_de": {
-        "title_one": "Comprehensive insight into task data",
-        "desc_one": "The task dashboard shows task status classification statistics, which makes it easy for individuals to grasp task progress, rationalize and plan work, and improve work efficiency."
+      "files": {
+        "eyebrow": "Cloud Drive & Docs",
+        "title": "Centralized Knowledge, Editable Everywhere",
+        "desc": "Organize personal, shared, and chat files with resumable large-file uploads and WebDAV mounting. Co-edit Word, Excel, PowerPoint, mind maps, and diagrams online."
       },
-      "calendar_de": {
-        "title_one": "Accurate Timeline",
-        "desc_one": "Show the schedule scheduling of each task, so that you can see the work tasks at a glance and better balance work and life.",
-        "title_two": "Multiple calendar views",
-        "desc_two": "Provide multiple calendar views such as month/week/day, easy to switch; support to create multiple calendars by purpose of use, customize the visible range and color markers, let the schedule classified display."
-      },
-      "botass_de": {
-        "title_one": "Smart tips to bring technology closer to life",
-        "desc_one": "Intelligent robots can serve employees' daily check-in and clock-in, task reminders, and pushing the latest consultation messages, helping users achieve effective work progress management and time planning.",
-        "title_two": "Artificial intelligence, realizing real-time communication with AI",
-        "desc_two": "The smart little dolphin, a language processing tool based on artificial intelligence technology, is able to carry out dialogues and real-time communication by learning and understanding human language, and comprehensively grasp all kinds of text information, greatly improving the convenience of work."
-      },
-      "team_de": {
-        "title_one": "Fully enhance hierarchical organizational effectiveness",
-        "desc_one": "Managers can set the company personnel structure in the background to form a complete team form, which facilitates hierarchical and collaborative management of projects and related tasks.",
-        "title_two": "Multi-functional assistance for enterprise management teams",
-        "desc_two": "Provide daily work report editing summary, project and task data summary statistics, a variety of functions to assist enterprises to manage teams and projects, improve the company's management efficiency and management level."
-      },
-      "e2e_de": {
-        "title_one": "Control encryption keys for security and safety",
-        "desc_one": "Using end-to-end encryption ensures that users' data can only be decrypted by them. This means that even if hackers break into DooTask's servers, they cannot access users' data.",
-        "title_two": "Data classification encryption for secure synchronization",
-        "desc_two": "Using categorical encryption, users can synchronize their tasks and files across multiple devices without fear of data theft or tampering."
-      },
-      "multi_de": {
-        "title_one": "Multi-Platform Applications",
-        "desc_one": "Multi-platform application support allows you to track project progress anytime, anywhere, while making every step of your work a more efficient and enjoyable experience."
+      "dark": {
+        "eyebrow": "Cross-Platform & Themes",
+        "title": "Light & Dark Themes Across Every Screen",
+        "desc": "Redesigned from the ground up across Web, multi-tab desktop clients, and native mobile apps with instant push notifications."
       }
     },
-    "org": {
-      "title": "Organizational Management",
-      "desc": "Unified management of internal and external work, real-time view statistics,transparent goals, visible progress, controllable performance",
-      "tips": "Clocking in to work successfully",
-      "checkin": "Attendance Check-in",
-      "org_list": {
-        "title_one": "Real-time view of attendance statistics",
-        "title_two": "The ultimate experience in speed clocking",
-        "title_three": "Attendance data visualization and analysis",
-        "desc_one": "View attendance data anytime and anywhere, record the working hours of each team member, including starting time, finishing time, overtime, etc., to achieve goal management and performance management within the enterprise.",
-        "desc_two": "The system recognizes and connects to the company's wifi to automatically punch in and out, saying goodbye to queuing and opening cell phone operations, employees no longer forget to punch in and out.",
-        "desc_three": "Statistics on attendance, tardiness, early departure, overtime hours and other related data of each team member are generated and visualized in statistical charts. Through these data and charts, enterprise management can gain an in-depth understanding of team members' working conditions and efficiency, and provide a reference basis for subsequent personnel arrangement and performance assessment."
-      }
-    },
-    "digit": {
-      "title": "Digital Performance",
-      "digtitle_fir_one": "",
-      "digtitle_sec_one": "Goal setting and tracking, more focused team",
-      "digdesc_one": "Help team members set work goals and KPIs, and track and manage them to keep an eye on the progress of tasks in a timely manner.",
-      "digtitle_fir_two": "",
-      "digtitle_sec_two": "Performance evaluation and feedback for more effortless management",
-      "digdesc_two": "Support evaluation and feedback of team members' performance, and automatically generate performance reports and statistical charts according to task completion, providing reference basis for subsequent personnel management and performance assessment.",
-      "digtitle_fir_three": "",
-      "digtitle_sec_three": "Visual analysis of data, more intuitive results",
-      "digdesc_three": "Data such as task completion, teamwork efficiency and individual performance are transformed into intuitive and easy-to-understand charts and data analysis to better understand team members' performance and performance status, and to provide targeted training and guidance.",
-      "digtitle_fir_four": "",
-      "digtitle_sec_four": "Personalized service",
-      "digdesc_four": "Users can customize performance appraisal indicators and report content and analysis according to their own needs and business processes to better match the actual work needs of team members and the specific business situation of the company."
-    }
+    "appsTitle": "Modular Built-in Apps — Enable Only What You Need",
+    "appsSub": "Install official extensions from the built-in App Store or hide unused modules anytime to keep your workspace clean.",
+    "apps": [
+      { "name": "AI Center", "desc": "Manage AI employees, model providers, and full-format AI document skills." },
+      { "name": "Approvals", "desc": "Flexible workflows for leave, expenses, and procurement with mobile sign-off." },
+      { "name": "OKR Management", "desc": "Align company goals down to departments and individuals with review drawers." },
+      { "name": "Semantic Search", "desc": "Find messages, tasks, and file contents instantly by meaning, not just keywords." },
+      { "name": "CRM Pipeline", "desc": "Track accounts, follow-ups, deals, and linked delivery tasks in one place." },
+      { "name": "Asset Lifecycle", "desc": "Manage equipment inventory, requests, consumables, and audits." },
+      { "name": "KPI & Payslips", "desc": "Structured performance evaluations plus password-protected monthly payslips." },
+      { "name": "Diagrams & Mind Maps", "desc": "Draw.io 32.8 and Minder built in with AI selection expansion." }
+    ],
+    "securityTitle": "Hosted on Your Terms, Built for the Long Run",
+    "securityItems": [
+      { "title": "Intranet & Offline Ready", "desc": "Run smoothly on private cloud, on-premise servers, or air-gapped intranets — your data never leaves your perimeter." },
+      { "title": "One-Click Web Upgrades", "desc": "Admins upgrade right from the browser with automatic database backups before every update." },
+      { "title": "Custom Branding & Access Control", "desc": "Replace with your company logo and name, integrate LDAP/AD directories, and revoke offboarded access instantly." }
+    ]
   },
   "ai": {
-    "headtitle": "AI - DooTask",
-    "title": " DooTask AI：Opening the era of intelligent office ",
-    "desc": "Integrates AI task management, smart docs, and automated workflows. Enhances projects and decisions – making work smarter & simpler.",
-    "task": {
-      "title": "Automated generation of tasks",
-      "desc_one": "A key ",
-      "desc_two": "AI robot, enjoy intelligent and efficient office experience.",
-      "title01": "Summon AI within the chat",
-      "desc01": "Click ‘",
-      "desc011": "Bot’, describe your request and AI will analyze your project content, automatically extract key information, and remind you to supplement missing details.",
-      "title02": "Auto-generate Task List",
-      "desc02": "AI automatically generates a task list based on the content to ensure that each task is clear. After generation, click 'Confirm' and AI will add the task to the project task bar to help you manage your work efficiently.",
-      "title03": "Type 'Bye' to exit",
-      "desc03": "Type 'Goodbye' or 'Stop' to instantly end the chat with the AI, ensuring seamless and effortless interaction."
-    },
-    "file": {
-      "title": "File Parsing",
-      "desc": " AI analyzes and condenses data into key insights, saving you time on manual processing.",
-      "slide": {
-        "wordtitle": "Microsoft Word",
-        "worddesc": "Documentation simplifies text processing to create reports, letters, academic papers, and more.",
-        "ppttitle": "Microsoft PowerPoint",
-        "pptdesc": "Create dynamic slide shows to support business presentations, professional reports and more.",
-        "exceltitle": "Microsoft Excel",
-        "exceldesc": "A spreadsheet application for efficient data analysis and spreadsheet management.",
-        "pdftitle": "Portable Document Format",
-        "pdfdesc": "A file format for presenting documents, independent of the device and operating system",
-        "rtftitle": "Rich Text Format (RTF)",
-        "rtfdesc": "A cross-platform text format used to preserve formatted text.",
-        "txttitle": "TXT",
-        "txtdesc": "A plain text file, typically used to store simple unformatted text.",
-        "htmltitle": "Hypertext Markup Language (HTML)",
-        "htmldesc": "A markup language used to create web pages."
-      }
-    },
-    "weekly": {
-      "title": "Weekly Report Analysis​",
-      "desc": " Let AI be your work review assistant! Immediately '%'select your weekly report file and experience the convenience and efficiency of intelligent analysis. ",
-      "subdesc01": "Usage Scenarios - Group or Bot Dialogue",
-      "subdesc02": "Usage - enter ‘%’ to select the weekly report to be analysed",
-      "subdesc03": "Analysing results - giving a detailed assessment",
-      "subdesc04": "Risk Insights - Automated Detection of Hidden Risk Factors​"
-    },
-    "multi": {
-      "title": "Multi-threaded Communication",
-      "desc": "Open a new era of intelligent dialogue management! Immediately experience the AI Multi-Conversation feature to make your communication more efficient and precise. ",
-      "card": {
-        "title01": "Model Selection",
-        "desc01": "Multiple AI models are available to meet your needs for a variety of application scenarios.",
-        "title02": "Open a new session",
-        "desc02": "Instantly start discussions and easily parallelise multiple threads",
-        "title03": "History Session",
-        "desc03": "Conveniently view the history of dialogue records, important content at any time to review"
-      }
-    },
-    "richselect": {
-      "title": "DooTask offers users a rich selection of AI options",
-      "sub01": "ChatGPT",
-      "desc01": "Expert in natural language processing and dialogue generation for scenarios such as team communication, customer support and copywriting.",
-      "sub02": "DeepSeek",
-      "desc02": "Enable efficient information retrieval and data mining for quick access to desired insights from large datasets.",
-      "sub03": "Grok",
-      "desc03": "Grok AI: Quote tasks/questions in DooTask chats for instant expert solutions.",
-      "sub04": "Ollama",
-      "desc04": "Enable efficient information retrieval and data mining for quick access to desired insights from large datasets.",
-      "sub05": "Claude",
-      "desc05": "Deep learning-driven text analysis/generation to streamline content workflows and document handling.",
-      "sub06": "Gemini",
-      "desc06": "Multimodal data processing and cross-domain AI for smarter project automation.",
-      "sub07": "Zhipu Qingyan",
-      "desc07": "AI-driven voice and conversational tools for enterprise customer service optimization.",
-      "sub08": "Tongyi Qianwen",
-      "desc08": "AI-powered knowledge Q&A: Combines knowledge graphs and reasoning for accurate solutions.",
-      "sub09": "ERNIE Bot",
-      "desc09": "AI-powered creative writing tools for reports and content generation."
-    }
-  },
-  "solution": {
-    "headtitle": "Soulutions - DooTask",
-    "title": "Helping you collaborate better",
-    "desc": "DooTask offers a range of solutions based on different scenarios so that you can quickly start collaborating with your team or department",
-    "apply": {
-      "title": "Scenario Application",
-      "desc": "The product supports a variety of application scenarios to help team collaboration",
-      "title_one": "Project Management",
-      "title_two": "Team Collaboration",
-      "title_three": "Data Security Protection",
-      "title_four": "Free Customization",
-      "desc_one": "Support a variety of project management models, such as Agile Development, Crystal Planning, Kanban, etc., for all sizes and types of project management. Users can use the project management tools in DooTask, such as task assignment, progress tracking, resource allocation, etc. to manage the whole project.",
-      "desc_two": "DooTask's rich and useful tools can facilitate communication and collaboration among team members and improve work efficiency. For example, team members can use the document collaboration tools, online mind maps, flowcharts and other tools in DooTask to collaborate.",
-      "desc_three": "DooTask uses asymmetric encryption technology in its messaging function to ensure maximum protection of users' information. In addition, it also provides a powerful permission management system that enables flexible setting of permissions and scope of operations for different users in project management according to their roles and responsibilities.",
-      "desc_four": "DooTask is a completely open source tool that allows users to freely modify and customize it, avoiding the extra costs associated with commercial software subscription fees."
-    },
-    "team": {
-      "title": "Team Operations",
-      "title_one": "Corporate Management",
-      "title_two": "Product Management",
-      "title_three": "Corporate Management",
-      "desc_one": "Helping enterprises to their corporate goals, connecting goals, key results and individual work, and jointly promoting strategy implementation and goal achievement;Through co-creation, share the progress, completion status, and schedule of all corporate work, promote information flow, allow all staff to access key information of projects, follow up in time, and promote cross-departmental collaboration.",
-      "desc_two": "Customize the workflow of the product development process, assign tasks to different roles at different stages, and promote the product development process; Uniform archiving of each completed project and task history data, which is convenient to recall or discuss at any time, forming a closed loop of knowledge precipitation to reuse.",
-      "desc_three": "Get multi-dimensional corporate data through data visualization statistical reports to get a comprehensive understanding of employee performance and make performance evaluation more objective and fair; use announcements to release notices, arrange company activities, convey corporate decisions, facilitate the shaping of corporate culture, and make employees more engaged."
-    }
-  },
-  "pricing": {
-    "headtitle": "Pricing - DooTask",
-    "title": "Choose your plan",
-    "desc": "Different versions are available depending on the size and needs of your business",
-    "plans": {
-      "deploy": "Deploy Now",
-      "communicate": "Contact Us",
-      "custom": "Consult",
-      "try_now": "Try Now",
-      "free_use": "Free Use",
-      "buy_now": "Buy Now",
-      "recommended": "Rec.",
-      "features_first": "Support for private deployment",
-      "features_sec": "Technical advisory services",
-      "features_third": "24-hour service response",
-      "features_forth": "Logo customisation",
-      "features_five": "Dedicated Account Manager",
-      "features_six": "12-hour service response",
-      "saas": {
-        "name": "SaaS Trial Edition",
-        "price": "Free Trial",
-        "price7day": "Free Trial",
-        "limit": "Suitable for personal use",
-        "link": "#",
-        "feature1": "No deployment required",
-        "feature2": "Quick experience of open source features",
-        "feature3": "Multi-platform support"
+    "heroTitle": "AI Embedded Directly Into Everyday Work",
+    "heroSub": "Move beyond copy-pasting into external chatbots. Put dedicated AI employees, PPT generation, and spreadsheet assistants right inside your workspace.",
+    "pillars": [
+      {
+        "eyebrow": "Dedicated AI Employees",
+        "title": "Role-Based Assistants That Proactively Track Delivery",
+        "desc": "Create tailored AI employees for delivery, customer success, or admin. They remember your rules, send scheduled morning briefings and overdue alerts, and break down tasks inside projects.",
+        "points": [
+          "Three permission levels (Read-only / Auto-confirm / Full access) keep admins in control",
+          "Clear daily usage tracking and per-member quotas",
+          "Proactive suggestion cards with one-click approval"
+        ],
+        "imgKey": "employee"
       },
-      "open_source": {
-        "name": "Open Source Edition",
+      {
+        "eyebrow": "AI Slide Decks & Docs",
+        "title": "Generate Executive PPTX Decks & Polish Documents In-Place",
+        "desc": "Turn project notes into multi-slide themed PowerPoint decks, or open Word and Excel in Files to polish tables, insert charts, and review changes with AI in-place.",
+        "points": [
+          "Generate multi-slide corporate presentations with 7+ themes, fully editable in-place",
+          "Lossless in-place Word and PowerPoint edits with clear review comments",
+          "Select nodes in Draw.io flowcharts and Minder mind maps to expand branches with AI"
+        ],
+        "imgKey": "ppt"
+      },
+      {
+        "eyebrow": "Model Freedom & Private LLMs",
+        "title": "Manage Cloud LLMs & Self-Hosted Ollama in One Place",
+        "desc": "Configure built-in Doo AI alongside DeepSeek, ChatGPT, Claude, Gemini, Qwen, or private on-premise Ollama instances with per-team access controls.",
+        "points": [
+          "Bring your own API keys and assign tailored models per AI employee",
+          "Run private Ollama / vLLM inside your intranet so sensitive data never leaves",
+          "Track daily token usage and quotas across members transparently"
+        ],
+        "imgKey": "excel"
+      },
+      {
+        "eyebrow": "Always-On AI Assistant & Morning Briefings",
+        "title": "Proactive Daily Digests & Instant Workspace Answers",
+        "desc": "Receive structured morning briefings covering overdue items and mentions, or summon the AI assistant anywhere to search, summarize, and create tasks.",
+        "points": [
+          "Actionable task cards jump straight to projects or create tracked items",
+          "Works out-of-the-box or connects to cloud and self-hosted private models",
+          "Granular admin control over model visibility per team"
+        ],
+        "imgKey": "assistant"
+      }
+    ],
+    "modelsTitle": "Complete Model Freedom",
+    "modelsSub": "Start immediately with managed AI, or connect DeepSeek, OpenAI, Claude, and self-hosted Ollama / vLLM models."
+  },
+  "price": {
+    "heroTitle": "Simple, One-Time Licensing",
+    "heroSub": "Try free first and pay once when ready. No per-seat annual tax as your company grows.",
+    "recommended": "Most Popular",
+    "plans": {
+      "open": {
+        "name": "Open Source",
         "price": "¥0",
-        "limit": "Limited to 3 users",
-        "feature1": "Support for private local deployment",
-        "feature2": "Open source code",
-        "feature3": "Multi-platform support"
+        "unit": "Free forever · Up to 3 users",
+        "desc": "Ideal for individuals or tiny teams exploring private deployment.",
+        "cta": "Read Deploy Guide",
+        "features": [
+          "Self-hosted private deployment",
+          "Full core projects, chat & cloud drive",
+          "Web, desktop & mobile apps",
+          "Open source code & community support"
+        ]
       },
       "basic": {
-        "name": "Basic Edition",
+        "name": "Basic",
         "price": "¥8,888",
-        "limit": "Limited to small teams under 10 people",
-        "feature1": "Includes all open source features",
-        "feature2": "Support for private local deployment",
-        "feature3": "Suitable for startup teams",
-        "feature4": "One-on-one technical support",
-        "feature5": "Dedicated account manager"
+        "unit": "One-time · Up to 10 users",
+        "desc": "Built for startups needing 1-on-1 onboarding and official technical support.",
+        "cta": "Contact Sales",
+        "features": [
+          "Everything in Open Source",
+          "Private on-premise or cloud deployment",
+          "1-on-1 technical onboarding & support",
+          "Dedicated account manager; easy upgrade to Pro"
+        ]
       },
       "pro": {
-        "name": "Pro Edition",
+        "name": "Pro",
         "price": "¥18,888",
-        "limit": "Unlimited users with all features for enterprises",
-        "feature1": "Includes all basic edition features",
-        "feature2": "Support for private local deployment",
-        "feature3": "Unlimited users",
-        "feature4": "All enterprise-level features unlocked",
-        "feature5": "Open source code for easy customization",
-        "feature6": "More application resource permissions",
-        "feature7": "One-on-one technical support",
-        "feature8": "One year of value-added services included",
-        "feature9": "Dedicated account manager"
-      },
-      "enterprise": {
-        "name": "Custom Edition",
-        "price": "Contact",
-        "limit": "Complete private deployment solutions for enterprises",
-        "feature1": "Includes all professional edition features",
-        "feature2": "Support for private local deployment",
-        "feature3": "Unlimited users",
-        "feature4": "Enterprise brand customization support",
-        "feature5": "Seamless integration with third-party systems",
-        "feature6": "Professional solution development",
-        "feature7": "One-on-one technical support",
-        "feature8": "One year of value-added services included",
-        "feature9": "Dedicated account manager"
+        "unit": "One-time · Unlimited users",
+        "desc": "Best for growing and enterprise teams — full features with zero per-seat fees.",
+        "cta": "Get Pro License",
+        "features": [
+          "Everything in Basic",
+          "Unlimited users, projects & tasks",
+          "Full enterprise apps & AI ecosystem unlocked",
+          "Open source access for custom integrations",
+          "Dedicated account manager + 1 year priority service"
+        ]
       }
     },
-    "comparetitle": "Compare all plans",
-    "comparedesc": "The product supports a variety of application scenarios to help team collaboration",
-    "features": "Feature",
-    "price": "Pricing",
-    "sysuse": "System usage",
-    "usernum": "Number of users",
-    "projnum": "Number of projects",
-    "tasknum": "Number of tasks",
-    "offdeply": "Offline Deployment",
-    "unlimit": "Unlimited",
-    "cusable": "Customizable",
-    "official": "Official Support",
-    "support": "Support",
-    "taskcoll": "Task Collaboration",
-    "multiview": "Multi-view presentation",
-    "cuscol": "Custom column",
-    "visibset": "Visibility setting",
-    "repcyc": "Repetition cycle",
-    "progress": "Project progress",
-    "protemp": "Project templates",
-    "tasktemp": "Task Template",
-    "tasktag": "Task Tag",
-    "gantchar": "Gantt chart",
-    "apply": "Application",
-    "appro": "Approval center",
-    "okr": "OKR management",
-    "bot": "AI robot",
-    "asset_management": "Asset Management",
-    "performance_appraisal": "Performance Appraisal",
-    "meeting": "Meeting",
-    "okrresult": "OKR results analysis",
-    "email": "Email",
-    "apppush": "App Push Notifications",
-    "team": "Team management",
-    "chat": "Chat",
-    "func": "Features",
-    "linktask": "Linked Task",
-    "emo": "Emoji",
-    "category": "Message categorization",
-    "rightclick": "Message Right-Click Functionality",
-    "meswithout": "Message Do Not Disturb",
-    "colorcode": "Color Coding",
-    "custom": "Customised consultancy",
-    "modaldesc": "If you have any questions, please feel free to contact us.",
-    "modalqrcode": "Please scan the QR code to add our WeChat customer service representative for purchase",
-    "modalqrcode_buy": "Please scan the QR code to add our WeChat customer service representative for purchase",
-    "modalqrcode_consult": "Please scan the QR code to add our WeChat customer service representative for consultation",
-    "modalqrcode_contact": "Please scan the QR code to add our WeChat customer service representative",
-    "modalphone": "Landline Telephone：0771-3164099",
-    "modaladdr1": "Email Address：service",
-    "modaladdr2": "hitosea.com",
-    "btn": "OK",
-    "welfare": {
-      "title": "Empowering Education, Social Good, and Quality Creators",
-      "desc": "We are committed to supporting educational institutions, nonprofit organizations, and influential content creators.",
-      "free": "Free",
-      "apply": "Apply Now",
-      "education": {
-        "title": "Educational Discount",
-        "desc": "Students and educators with a valid academic email or ID can enjoy a 50% discount on DooTask Pro.",
-        "modal": "Please provide your academic institution email or valid student/educator ID, and we will offer you a 50% discount on the Pro version."
+    "customTitle": "Need Custom Branding, ERP/OA Integration, or a Zero-Setup Trial?",
+    "customSub": "We offer tailored enterprise solutions as well as a 7-day hosted trial so you can evaluate immediately.",
+    "customTrial": "7-Day Free Trial",
+    "customConsult": "Request Custom Quote",
+    "compareTitle": "Compare Plans",
+    "compareCols": ["Capability", "Open Source", "Basic", "Pro", "Custom"],
+    "compareGroups": [
+      {
+        "title": "Deployment, Capacity & Licensing",
+        "rows": [
+          ["User seats", "Up to 3", "Up to 10", "Unlimited", "Unlimited"],
+          ["Projects, tasks & messages", "Unlimited", "Unlimited", "Unlimited", "Unlimited"],
+          ["One-click Docker self-hosting", "Included", "Included", "Included", "Included"],
+          ["Air-gapped offline deployment", "Included", "Included", "Included", "Included"],
+          ["Online & offline license management", "—", "Included", "Included", "Included"],
+          ["Browser one-click upgrades & auto backup", "Included", "Included", "Included", "Included"],
+          ["Custom login logo & workspace branding", "—", "—", "Included", "Full White-Label"]
+        ]
       },
-      "nonprofit": {
-        "title": "Nonprofit Organization",
-        "desc": "Verified nonprofit organizations can apply for a 50% long-term discount on the Pro version to boost efficiency in public welfare efforts.",
-        "modal": "Please provide certification documents of your nonprofit organization. Eligible organizations will receive a continuous 50% discount on the Team version."
+      {
+        "title": "Projects & Team Collaboration",
+        "rows": [
+          ["Multi-view projects (List / Kanban / Gantt / Calendar / Matrix)", "Included", "Included", "Included", "Included"],
+          ["Subtasks, workflows, handoffs & department assignment", "Included", "Included", "Included", "Included"],
+          ["Team chat (Channels / DMs / Message To-Dos / Voice & Video)", "Included", "Included", "Included", "Included"],
+          ["Cloud Drive, >1GB resumable uploads & WebDAV mount", "Included", "Included", "Included", "Included"],
+          ["Collaborative Docs (Rich Text / OnlyOffice / Draw.io / Mind Maps)", "Included", "Included", "Included", "Included"],
+          ["Department tree directory, RBAC, reports & check-in", "Included", "Included", "Included", "Included"]
+        ]
       },
-      "influence": {
-        "title": "Influence",
-        "desc": "Share quality content with #DooTask on social platforms (≥40 likes per post and kept for 3 months) to redeem over 1 month of Pro access — top creators may earn lifetime access!",
-        "modal": "Please provide links to your high-quality DooTask-related posts on social media. We will grant free access based on your content's influence."
+      {
+        "title": "AI Center & Agents",
+        "rows": [
+          ["AI Assistant (Cross-project Q&A / Task split / Inline Diff edit)", "Included", "Included", "Full Access", "Tailored"],
+          ["Dedicated AI Employees (Memory / 3-tier perms / Briefings)", "Included", "Included", "Full Access", "Tailored"],
+          ["One-click AI PPT deck generation (7+ & custom themes)", "Included", "Included", "Full Access", "Custom Themes"],
+          ["Bring your own model (DeepSeek / OpenAI / Claude / Local Ollama)", "Included", "Included", "Full Access", "Private Tuning"],
+          ["MCP external tool integrations & per-member usage tracking", "Included", "Included", "Full Access", "Custom Tools"]
+        ]
       },
-      "dialog_qr_code_tip": "Scan the QR code to contact our WeChat support representative for application."
-    }
-  },
-
-  "about": {
-    "headtitle": "About Us - DooTask",
-    "title": "About our company",
-    "desc": "Focusing on the field of network security, we are committed to providing users with a full range of network security solutions.",
-    "founded": "Company founded",
-    "expertise": "Team experience",
-    "clientsatis": "Customer staisfaction",
-    "profile": {
-      "title": "Company profile",
-      "desc": "Since its establishment, Guangxi Hitosea Information Technology Co., Ltd.(HITOSEA) has been focusing on the innovation of cutting-edge technologies in the field of network security, providing network security products and services including border security, cloud security, data security, intranet security, and is committed to providing users with comprehensive, smarter, and zero-disturbance network security solutions, and is a dynamic technology company with a young and energetic team.",
-      "alt": "Guangxi Dolphin Have Sea Information Technology Company, HITOSEA, Dolphin Have Sea, Guangxi Dolphin Have Sea"
-    },
-    "scenapply": {
-      "title": "Scenario Application",
-      "desc": "The product supports a variety of application scenarios to help team collaboration",
-      "cardtitle_one": "Edge Security",
-      "cardtitle_two": "Cloud Security",
-      "cardtitle_three": "Data Security",
-      "cardtitle_four": "Intranet Security",
-      "cardesc_one": "HITOSEA next-generation firewall, intrusion prevention/intrusion detection system, cloud sandbox and other products provide users with comprehensive intelligent security protection such as access control to network boundaries, deep attack detection and APT attack detection.",
-      "cardesc_two": "We provide safe and reliable high-proof cloud servers to solve the primary network security risks faced by servers, alleviate the risk of business interruption due to flooding attacks, and meet the needs of regular security operations.",
-      "cardesc_three": "Database audit and data leakage protection system can protect sensitive data and documents, identify data and monitor operations, and block data theft by internal and external personnel through the network, e-mail and other channels.",
-      "cardesc_four": "Web application firewall and web anti-tampering system provide overall security protection for the application system, effectively blocking malicious behaviors such as web tampering and attacks."
-    },
-    "suggest": {
-      "title": "We'd love to hear from you",
-      "desc": "Have questions about pricing, plans or products? Please fill out the form and we will contact you.",
-      "name": "Name",
-      "name_placeholder": "Please enter a nickname",
-      "email": "Email",
-      "email_placeholder": "Please enter your email address",
-      "mes": "Message",
-      "mes_placeholder": "Optional",
-      "btn": "Submit",
-      "phone_alt": "Contact Mobile:13471168831",
-      "email_alt": "Contact Email",
-      "sub_alt": "Submitted"
-    }
+      {
+        "title": "Enterprise Apps & Open Platform",
+        "rows": [
+          ["App Store & built-in apps (OKR / Approvals / CRM / Assets / KPI)", "Core", "Included", "Full Access", "Custom Apps"],
+          ["Site-wide Manticore vector semantic search", "Included", "Included", "Included", "Included"],
+          ["LDAP / Active Directory directory sync", "Included", "Included", "Included", "Custom SSO / OIDC"],
+          ["Multi-vendor mobile push notifications (DooPush)", "Included", "Included", "Included", "Included"],
+          ["REST API, Personal Access Tokens (PAT) & Micro-App SDK", "Included", "Included", "Full Access", "Guided Integration"],
+          ["Open source access for secondary development", "Included", "Included", "Full Access", "Assisted"]
+        ]
+      },
+      {
+        "title": "Clients & Support",
+        "rows": [
+          ["All platforms (Web / macOS / Windows / Linux / iOS / Android)", "Included", "Included", "Included", "Custom Signed Builds"],
+          ["Multi-tab desktop client & standalone app windows", "Included", "Included", "Included", "Included"],
+          ["1-on-1 technical support & dedicated account manager", "Community", "Included", "Included + 1yr VIP", "Dedicated"],
+          ["ERP / OA / HR integration & custom engineering", "—", "—", "On Request", "Turnkey Delivery"]
+        ]
+      }
+    ],
+    "welfareTitle": "Education, Nonprofit & Creator Programs",
+    "welfareSub": "Supporting schools, nonprofits, and community storytellers worldwide.",
+    "welfareItems": [
+      {
+        "title": "Education · 50% Off",
+        "desc": "Verified students and faculty receive 50% off DooTask Pro.",
+        "cta": "Apply for Education"
+      },
+      {
+        "title": "Nonprofits · 50% Off",
+        "desc": "Registered nonprofit organizations qualify for a 50% Pro license discount.",
+        "cta": "Apply for Nonprofit"
+      },
+      {
+        "title": "Creators · Free Pro License",
+        "desc": "Share quality #DooTask content (40+ likes kept for 3 months) to earn Pro access up to a lifetime license.",
+        "cta": "Submit Post"
+      }
+    ]
   },
   "download": {
-    "headtitle": "Download Center - DooTask",
-    "title": "Download DooTask client",
-    "desc": "Also supports iOS, Android, macOS, Windows versions",
-    "scan": "Download",
-    "load": "Download",
-    "other": "Other Versions",
-    "alttips": "DooTask, Download Centre",
-    "log": {
-      "title": "Logs",
-      "headline": "DooTask Update Log",
-      "new": "update",
-      "more": "More Logs"
-    }
+    "heroTitle": "Download DooTask",
+    "heroSub": "Stay seamlessly in sync across desktop, mobile, and the web.",
+    "detectedPrefix": "Detected your platform:",
+    "recommendedBtn": "Download Recommended",
+    "platforms": {
+      "mac": { "name": "macOS", "desc": "Multi-tab desktop workspace with built-in screenshot & PDF export" },
+      "win": { "name": "Windows", "desc": "Native Windows app with instant alerts and local file shortcuts" },
+      "linux": { "name": "Linux", "desc": "Lightweight packages for x64 and ARM64 desktops" },
+      "ios": { "name": "iOS", "desc": "Official App Store release with smooth gestures and push alerts" },
+      "android": { "name": "Android", "desc": "Redesigned native app with reliable background notifications" }
+    },
+    "macArm": "Apple Silicon (ARM64)",
+    "macIntel": "Intel (x64)",
+    "winX64": "Windows x64",
+    "winArm": "Windows ARM64",
+    "linuxX64": "Linux x64",
+    "linuxArm": "Linux ARM64",
+    "iosStore": "Open App Store",
+    "iosScan": "Scan for iOS",
+    "androidApk": "Download APK",
+    "allReleases": "Browse all releases on GitHub",
+    "serverCardTitle": "Deploying for Your Organization?",
+    "serverCardDesc": "Spin up your private server in 5 minutes with Docker or offline installation packages.",
+    "serverCardBtn": "Read Deployment Guide",
+    "changelogTitle": "Latest Updates",
+    "changelogMore": "View full changelog"
   },
   "log": {
-    "headtitle": "Logs - DooTask",
-    "description": "Lightweight open source online project task management tool to help teams efficiently advance their projects and make work easier."
+    "title": "Changelog",
+    "sub": "Every major upgrade and milestone shipped to DooTask.",
+    "loading": "Loading changelog...",
+    "fallbackNote": "Showing recent highlights. Visit GitHub Releases for complete commit history."
   },
-  "appstore": {
-    "headtitle": "App Store - Explore More Apps",
-    "description": "Discover and install various high-quality applications to improve your work efficiency",
-    "btn": "Go Now",
-    "features": {
-      "title01": "Diversified applications",
-      "desc01": "Covering various office, collaboration, efficiency, tools and other rich applications to meet the needs of different scenarios.",
-      "title02": "Convenient installation",
-      "desc02": "Support multiple installation methods such as local upload, URL, GitHub, etc., to quickly integrate new applications.",
-      "title03": "Official review",
-      "desc03": "All listed applications have undergone official review to ensure safety and reliability.",
-      "title04": "Continuous updates",
-      "desc04": "Continuous maintenance and upgrading of applications, continuous improvement of functions, and better user experience.",
-      "title05": "Multi language support",
-      "desc05": "Both the application and platform support multiple languages and are compatible with global users.",
-      "title06": "Safe and reliable",
-      "desc06": "Strict permission management and security mechanisms ensure data and system security."
-    },
-    "installation": {
-      "title": "Installation method",
-      "localins": {
-        "title": "Local application installation",
-        "desc": "Package the application directory into zip or tar.gz format and upload it directly to the platform for installation.",
-        "li01": "Log in to DooTask with an administrator account",
-        "li02": "Enter the app store and click 'Upload Local App'",
-        "li03": "Select the compressed application package and submit for installation"
-      },
-      "urlins": {
-        "title": "URL installation",
-        "desc": "Upload the application package to the server, fill in the accessible download link, and the platform will automatically pull and install it.",
-        "li01": "Upload the application package to the server and obtain the download link",
-        "li02": "Log in to DooTask with an administrator account",
-        "li03": "Enter the app store and click 'Install from URL'",
-        "li04": "Enter the application package URL and submit for installation"
-      },
-      "gitins": {
-        "title": "GitHub installation",
-        "desc": "Fill in the GitHub repository address, and the platform will automatically pull the code and install the application.",
-        "li01": "Submit the application code to GitHub to ensure that the repository structure is standardized",
-        "li02": "Log in to DooTask with an administrator account",
-        "li03": "Enter the app store and click 'Install from URL'",
-        "li04": "Enter the GitHub repository address and submit for installation"
-      }
-    },
-    "popular": {
-      "title": "Popular applications",
-      "install": "Go to",
-      "minder": {
-        "name": "Minder",
-        "desc": "The Minder plugin provides the ability to draw and edit mind maps for DooTask. Users can directly create, view, and modify mind maps within the platform, helping to clarify ideas, plan projects, and improve team collaboration efficiency."
-      },
-      "airobot": {
-        "name": "AI Robot",
-        "desc": "The AI plugin provides intelligent capabilities for DooTask, integrating multiple mainstream language models. These AI models can be uniformly configured and called in DooTask for various scenarios such as task suggestions and content generation, significantly improving team efficiency."
-      },
-      "zinc": {
-        "name": "ZincSearch",
-        "desc": "ZincSearch is a high-performance full-text search engine plugin designed specifically for Dootask system optimization. It is developed in Go language and based on the Bluge index library, making it a lightweight alternative to Elasticsearch."
-      },
-      "okr": {
-        "name": "OKR",
-        "desc": "This is a DooTask plugin for Goal and Key Results (OKR) management. Through this plugin, you can implement goal management, progress tracking, team collaboration, and other functions in DooTask, helping teams better set and achieve goals."
-      },
-      "viewmore": "View more",
-      "load": "download",
-      "usr": "user",
-      "rate": "score"
-    },
-    "development": {
-      "title": "How to develop your own application",
-      "structure": {
-        "title": "Directory Structure and Configuration Files",
-        "li01": "Config. yml: Basic application information and configuration (supports multiple languages, field configuration, menu items, etc.)",
-        "li02": "Docker-compose.yml: Define application container configuration",
-        "li03": "Nginx. conf: optional, defines Nginx proxy configuration",
-        "li04": "Logo.png/README.md: Application icon and documentation, supports multiple languages"
-      },
-      "suggest": {
-        "title": "Development suggestions",
-        "li01": "Unified use of TailwindCSS to improve interface consistency",
-        "li02": "pass through",
-        "li002": "Dootask/tools interacts with the main application",
-        "li03": "Follow the semantic version number specification",
-        "li04": "Configure support for multiple languages and environment variables",
-        "li05": "Avoid hard coding sensitive information to ensure security",
-        "li06": "Container image optimization, reasonable use of caching mechanism"
-      },
-      "build": {
-        "title": "Packaging and publishing process",
-        "li01": "Confirm that the application directory structure is complete",
-        "li02": "Package in zip or tar.gz format",
-        "li03": "Log in to DooTask User Center",
-        "li04": "Click on 'Submit Application' to upload the compressed file",
-        "li05": "Fill in application information and submit for review",
-        "li06": "Automatically list and publish after approval"
-      },
-      "support": {
-        "title": "Support and Community",
-        "li01": "Submit issues through GitHub Issues",
-        "li02": "Visit official documentation for assistance",
-        "li03": "Join the official community and participate in discussions",
-        "li04": "Follow the update log to learn about version changes",
-        "li05": "Contact technical support via email or phone",
-        "li06": "Actively participate in community contribution plugins"
-      }
-    }
+  "about": {
+    "heroTitle": "A Modern Workspace Every Organization Truly Owns",
+    "heroSub": "Built and maintained by Guangxi Ajax Network Technology Co., Ltd., DooTask was created on a simple conviction: great team collaboration should be calm, AI-native, and 100% under your own control.",
+    "stats": [
+      { "val": "2020", "label": "Founded" },
+      { "val": "10,000+", "label": "Self-Hosted Instances" },
+      { "val": "Open Source", "label": "Transparent & Extensible" }
+    ],
+    "beliefTitle": "What We Believe",
+    "beliefs": [
+      { "title": "Calm by Design", "desc": "We hide complexity behind clean, intuitive interfaces so every employee feels at home immediately." },
+      { "title": "Data Sovereignty First", "desc": "Private and offline deployment are first-class citizens, ensuring your knowledge stays yours." },
+      { "title": "Built for the Long Term", "desc": "One-time licensing and open source code let your workspace evolve alongside your business." }
+    ],
+    "contactTitle": "Let's Talk",
+    "contactSub": "Whether you'd like a live walkthrough, enterprise licensing, or custom integration advice, our team is ready to help.",
+    "contactBtn": "Book a Demo"
+  },
+  "consult": {
+    "titleContact": "Book a Demo & Contact Advisors",
+    "titleBuy": "Licensing & Deployment Inquiry",
+    "titleCustom": "Enterprise Custom Inquiry",
+    "titleWelfare": "Education / Nonprofit / Creator Application",
+    "desc": "Scan via WeChat or email us directly for a 1-on-1 demo, quote, or private deployment walkthrough.",
+    "formDesc": "Leave your contact details and requirements — our advisors will get back to you promptly.",
+    "tabQr": "Direct Contact",
+    "tabForm": "Leave a Message",
+    "wechatLabel": "Scan WeChat QR to connect",
+    "emailLabel": "Email: service{'@'}hitosea.com",
+    "qqLabel": "Community QQ Group: 546574618",
+    "fieldName": "Your Name (optional)",
+    "fieldNamePlaceholder": "e.g., Alex Chen / Acme Corp",
+    "fieldContact": "Contact Info",
+    "fieldContactPlaceholder": "Work email, phone, or WeChat ID",
+    "fieldMessage": "Message / Requirements",
+    "fieldMessagePlaceholder": "e.g., Team of ~80 people looking for Pro one-time license and private deployment…",
+    "submitBtn": "Send Message",
+    "submitting": "Sending…",
+    "formPrivacyHint": "Used solely by the DooTask team to follow up on your inquiry.",
+    "successTitle": "Message Sent",
+    "successDesc": "Your inquiry has been delivered to the DooTask team. We will reach out shortly.",
+    "sendAnother": "Send Another",
+    "errorContact": "Please enter a valid email, phone number, or WeChat ID.",
+    "errorMessage": "Please briefly describe your needs or message.",
+    "errorRateLimit": "Too many submissions. Please wait a moment and try again.",
+    "errorFailed": "Delivery failed. Please retry or email service{'@'}hitosea.com.",
+    "close": "Close"
   },
   "footer": {
-    "title": "Helps teams move projects forward efficiently and makes work easier.",
-    "links": "Links",
-    "product": "Product",
-    "solution": "Solutions",
-    "pricing": "Pricing",
-    "appstore": "App Store",
-    "about": "About Us",
-    "support": "Support",
-    "download": "Download Center",
-    "help": "Help Center",
-    "privacy": "Privacy Policy",
-    "api_docs": "API Document",
-    "community": "Community",
-    "QQ": "QQ group",
-    "QQ_alt": "group number：546574618"
+    "statusText": "All systems operational",
+    "colProduct": "Product",
+    "colAi": "AI Center",
+    "colResources": "Resources",
+    "colCompany": "Company",
+    "rights": "All rights reserved.",
+    "product": "Products",
+    "ai": "AI",
+    "price": "Pricing",
+    "download": "Download",
+    "docs": "Docs",
+    "log": "Changelog",
+    "about": "About",
+    "github": "GitHub",
+    "gitee": "Gitee",
+    "privacy": "Privacy",
+    "cookie": "Cookies",
+    "icp": "桂ICP备2021003642号-5",
+    "police": "桂公网安备 45010802000393号"
   },
   "cookie": {
-    "content": " We use first party cookies to improve your browsing experience on our website, to analyze our website traffic and to understand where our visitors are coming from. If you choose to opt-out, only strictly necessary cookies will be used.",
-    "agree_btn_text": "Allow cookies",
-    "reject_btn_text": "I decline",
-    "link_text": "Our cookie policy"
+    "text": "We use essential first-party cookies to remember your language and theme preferences.",
+    "accept": "Accept",
+    "decline": "Essential only",
+    "policy": "Learn more"
   },
-  "ad": {
-    "dialog_qr_code_tip": "Please scan the QR code to add our WeChat customer service representative for purchase"
-  },
-  "social": {
-    "group": "Group",
-    "wechat": "WeChat",
-    "phone": "Phone"
+  "aiWidget": {
+    "title": "DooTask AI",
+    "subtitle": "Docs, API & Product Knowledge",
+    "subtitleWithCount": "{count} docs & knowledge entries indexed",
+    "launcherTooltip": "Ask DooTask AI",
+    "welcomeTitle": "Hi! Ask me anything about DooTask.",
+    "welcomeDesc": "I know DooTask features, AI Center, Docker self-hosting, REST API, Micro-App SDK, and licensing — with direct links to official docs.",
+    "suggestionsLabel": "Suggested questions",
+    "placeholder": "Ask anything about DooTask…",
+    "thinking": "Searching docs & knowledge base…",
+    "sourcesLabel": "Sources",
+    "tagDocs": "Docs",
+    "tagKb": "KB",
+    "tagSite": "Site",
+    "actionConsult": "Book a Demo / Contact",
+    "actionDemo": "Try Live Demo",
+    "leadTitleContact": "Leave a Message / Book Demo",
+    "leadTitleBuy": "Request Quote & Licensing",
+    "leadTitleCustom": "Private Deployment & Custom Inquiry",
+    "leadTitleWelfare": "Education / Nonprofit Application",
+    "leadSwitchQr": "WeChat QR",
+    "leadNamePlaceholder": "Name (optional)",
+    "leadContactPlaceholder": "Email, phone, or WeChat *",
+    "leadSummaryPlaceholder": "Briefly describe your team size or requirements…",
+    "leadAutoHint": "Pre-filled from your chat — review & send",
+    "leadSubmitBtn": "Send to Team",
+    "leadSubmittedText": "Delivered to the DooTask team — we'll follow up shortly.",
+    "leadChipContact": "Leave a Message / Book Demo",
+    "leadChipBuy": "Request Quote / Message",
+    "leadChipCustom": "Private Deployment Inquiry",
+    "leadChipWelfare": "Education / Nonprofit",
+    "leadChipSubmitted": "Message sent · Follow up",
+    "newChat": "New chat",
+    "expand": "Expand to side drawer",
+    "collapse": "Switch to compact popover",
+    "close": "Close",
+    "send": "Send",
+    "stop": "Stop generating",
+    "disclaimer": "Answers are grounded in official DooTask docs.",
+    "rateLimited": "You're sending requests too quickly. Please wait a moment and try again.",
+    "networkError": "Request failed. Please check your connection and try again."
   }
 }

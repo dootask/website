@@ -10,5 +10,6 @@ services:
       - NUXT_PUBLIC_SITE_URL=${SITE_URL}
       - NUXT_PUBLIC_DEMO_URL=${DEMO_URL}
       - NUXT_PUBLIC_SAAS_URL=${SAAS_URL}
+      - NUXT_PUBLIC_DOCS_URL=${DOCS_URL:-/docs}
       - NUXT_PUBLIC_R2_PUBLIC_URL=${R2_PUBLIC_URL}
     restart: unless-stopped

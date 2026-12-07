@@ -1,17 +1,14 @@
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
-COPY . .
-RUN if [ -f help/package.json ]; then \
-      npm run build:help; \
-    elif [ -f help/index.html ]; then \
-      rm -rf public/help && mv help public/help; \
-    fi
+COPY package.json package-lock.json* ./
 RUN npm ci
-RUN npm run build:nuxt
 
-FROM node:20-alpine
+COPY . .
+RUN npm run build
+
+FROM node:22-alpine
 
 WORKDIR /app
 

@@ -21,7 +21,7 @@ For the purposes of this Privacy Policy:
 
 
 
-- Company: (referred to as either "the Company", "We", "Us" or "Our" in this Agreement) refers to Guangxi Hitosea Information Technology Co., No. 1411, 14/F, Building 1, Wuxiang Hangyang City, Liangqing District, Nanning City, Guangxi Zhuang Autonomous Region, China.
+- Company: (referred to as either "the Company", "We", "Us" or "Our" in this Agreement) refers to Guangxi Ajax Network Technology Co., Ltd., No. 1411, 14/F, Building 1, Wuxiang Hangyang City, Liangqing District, Nanning City, Guangxi Zhuang Autonomous Region, China.
 
 
 
@@ -239,4 +239,4 @@ If you have any questions about this Privacy Policy, You can contact us:
 
 
 
-- By phone number: 0771-3164099
+- By email: service@hitosea.com

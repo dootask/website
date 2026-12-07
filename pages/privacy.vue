@@ -1,62 +1,26 @@
 <template>
-  <div id="markdown-content" ref="PrivacyContentRef"></div>
+  <section class="py-16 sm:py-24">
+    <div class="max-w-[820px] mx-auto px-5 sm:px-7">
+      <article class="dt-prose" v-html="html" />
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
-import { onMounted, computed, ref } from 'vue';
-import { useI18n } from 'vue-i18n';
-import MarkdownIt from 'markdown-it';
+import { marked } from 'marked'
 
-// 使用 i18n 替代 themeStore
-const { t, locale } = useI18n();
+const { t, locale } = useI18n()
+const file = computed(() => (locale.value === 'en' ? '/privacy_en.md' : '/privacy.md'))
 
-const PrivacyContentRef = ref<HTMLElement | null>();
+const { data: md } = await useFetch<string>(file, {
+  responseType: 'text',
+  default: () => '',
+})
 
-const loadPrivacyPolicy = async () => {
-  // 确定要加载的文件
-  const markdownFile = locale.value === 'zh' ? '/privacy.md' : '/privacy_en.md';
+const html = computed(() => marked.parse(md.value || '') as string)
 
-  // 尝试获取文件内容
-  fetch(markdownFile)
-    .then((response) => response.text())
-    .then((markdownText) => {
-      const md = new MarkdownIt();
-      if (PrivacyContentRef.value) {
-        document.body.style.margin = '20px';
-        document.body.style.fontFamily = 'Arial, sans-serif';
-        PrivacyContentRef.value.innerHTML = md.render(markdownText);
-      }
-    })
-    .catch(() => {});
-};
-
-definePageMeta({
-  layout: 'blank',
-  navbar: false,
-});
-
-onMounted(loadPrivacyPolicy);
-
-// 动态设置页面元数据
-useHead({
-  title: computed(() =>
-    locale.value === 'zh' ? '隐私政策 - DooTask' : 'Privacy Policy - DooTask',
-  ),
-  meta: [
-    {
-      name: 'description',
-      content: computed(() =>
-        locale.value === 'zh'
-          ? 'DooTask是一款轻量级的开源在线项目任务管理工具'
-          : 'DooTask is a lightweight open-source online project task management tool',
-      ),
-    },
-    {
-      name: 'keywords',
-      content: t('seo.keywords'),
-    },
-  ],
-});
+useSeoMeta({
+  title: () => t('seo.privacyTitle'),
+  robots: 'noindex, nofollow',
+})
 </script>
-
-<style></style>
