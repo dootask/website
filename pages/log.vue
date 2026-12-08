@@ -52,7 +52,8 @@ const fallbackEn = `## v1.11.0
 - Launched Dedicated AI Employees with role-based memory, 3-tier permissions, task delegation, and proactive morning briefings.
 - Full-format AI document collaboration across Rich Text (inline Diff), Markdown, Code, Mind Maps, Draw.io 32.8, and OnlyOffice 10.0 with themed PPT deck generation.`
 
-const { data, pending } = await useFetch<{ data?: { updateLog?: string, source?: string } }>('/api/changelog', {
+const { data, pending } = await useFetch<{ data?: { updateLog?: string, source?: string, lang?: string } }>('/api/changelog', {
+  query: computed(() => ({ lang: locale.value === 'en' ? 'en' : 'zh' })),
   default: () => ({ data: { updateLog: '' } }),
 })
 

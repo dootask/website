@@ -49,7 +49,7 @@ node .claude/skills/dootask-website-sync/scripts/diff-release.mjs
 
 核对主程序 `resources/ai-kb/`、`language/original-web.txt` 与真实源码确认菜单名、字段名与权限边界（禁止凭空臆造），按以下清单同步：
 
-1. **官网更新日志离线快照**：将主程序 `CHANGELOG.md` 同步到 `server/assets/changelog-snapshot.md`（官网 `/log` 与文档站 `/changelog` 运行时均自动实时拉取同一 `/api/changelog` 接口，无需逐版本手写 `docs/changelog.mdx`；仅在发布大版本里程碑时顺手更新 `docs/changelog.mdx` / `docs/en/changelog.mdx` 内的离线兜底摘要即可）。
+1. **官网中英文更新日志离线快照**：`npm run kb:sync` 会自动将主程序 `CHANGELOG.md` 与 `CHANGELOG.en.md` 同步到 `server/assets/changelog-snapshot.md` 与 `server/assets/changelog-en-snapshot.md`（官网 `/log`、`/en/log` 与文档站 `/docs/changelog`、`/docs/en/changelog` 运行时均按语言实时拉取同一 `/api/changelog?lang=zh|en` 接口，无需逐版本手写 `docs/changelog.mdx`；仅在发布大版本里程碑时顺手更新 `docs/changelog.mdx` / `docs/en/changelog.mdx` 内的离线兜底摘要即可）。
 2. **版本覆盖说明**：检查 `docs/index.mdx` 与 `docs/en/index.mdx` 底部的版本号与应用生态覆盖说明是否需要递增。
 3. **功能文档页（中英对称）**：
    - 中文更新在 `docs/<section>/<page>.mdx`，英文镜像更新在 `docs/en/<section>/<page>.mdx`。

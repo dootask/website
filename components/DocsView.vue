@@ -614,8 +614,11 @@ const navigation = computed(() => docPayload.value?.navigation || [])
 const searchIndex = computed(() => docPayload.value?.searchIndex || [])
 
 // Live changelog feed (only fetched when viewing /docs/changelog or /docs/en/changelog)
-const { data: liveChangelogData, execute: fetchLiveChangelog } = await useFetch<{ data?: { updateLog?: string } }>('/api/changelog', {
+const changelogLang = computed(() => (isEn.value ? 'en' : 'zh'))
+const { data: liveChangelogData, execute: fetchLiveChangelog } = await useFetch<{ data?: { updateLog?: string, lang?: string } }>('/api/changelog', {
+  query: computed(() => ({ lang: changelogLang.value })),
   immediate: false,
+  watch: false,
   default: () => ({ data: { updateLog: '' } }),
 })
 
@@ -624,9 +627,9 @@ if (page.value?.isChangelog) {
 }
 
 watch(
-  () => page.value?.isChangelog,
-  (isCl) => {
-    if (isCl && !liveChangelogData.value?.data?.updateLog) {
+  () => [page.value?.isChangelog, changelogLang.value] as const,
+  ([isCl, lang]) => {
+    if (isCl && (!liveChangelogData.value?.data?.updateLog || liveChangelogData.value?.data?.lang !== lang)) {
       void fetchLiveChangelog()
     }
   },

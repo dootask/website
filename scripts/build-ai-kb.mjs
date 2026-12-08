@@ -412,12 +412,22 @@ console.log(
   `[kb:sync] Built ${outFile} (${sizeKB} KB) -> total=${allChunks.length} (site=${siteChunks.length}, docs=${docsChunks.length}, ai-kb=${aiKbChunks.length})`,
 )
 
-// Sync full CHANGELOG.md snapshot from main DooTask repo as Tier-3 fallback for /api/changelog
-const changelogSrc = path.resolve(rootDir, process.env.DOOTASK_CHANGELOG_FILE || '../dootask/CHANGELOG.md')
-const changelogDest = path.join(rootDir, 'server/assets/changelog-snapshot.md')
-if (fs.existsSync(changelogSrc)) {
-  const rawLog = fs.readFileSync(changelogSrc, 'utf8')
-  fs.writeFileSync(changelogDest, rawLog)
-  console.log(`[kb:sync] Synced ${changelogDest} (${Math.round(rawLog.length / 1024)} KB)`)
+// Sync full CHANGELOG.md & CHANGELOG.en.md snapshots from main DooTask repo as Tier-3 fallbacks for /api/changelog
+const changelogPairs = [
+  {
+    src: path.resolve(rootDir, process.env.DOOTASK_CHANGELOG_FILE || '../dootask/CHANGELOG.md'),
+    dest: path.join(rootDir, 'server/assets/changelog-snapshot.md'),
+  },
+  {
+    src: path.resolve(rootDir, process.env.DOOTASK_CHANGELOG_EN_FILE || '../dootask/CHANGELOG.en.md'),
+    dest: path.join(rootDir, 'server/assets/changelog-en-snapshot.md'),
+  },
+]
+for (const { src, dest } of changelogPairs) {
+  if (fs.existsSync(src)) {
+    const rawLog = fs.readFileSync(src, 'utf8')
+    fs.writeFileSync(dest, rawLog)
+    console.log(`[kb:sync] Synced ${dest} (${Math.round(rawLog.length / 1024)} KB)`)
+  }
 }
 

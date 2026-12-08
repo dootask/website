@@ -19,7 +19,9 @@ export default defineEventHandler(async (event) => {
   let body = page.markdown
   if (page.isChangelog) {
     try {
-      const live = await $fetch<{ data?: { updateLog?: string } }>('/api/changelog')
+      const live = await $fetch<{ data?: { updateLog?: string } }>('/api/changelog', {
+        query: { lang: page.lang },
+      })
       const liveMd = live?.data?.updateLog?.trim()
       if (liveMd) {
         body = `# ${page.title}\n\n> ${page.description}\n\nSource: https://www.dootask.com${page.url}\n\n${liveMd}\n`

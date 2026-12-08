@@ -1,13 +1,20 @@
+type ChangelogLang = 'zh' | 'en'
+
 interface CachedChangelog {
   updateLog: string
   source: 'r2' | 'github' | 'snapshot'
+  lang: ChangelogLang
   expiresAt: number
 }
 
 const CACHE_TTL_MS = 15 * 60 * 1000
-const DEFAULT_GITHUB_CHANGELOG = 'https://raw.githubusercontent.com/kuaifan/dootask/pro/CHANGELOG.md'
+const DEFAULT_GITHUB_CHANGELOG_ZH = 'https://raw.githubusercontent.com/kuaifan/dootask/pro/CHANGELOG.md'
+const DEFAULT_GITHUB_CHANGELOG_EN = 'https://raw.githubusercontent.com/kuaifan/dootask/pro/CHANGELOG.en.md'
 
-let cache: CachedChangelog | null = null
+const caches: Record<ChangelogLang, CachedChangelog | null> = {
+  zh: null,
+  en: null,
+}
 
 function normalizeChangelog(raw: string): string {
   let out = raw.replace(/\r\n/g, '\n').trim()
@@ -37,53 +44,94 @@ async function fetchTextWithTimeout(url: string, timeoutMs = 4000): Promise<stri
   }
 }
 
-export default defineEventHandler(async (event) => {
-  const now = Date.now()
-  if (cache && cache.expiresAt > now) {
-    return {
-      data: {
-        updateLog: cache.updateLog,
-        source: cache.source,
-      },
-    }
+async function resolveChangelogForLang(
+  lang: ChangelogLang,
+  r2Base: string,
+  now: number,
+): Promise<{ updateLog: string, source: 'r2' | 'github' | 'snapshot' } | null> {
+  const cached = caches[lang]
+  if (cached && cached.expiresAt > now) {
+    return { updateLog: cached.updateLog, source: cached.source }
   }
 
-  const config = useRuntimeConfig(event)
-  const r2Base = (process.env.R2_PUBLIC_URL || config.public.r2PublicUrl || '').replace(/\/+$/, '')
-  const githubUrl = (process.env.CHANGELOG_GITHUB_URL || DEFAULT_GITHUB_CHANGELOG).trim()
+  const r2File = lang === 'en' ? 'changelog-en.md' : 'changelog.md'
+  const githubUrl = (
+    lang === 'en'
+      ? (process.env.CHANGELOG_EN_GITHUB_URL || DEFAULT_GITHUB_CHANGELOG_EN)
+      : (process.env.CHANGELOG_GITHUB_URL || DEFAULT_GITHUB_CHANGELOG_ZH)
+  ).trim()
+  const snapshotKey = lang === 'en' ? 'changelog-en-snapshot.md' : 'changelog-snapshot.md'
 
   // Tier 1: Cloudflare R2 (primary production source)
   if (r2Base) {
-    const r2Text = await fetchTextWithTimeout(`${r2Base}/changelog.md`, 4000)
-    if (r2Text) {
+    const r2Text = await fetchTextWithTimeout(`${r2Base}/${r2File}`, 4000)
+    if (r2Text && r2Text.includes('## ')) {
       const normalized = normalizeChangelog(r2Text)
-      cache = { updateLog: normalized, source: 'r2', expiresAt: now + CACHE_TTL_MS }
-      return { data: { updateLog: normalized, source: 'r2' } }
+      caches[lang] = { updateLog: normalized, source: 'r2', lang, expiresAt: now + CACHE_TTL_MS }
+      return { updateLog: normalized, source: 'r2' }
     }
   }
 
-  // Tier 2: GitHub raw CHANGELOG.md (dynamic fallback when R2 is not configured/unreachable)
+  // Tier 2: GitHub raw CHANGELOG(.en).md
   if (githubUrl) {
     const ghText = await fetchTextWithTimeout(githubUrl, 4000)
     if (ghText && ghText.includes('## ')) {
       const normalized = normalizeChangelog(ghText)
-      cache = { updateLog: normalized, source: 'github', expiresAt: now + CACHE_TTL_MS }
-      return { data: { updateLog: normalized, source: 'github' } }
+      caches[lang] = { updateLog: normalized, source: 'github', lang, expiresAt: now + CACHE_TTL_MS }
+      return { updateLog: normalized, source: 'github' }
     }
   }
 
-  // Tier 3: Bundled full CHANGELOG.md snapshot (instant offline-safe fallback)
+  // Tier 3: Bundled full snapshot (instant offline-safe fallback)
   const storage = useStorage('assets:server')
-  const snapRaw = await storage.getItem<string>('changelog-snapshot.md')
+  const snapRaw = await storage.getItem<string>(snapshotKey)
   const normalized = snapRaw ? normalizeChangelog(String(snapRaw)) : ''
   if (normalized) {
-    cache = { updateLog: normalized, source: 'snapshot', expiresAt: now + 5 * 60 * 1000 }
+    caches[lang] = { updateLog: normalized, source: 'snapshot', lang, expiresAt: now + 5 * 60 * 1000 }
+    return { updateLog: normalized, source: 'snapshot' }
+  }
+
+  return null
+}
+
+export default defineEventHandler(async (event) => {
+  const now = Date.now()
+  const query = getQuery(event)
+  const requestedLang: ChangelogLang = String(query.lang || '').toLowerCase().startsWith('en') ? 'en' : 'zh'
+
+  const config = useRuntimeConfig(event)
+  const r2Base = (process.env.R2_PUBLIC_URL || config.public.r2PublicUrl || '').replace(/\/+$/, '')
+
+  const primary = await resolveChangelogForLang(requestedLang, r2Base, now)
+  if (primary) {
+    return {
+      data: {
+        updateLog: primary.updateLog,
+        source: primary.source,
+        lang: requestedLang,
+      },
+    }
+  }
+
+  // Graceful fallback to zh if en source is unavailable
+  if (requestedLang === 'en') {
+    const fallback = await resolveChangelogForLang('zh', r2Base, now)
+    if (fallback) {
+      return {
+        data: {
+          updateLog: fallback.updateLog,
+          source: fallback.source,
+          lang: 'zh',
+        },
+      }
+    }
   }
 
   return {
     data: {
-      updateLog: normalized,
+      updateLog: '',
       source: 'snapshot',
+      lang: requestedLang,
     },
   }
 })
