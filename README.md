@@ -1,6 +1,6 @@
 # DooTask Website & Docs
 
-DooTask 官网（基于 Nuxt 3 + Tailwind CSS v4 构建）与帮助文档中心（`docs/`，基于 Mintlify 规范构建，支持中英双语）。
+DooTask 官网与原生内置帮助文档中心（基于 Nuxt 3 + Tailwind CSS v4 + Shiki 预编译构建，支持中英双语、单镜像自托管）。
 
 ## 目录结构
 
@@ -11,27 +11,26 @@ DooTask 官网（基于 Nuxt 3 + Tailwind CSS v4 构建）与帮助文档中心�
 ├── i18n/locales/        # 中英双语文案（zh.json / en.json）
 ├── server/              # Nitro 服务端路由（R2 下载分发、客户端自动更新、/healthz、/help 301 跳转）
 ├── public/              # 品牌图标、二维码、备案图标、精修截图与法律协议
-└── docs/                # Mintlify 文档站源码（docs.json + 中英双语 MDX + images/）
+└── docs/                # 帮助文档源码（docs.json 导航 + 中英双语 MDX + images/，构建期预编译入 Nuxt）
 ```
 
 ## 本地开发与构建
 
 ```bash
 npm install
-npm run dev        # 启动官网开发服务
+npm run dev        # 启动官网与内置 /docs/ 开发服务（编辑 docs/**/*.mdx 自动热更新）
+npm run kb:sync    # 同步 AI 知识库索引并预编译 /docs/ 文档数据（含 Shiki 语法高亮）
+npm run check:docs # 校验所有文档页、内部链接与 /docs/images/ 截图完整性
 npm run lint       # ESLint 检查
 npm run typecheck  # TypeScript 类型检查
-npm run build      # 构建生产产物 .output/
+npm run build      # 预编译索引/文档并构建生产产物 .output/
 ```
 
-### 预览帮助文档（Mintlify）
+### 内置帮助文档（`/docs`）
 
-```bash
-cd docs
-npx mintlify dev
-```
-
-在 Mintlify 控制台绑定本仓库并将根目录设为 `/docs`，按子路径 `/docs` 挂载至 `https://www.dootask.com/docs` 即可上线；旧版 `/help` 与 `/help/*` 路径已通过 Nitro 服务端自动 301 重定向到 `/docs`。
+文档中心已完全内置于 Nuxt 应用，**无需 Mintlify 云端或额外预览端口**：
+- 开发时直接访问 `http://localhost:3000/docs/` 与 `/docs/en/`，修改 `docs/**/*.mdx` 或 `docs/docs.json` 自动触发 `< 200ms` 重编与页面刷新；
+- 生产构建时由 `npm run build` 自动预编译为 `server/assets/docs-data.json` 并通过 `nitro.publicAssets` 挂载 `docs/images/`，单 Docker 镜像直接服务全站与双语文档，旧版 `/help` 与 `/help/*` 路径自动 301 重定向到 `/docs/*`。
 
 ## 环境变量与 Docker 部署
 

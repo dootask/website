@@ -1,49 +1,5 @@
 {
-  "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
   "name": "DooTask",
-  "colors": {
-    "primary": "#52AD36",
-    "light": "#7BC95E",
-    "dark": "#256814"
-  },
-  "favicon": "/images/favicon.ico",
-  "logo": {
-    "light": "/images/logo-light.svg",
-    "dark": "/images/logo-dark.svg",
-    "href": "https://www.dootask.com"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "官网",
-        "href": "https://www.dootask.com"
-      },
-      {
-        "label": "应用商城",
-        "href": "https://appstore.dootask.com"
-      },
-      {
-        "label": "下载",
-        "href": "https://www.dootask.com/download"
-      },
-      {
-        "label": "GitHub",
-        "href": "https://github.com/kuaifan/dootask"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "免费体验",
-      "href": "https://demo.dootask.com"
-    }
-  },
-  "footer": {
-    "socials": {
-      "github": "https://github.com/kuaifan/dootask",
-      "website": "https://www.dootask.com"
-    }
-  },
   "navigation": {
     "languages": [
       {

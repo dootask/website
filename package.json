@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "npm run kb:sync && nuxt build",
-    "kb:sync": "node scripts/build-ai-kb.mjs && node scripts/build-docs-search.mjs",
+    "kb:sync": "node scripts/build-ai-kb.mjs && node scripts/build-docs-data.mjs",
+    "check:docs": "node scripts/check-docs.mjs",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -31,6 +32,7 @@
     "@nuxt/eslint": "^0.7.5",
     "eslint": "^9.18.0",
     "prettier": "^3.4.2",
+    "shiki": "^4.6.1",
     "vue-tsc": "^2.2.8"
   }
 }

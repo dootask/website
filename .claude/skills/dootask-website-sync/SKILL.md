@@ -118,11 +118,11 @@ node .claude/skills/dootask-website-sync/scripts/build-hero.mjs \
 依次执行以下 4 项校验（任一失败立即停止修复）：
 
 ```shell
-# 1. 重建官网 AI 知识库（server/assets/ai-kb-index.json）与文档全文搜索索引（docs/search-index.js）
+# 1. 重建官网 AI 知识库（server/assets/ai-kb-index.json）与内置文档数据（server/assets/docs-data.json，含 Shiki 高亮与搜索索引）
 npm run kb:sync
 
-# 2. 校验 Mintlify 文档死链与缺失图片
-cd docs && npx mintlify broken-links && cd ..
+# 2. 校验内置文档死链、缺失图片与未编译标签
+npm run check:docs
 
 # 3. TypeScript 类型检查
 npm run typecheck

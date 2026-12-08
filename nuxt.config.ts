@@ -1,19 +1,99 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
+
+const rootDir = fileURLToPath(new URL('.', import.meta.url))
+const docsDir = path.join(rootDir, 'docs')
+
+function loadDocSitemapUrls(): string[] {
+  try {
+    const cfg = JSON.parse(fs.readFileSync(path.join(docsDir, 'docs.json'), 'utf8'))
+    const urls: string[] = []
+    for (const langObj of cfg.navigation?.languages || []) {
+      for (const tab of langObj.tabs || []) {
+        for (const grp of tab.groups || []) {
+          for (const slug of grp.pages || []) {
+            if (slug === 'index') urls.push('/docs/')
+            else if (slug === 'en/index') urls.push('/docs/en/')
+            else urls.push(`/docs/${slug}`)
+          }
+        }
+      }
+    }
+    return urls
+  }
+  catch {
+    return ['/docs/', '/docs/en/']
+  }
+}
+
+function docsHotReloadPlugin() {
+  let rebuilding = false
+  let pending = false
+  return {
+    name: 'dootask-docs-hot-reload',
+    apply: 'serve' as const,
+    configureServer(server: { watcher: { add: (p: string) => void, on: (ev: string, fn: (file: string) => void) => void }, ws: { send: (msg: { type: string }) => void } }) {
+      server.watcher.add(docsDir)
+      const rebuild = async () => {
+        if (rebuilding) {
+          pending = true
+          return
+        }
+        rebuilding = true
+        try {
+          const { buildDocsData } = await import('./scripts/build-docs-data.mjs')
+          await buildDocsData()
+          server.ws.send({ type: 'full-reload' })
+        }
+        catch (err) {
+          console.error('[docs-hmr] rebuild failed:', err)
+        }
+        finally {
+          rebuilding = false
+          if (pending) {
+            pending = false
+            void rebuild()
+          }
+        }
+      }
+      const onFile = (file: string) => {
+        if (file.startsWith(docsDir) && (file.endsWith('.mdx') || file.endsWith('docs.json'))) {
+          void rebuild()
+        }
+      }
+      server.watcher.on('change', onFile)
+      server.watcher.on('add', onFile)
+      server.watcher.on('unlink', onFile)
+    },
+  }
+}
 
 export default defineNuxtConfig({
   ssr: true,
   compatibilityDate: '2025-05-01',
   devtools: { enabled: false },
 
+  nitro: {
+    publicAssets: [
+      {
+        baseURL: '/docs/images',
+        dir: path.join(docsDir, 'images'),
+        maxAge: 60 * 60 * 24 * 30,
+      },
+    ],
+  },
+
   devServer: {
     host: '0.0.0.0',
   },
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), docsHotReloadPlugin()],
   },
 
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/docs.css'],
 
   components: [
     {
@@ -45,6 +125,7 @@ export default defineNuxtConfig({
 
   sitemap: {
     cacheMaxAgeSeconds: 3600,
+    urls: loadDocSitemapUrls,
     exclude: ['/cookie', '/privacy', '/zh/cookie', '/zh/privacy', '/en/cookie', '/en/privacy'],
   },
 
@@ -98,6 +179,10 @@ export default defineNuxtConfig({
     '/appstore': { redirect: { to: '/product#apps', statusCode: 301 } },
     '/zh/appstore': { redirect: { to: '/zh/product#apps', statusCode: 301 } },
     '/en/appstore': { redirect: { to: '/en/product#apps', statusCode: 301 } },
+    '/zh/docs': { redirect: { to: '/docs/', statusCode: 301 } },
+    '/zh/docs/**': { redirect: { to: '/docs/**', statusCode: 301 } },
+    '/en/docs': { redirect: { to: '/docs/en/', statusCode: 301 } },
+    '/en/docs/**': { redirect: { to: '/docs/en/**', statusCode: 301 } },
   },
 
   app: {

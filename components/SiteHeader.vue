@@ -126,7 +126,16 @@
         >
           {{ $t('nav.download') }}
         </NuxtLink>
+        <NuxtLink
+          v-if="isDocsInternal"
+          :to="docsUrl"
+          class="px-3.5 py-2 rounded-xl text-[13.5px] font-medium transition-colors"
+          :class="isDocsActive ? 'text-ink bg-black/[0.04] dark:bg-white/[0.07]' : 'text-ink-2 hover:text-ink'"
+        >
+          {{ $t('nav.docs') }}
+        </NuxtLink>
         <a
+          v-else
           :href="docsUrl"
           class="px-3.5 py-2 rounded-xl text-[13.5px] font-medium text-ink-2 hover:text-ink transition-colors"
         >
@@ -153,7 +162,7 @@
       <!-- Right Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <NuxtLink
-          :to="switchLocalePath(otherLocale)"
+          :to="switchLangTarget"
           class="hidden sm:inline-flex items-center justify-center h-8 px-2.5 rounded-lg text-[13px] font-medium text-ink-2 hover:text-ink hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
         >
           {{ $t('nav.switchLang') }}
@@ -216,7 +225,10 @@
       <NuxtLink :to="localePath('/download')" class="block px-3.5 py-2.5 rounded-xl text-[15px] font-medium text-ink hover:bg-bg-subtle" @click="mobileOpen = false">
         {{ $t('nav.download') }}
       </NuxtLink>
-      <a :href="docsUrl" class="block px-3.5 py-2.5 rounded-xl text-[15px] font-medium text-ink hover:bg-bg-subtle" @click="mobileOpen = false">
+      <NuxtLink v-if="isDocsInternal" :to="docsUrl" class="block px-3.5 py-2.5 rounded-xl text-[15px] font-medium text-ink hover:bg-bg-subtle" @click="mobileOpen = false">
+        {{ $t('nav.docs') }}
+      </NuxtLink>
+      <a v-else :href="docsUrl" class="block px-3.5 py-2.5 rounded-xl text-[15px] font-medium text-ink hover:bg-bg-subtle" @click="mobileOpen = false">
         {{ $t('nav.docs') }}
       </a>
       <NuxtLink :to="localePath('/log')" class="block px-3.5 py-2.5 rounded-xl text-[15px] font-medium text-ink hover:bg-bg-subtle" @click="mobileOpen = false">
@@ -225,7 +237,7 @@
 
       <div class="pt-3 mt-2 border-t border-line flex items-center justify-between gap-2.5">
         <NuxtLink
-          :to="switchLocalePath(otherLocale)"
+          :to="switchLangTarget"
           class="px-4 py-2 rounded-xl text-sm font-medium text-ink-2 hover:text-ink bg-bg-subtle"
           @click="mobileOpen = false"
         >
@@ -276,6 +288,19 @@ const navWrapRef = ref<HTMLElement | null>(null)
 let closeTimer: ReturnType<typeof setTimeout> | null = null
 
 const otherLocale = computed(() => (locale.value === 'zh' ? 'en' : 'zh'))
+const isDocsInternal = computed(() => docsUrl.value.startsWith('/'))
+const isDocsActive = computed(() => route.path === '/docs' || route.path.startsWith('/docs/'))
+const switchLangTarget = computed(() => {
+  if (isDocsActive.value) {
+    const rest = route.path.replace(/^\/docs\/?/, '').replace(/\/+$/, '')
+    if (rest === 'en' || rest.startsWith('en/')) {
+      const zhSlug = rest.replace(/^en\/?/, '')
+      return zhSlug ? `/docs/${zhSlug}` : '/docs/'
+    }
+    return rest ? `/docs/en/${rest}` : '/docs/en/'
+  }
+  return switchLocalePath(otherLocale.value)
+})
 
 const productMenu = [
   { to: '/product#workspace', title: 'navMenu.workspaceTitle', desc: 'navMenu.workspaceDesc', icon: FolderKanban },

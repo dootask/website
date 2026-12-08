@@ -405,7 +405,7 @@
         class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-line-strong dt-window-shadow text-[12.5px] font-medium text-ink opacity-0 translate-x-1 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap"
       >
         <span>{{ $t('aiWidget.launcherTooltip') }}</span>
-        <kbd class="px-1.5 py-0.5 rounded bg-bg-subtle border border-line text-[10.5px] text-ink-3 font-mono">⌘K</kbd>
+        <span class="px-1.5 py-0.5 rounded bg-bg-subtle border border-line text-[11px] font-semibold text-ink-3">{{ shortcutLabel('I') }}</span>
       </span>
 
       <button
@@ -443,6 +443,7 @@ import type { AiChatMessage, AiCitation, AiLeadDraft } from '~/composables/useAi
 const route = useRoute()
 const { t, locale } = useI18n()
 const { demoUrl } = useDooSite()
+const { shortcutLabel } = useShortcutHint()
 const { isOpen: isConsultOpen, openConsult } = useConsultModal()
 const {
   isOpen,
@@ -450,12 +451,22 @@ const {
   messages,
   sessionLeadDraft,
   sessionLeadSubmitted,
+  pendingPrompt,
   closeAssistant,
   toggleAssistant,
   toggleExpanded,
   markSessionLeadSubmitted,
   resetMessages,
 } = useAiAssistant()
+
+watch(pendingPrompt, (q) => {
+  const trimmed = (q || '').trim()
+  if (!trimmed) return
+  pendingPrompt.value = ''
+  nextTick(() => {
+    sendQuestion(trimmed)
+  })
+})
 
 const DEFAULT_DRAWER_WIDTH = 580
 const MIN_DRAWER_WIDTH = 420
@@ -772,10 +783,6 @@ function handleMessageAreaClick(e: MouseEvent) {
 }
 
 function handleSourceClick(e: MouseEvent, url: string) {
-  if (url.startsWith('/docs')) {
-    // Full navigation to docs subpath
-    return
-  }
   if (url.startsWith('/')) {
     e.preventDefault()
     navigateTo(url)
@@ -1060,7 +1067,7 @@ async function sendQuestion(question: string) {
 }
 
 function handleKeydown(e: KeyboardEvent) {
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'i') {
     e.preventDefault()
     toggleAssistant()
     if (isOpen.value) {

@@ -30,9 +30,15 @@ export function useAiAssistant() {
   const messages = useState<AiChatMessage[]>('dootask-ai-messages', () => [])
   const sessionLeadDraft = useState<AiLeadDraft | null>('dootask-ai-lead-draft', () => null)
   const sessionLeadSubmitted = useState<boolean>('dootask-ai-lead-submitted', () => false)
+  const pendingPrompt = useState<string>('dootask-ai-pending-prompt', () => '')
 
   function openAssistant() {
     isOpen.value = true
+  }
+
+  function askAssistant(prompt: string) {
+    isOpen.value = true
+    pendingPrompt.value = prompt
   }
 
   function closeAssistant() {
@@ -91,7 +97,9 @@ export function useAiAssistant() {
     messages,
     sessionLeadDraft,
     sessionLeadSubmitted,
+    pendingPrompt,
     openAssistant,
+    askAssistant,
     closeAssistant,
     toggleAssistant,
     toggleExpanded,

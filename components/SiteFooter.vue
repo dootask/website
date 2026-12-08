@@ -52,7 +52,10 @@
           <h4 class="text-[12.5px] font-semibold text-white mb-4">{{ $t('footer.colResources') }}</h4>
           <ul class="space-y-2.5">
             <li><a :href="appstoreUrl" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">{{ $t('nav.appstore') }}</a></li>
-            <li><a :href="docsUrl" class="hover:text-white transition-colors">{{ $t('footer.docs') }}</a></li>
+            <li>
+              <NuxtLink v-if="docsUrl.startsWith('/')" :to="docsUrl" class="hover:text-white transition-colors">{{ $t('footer.docs') }}</NuxtLink>
+              <a v-else :href="docsUrl" class="hover:text-white transition-colors">{{ $t('footer.docs') }}</a>
+            </li>
             <li><NuxtLink :to="localePath('/download')" class="hover:text-white transition-colors">{{ $t('footer.download') }}</NuxtLink></li>
             <li><NuxtLink :to="localePath('/price')" class="hover:text-white transition-colors">{{ $t('footer.price') }}</NuxtLink></li>
             <li><NuxtLink :to="localePath('/log')" class="hover:text-white transition-colors">{{ $t('footer.log') }}</NuxtLink></li>
