@@ -2,19 +2,10 @@
   <div class="min-h-screen flex flex-col">
     <!-- Mintlify / Cal.com Ultra-Minimal Pure Docs Header (L4 + N4) -->
     <header class="sticky top-0 z-40 dt-ml-header">
-      <!-- Row 1: L4 Brand Lockup + Center Narrow Search & Ask AI + Minimal Right Controls -->
+      <!-- Row 1: L4 Brand Lockup (Mobile: Logo + DooTask) + Desktop Center Search/AI + Clean Right Controls -->
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-        <!-- Left: Mobile Drawer Trigger + L4 Brand (Logo + DooTask Docs) -->
-        <div class="flex items-center gap-2.5 lg:w-[256px] shrink-0">
-          <button
-            type="button"
-            class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg dt-ml-icon-btn cursor-pointer"
-            :aria-label="isEn ? 'Open navigation' : '打开目录'"
-            @click="mobileSidebarOpen = true"
-          >
-            <PanelLeft class="w-4 h-4" />
-          </button>
-
+        <!-- Left: Brand (Mobile M4: Logo + DooTask; Desktop L4: Logo + DooTask Docs) -->
+        <div class="flex items-center lg:w-[256px] shrink-0">
           <NuxtLink
             :to="isEn ? '/docs/en/' : '/docs/'"
             class="inline-flex items-center gap-2 shrink-0 group"
@@ -32,13 +23,13 @@
             <span class="text-[16.5px] font-bold tracking-[-0.025em] leading-none dt-ml-heading">
               DooTask
             </span>
-            <span class="text-[15.5px] font-normal tracking-[-0.01em] leading-none dt-ml-muted -ml-0.5">
+            <span class="hidden sm:inline text-[15.5px] font-normal tracking-[-0.01em] leading-none dt-ml-muted -ml-0.5">
               Docs
             </span>
           </NuxtLink>
         </div>
 
-        <!-- Center: Cal.com / Mintlify Twin Monochrome Pills (Search ⌘K + Ask AI ⌘I) -->
+        <!-- Center (md+): Cal.com / Mintlify Twin Monochrome Pills (Search + Ask Assistant) -->
         <div class="hidden md:flex items-center gap-2">
           <button
             type="button"
@@ -64,71 +55,94 @@
           </button>
         </div>
 
-        <!-- Right: Ultra-Minimal Pure Docs Controls (Back to Website + Lang + Theme + Live Demo) -->
+        <!-- Right: Mobile M4 (Only Search + Menu) / Desktop N4 (Website + Lang + Theme + Live Demo) -->
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <!-- Mobile Search & Ask AI Triggers -->
-          <button
-            type="button"
-            class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg dt-ml-icon-btn cursor-pointer"
-            :aria-label="isEn ? 'Search' : '搜索'"
-            @click="openSearch"
-          >
-            <Search class="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg dt-ml-icon-btn cursor-pointer"
-            :aria-label="isEn ? 'Ask Assistant' : '询问 AI'"
-            @click="openAssistant()"
-          >
-            <Sparkles class="w-4 h-4 dt-ml-ask-icon" />
-          </button>
+          <!-- Mobile M4 Minimal Actions (< md) -->
+          <div class="flex md:hidden items-center gap-1">
+            <button
+              type="button"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-xl dt-ml-icon-btn cursor-pointer"
+              :aria-label="isEn ? 'Search' : '搜索'"
+              @click="openSearch"
+            >
+              <Search class="w-[18px] h-[18px]" :stroke-width="1.9" />
+            </button>
+            <button
+              type="button"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-xl dt-ml-icon-btn cursor-pointer"
+              :aria-label="isEn ? 'Open menu' : '打开菜单'"
+              @click="openMobileDrawer"
+            >
+              <Menu class="w-[19px] h-[19px]" :stroke-width="1.9" />
+            </button>
+          </div>
 
-          <!-- Back to Website -->
-          <NuxtLink
-            :to="isEn ? '/en' : '/'"
-            class="hidden sm:inline-flex items-center h-8 px-2.5 rounded-lg text-[13px] font-medium whitespace-nowrap dt-ml-nav-link"
-          >
-            {{ isEn ? 'Website' : '返回官网' }}
-          </NuxtLink>
+          <!-- Desktop N4 Controls (md+) -->
+          <div class="hidden md:flex items-center gap-1.5">
+            <!-- Back to Website -->
+            <NuxtLink
+              :to="isEn ? '/en' : '/'"
+              class="inline-flex items-center h-8 px-2.5 rounded-lg text-[13px] font-medium whitespace-nowrap dt-ml-nav-link"
+            >
+              {{ isEn ? 'Website' : '返回官网' }}
+            </NuxtLink>
 
-          <!-- Language Switch -->
-          <NuxtLink
-            :to="counterpartUrl"
-            class="inline-flex items-center gap-1 h-8 px-2 rounded-lg text-[12.5px] font-medium dt-ml-icon-btn"
-            :title="isEn ? '切换到简体中文' : 'Switch to English'"
-          >
-            <Globe class="w-3.5 h-3.5" />
-            <span class="hidden sm:inline">{{ isEn ? '中文' : 'EN' }}</span>
-          </NuxtLink>
+            <!-- Language Switch -->
+            <NuxtLink
+              :to="counterpartUrl"
+              class="inline-flex items-center gap-1 h-8 px-2 rounded-lg text-[12.5px] font-medium dt-ml-icon-btn"
+              :title="isEn ? '切换到简体中文' : 'Switch to English'"
+            >
+              <Globe class="w-3.5 h-3.5" />
+              <span>{{ isEn ? '中文' : 'EN' }}</span>
+            </NuxtLink>
 
-          <!-- Theme Switch -->
-          <button
-            type="button"
-            class="inline-flex items-center justify-center w-8 h-8 rounded-lg dt-ml-icon-btn cursor-pointer"
-            :title="isEn ? 'Toggle theme' : '切换深浅主题'"
-            :aria-label="isEn ? 'Toggle theme' : '切换深浅主题'"
-            @click="toggleTheme"
-          >
-            <Sun v-if="isDark" class="w-4 h-4" :stroke-width="1.8" />
-            <Moon v-else class="w-4 h-4" :stroke-width="1.8" />
-          </button>
+            <!-- Theme Switch -->
+            <button
+              type="button"
+              class="inline-flex items-center justify-center w-8 h-8 rounded-lg dt-ml-icon-btn cursor-pointer"
+              :title="isEn ? 'Toggle theme' : '切换深浅主题'"
+              :aria-label="isEn ? 'Toggle theme' : '切换深浅主题'"
+              @click="toggleTheme"
+            >
+              <Sun v-if="isDark" class="w-4 h-4" :stroke-width="1.8" />
+              <Moon v-else class="w-4 h-4" :stroke-width="1.8" />
+            </button>
 
-          <!-- Mintlify Green Pill Primary Button -->
-          <a
-            :href="demoUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-1 h-[30px] px-3 rounded-full bg-[#52AD36] hover:bg-[#46982D] text-white text-[12.5px] font-medium whitespace-nowrap shadow-[0_1px_2px_rgba(0,0,0,0.12)] transition-colors ml-0.5"
-          >
-            <span>{{ isEn ? 'Live Demo' : '免费体验' }}</span>
-            <ChevronRight class="w-3.5 h-3.5 -mr-0.5 opacity-90" />
-          </a>
+            <!-- Mintlify Green Pill Primary Button -->
+            <a
+              :href="demoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1 h-[30px] px-3 rounded-full bg-[#52AD36] hover:bg-[#46982D] text-white text-[12.5px] font-medium whitespace-nowrap shadow-[0_1px_2px_rgba(0,0,0,0.12)] transition-colors ml-0.5"
+            >
+              <span>{{ isEn ? 'Live Demo' : '免费体验' }}</span>
+              <ChevronRight class="w-3.5 h-3.5 -mr-0.5 opacity-90" />
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Row 2: Mintlify 6 Category Tabs (Including Changelog) -->
-      <div class="dt-ml-tabs-row">
+      <!-- Row 2 (Mobile / Tablet < lg): M4 Breadcrumb Bar to Open Docs Drawer -->
+      <div class="lg:hidden dt-ml-tabs-row dt-ml-border-top">
+        <button
+          type="button"
+          class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 h-10 flex items-center justify-between gap-2 text-[13px] cursor-pointer"
+          :aria-label="isEn ? 'Open documentation navigation' : '打开文档目录'"
+          @click="openMobileDrawer"
+        >
+          <span class="flex items-center gap-1.5 min-w-0">
+            <PanelLeft class="w-4 h-4 shrink-0 dt-ml-muted" :stroke-width="1.85" />
+            <span v-if="activeTab?.tab" class="dt-ml-muted shrink-0">{{ activeTab.tab }}</span>
+            <ChevronRight v-if="activeTab?.tab && page?.title" class="w-3.5 h-3.5 shrink-0 dt-ml-muted opacity-55" />
+            <span class="font-semibold dt-ml-heading truncate">{{ page?.title || (isEn ? 'Documentation' : '帮助文档') }}</span>
+          </span>
+          <ChevronDown class="w-3.5 h-3.5 shrink-0 dt-ml-muted" />
+        </button>
+      </div>
+
+      <!-- Row 2 (Desktop lg+): Mintlify 6 Category Tabs (Including Changelog) -->
+      <div class="hidden lg:block dt-ml-tabs-row">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center">
           <nav
             class="flex items-center gap-6 overflow-x-auto no-scrollbar w-full h-full"
@@ -392,46 +406,132 @@
       </div>
     </div>
 
-    <!-- Mobile Sidebar Drawer -->
+    <!-- Mobile Sidebar Drawer (M4: Category Chips + Page List + Bottom Utility Bar) -->
     <Teleport to="body">
       <div
         v-if="mobileSidebarOpen"
         class="fixed inset-0 z-50 lg:hidden flex"
       >
         <div class="fixed inset-0 bg-black/55 backdrop-blur-xs" @click="mobileSidebarOpen = false" />
-        <div class="relative w-[300px] max-w-[85vw] h-full dt-ml-drawer p-4 overflow-y-auto z-10">
-          <div class="flex items-center justify-between pb-3 mb-4 dt-ml-border-bottom">
-            <span class="text-[14px] font-semibold dt-ml-heading">{{ isEn ? 'Documentation' : '文档目录' }}</span>
-            <button type="button" class="p-1.5 rounded-lg dt-ml-icon-btn cursor-pointer" @click="mobileSidebarOpen = false">
-              <X class="w-4 h-4" />
+        <div class="relative w-[320px] max-w-[86vw] h-full dt-ml-drawer flex flex-col z-10">
+          <!-- Drawer Top (pixel-aligned with Row 1 h-14 header brand lockup) -->
+          <div class="shrink-0 h-14 flex items-center justify-between px-4 sm:px-6 dt-ml-border-bottom">
+            <NuxtLink
+              :to="isEn ? '/docs/en/' : '/docs/'"
+              class="inline-flex items-center gap-2 shrink-0"
+              @click="mobileSidebarOpen = false"
+            >
+              <img
+                src="/docs/images/logo-light.svg"
+                alt="DooTask"
+                class="h-[23px] w-auto block dark:hidden"
+              >
+              <img
+                src="/docs/images/logo-dark.svg"
+                alt="DooTask"
+                class="h-[23px] w-auto hidden dark:block"
+              >
+              <span class="text-[16.5px] font-bold tracking-[-0.025em] leading-none dt-ml-heading">
+                DooTask
+              </span>
+              <span class="text-[15.5px] font-normal tracking-[-0.01em] leading-none dt-ml-muted -ml-0.5">
+                Docs
+              </span>
+            </NuxtLink>
+            <button
+              type="button"
+              class="inline-flex items-center justify-center w-9 h-9 -mr-1.5 rounded-xl dt-ml-icon-btn cursor-pointer"
+              :aria-label="isEn ? 'Close menu' : '关闭菜单'"
+              @click="mobileSidebarOpen = false"
+            >
+              <X class="w-[18px] h-[18px]" />
             </button>
           </div>
-          <div class="space-y-6">
-            <div v-for="tab in navigation" :key="tab.tab">
-              <div class="text-[12px] font-bold uppercase tracking-wider dt-ml-eyebrow mb-2 px-2">
-                {{ tab.tab }}
+
+          <!-- Category Switcher Chips -->
+          <div class="shrink-0 px-4 pt-3 pb-3 dt-ml-border-bottom flex flex-wrap gap-1.5">
+            <button
+              v-for="tab in navigation"
+              :key="tab.tab"
+              type="button"
+              class="px-2.5 py-1 rounded-lg text-[12.5px] font-medium cursor-pointer"
+              :class="tab.tab === drawerActiveTab?.tab ? 'dt-ml-drawer-chip-active' : 'dt-ml-drawer-chip'"
+              @click="selectDrawerTab(tab)"
+            >
+              {{ tab.tab }}
+            </button>
+          </div>
+
+          <!-- Active Category Groups & Pages -->
+          <div class="flex-1 overflow-y-auto px-3 py-3.5 space-y-5">
+            <div v-for="grp in drawerActiveTab?.groups || []" :key="grp.group">
+              <div class="px-2.5 mb-1.5 text-[12px] font-semibold dt-ml-muted">
+                {{ grp.group }}
               </div>
-              <div v-for="grp in tab.groups" :key="grp.group" class="mb-3">
-                <div class="px-2 mb-1 text-[12px] font-semibold dt-ml-muted">{{ grp.group }}</div>
-                <ul class="space-y-0.5">
-                  <li v-for="item in grp.pages" :key="item.slug">
-                    <NuxtLink
-                      :to="item.url"
-                      class="block px-3 py-1.5 rounded-xl text-[13.5px]"
-                      :class="item.slug === page?.slug ? 'dt-ml-side-active' : 'dt-ml-side-idle'"
-                      @click="mobileSidebarOpen = false"
-                    >
-                      {{ item.title }}
-                    </NuxtLink>
-                  </li>
-                </ul>
-              </div>
+              <ul class="space-y-0.5">
+                <li v-for="item in grp.pages" :key="item.slug">
+                  <NuxtLink
+                    :to="item.url"
+                    class="block px-3 py-2 rounded-xl text-[13.5px] leading-snug transition-colors"
+                    :class="item.slug === page?.slug ? 'dt-ml-side-active' : 'dt-ml-side-idle'"
+                    @click="mobileSidebarOpen = false"
+                  >
+                    {{ item.title }}
+                  </NuxtLink>
+                </li>
+              </ul>
             </div>
-            <div class="pt-4 dt-ml-border-top flex flex-wrap gap-3 px-2 text-[13px] dt-ml-muted">
-              <NuxtLink :to="isEn ? '/en' : '/'" @click="mobileSidebarOpen = false">{{ isEn ? 'Website' : '返回官网' }}</NuxtLink>
-              <a :href="appstoreUrl" target="_blank" rel="noopener noreferrer">{{ isEn ? 'App Store' : '应用商城' }}</a>
-              <NuxtLink :to="isEn ? '/en/download' : '/download'" @click="mobileSidebarOpen = false">{{ isEn ? 'Download' : '下载' }}</NuxtLink>
-              <a :href="githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+
+          <!-- Sticky Bottom Utility Bar (Lang + Theme + Website + Primary CTA) -->
+          <div class="shrink-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] dt-ml-border-top space-y-2.5">
+            <div class="grid grid-cols-3 gap-1.5">
+              <NuxtLink
+                :to="counterpartUrl"
+                class="h-8 px-2 rounded-lg text-[12px] font-medium inline-flex items-center justify-center gap-1 dt-ml-drawer-util"
+                @click="mobileSidebarOpen = false"
+              >
+                <Globe class="w-3.5 h-3.5 shrink-0" />
+                <span>{{ isEn ? '中文' : 'English' }}</span>
+              </NuxtLink>
+              <button
+                type="button"
+                class="h-8 px-2 rounded-lg text-[12px] font-medium inline-flex items-center justify-center gap-1 dt-ml-drawer-util cursor-pointer"
+                @click="toggleTheme"
+              >
+                <Sun v-if="isDark" class="w-3.5 h-3.5 shrink-0" />
+                <Moon v-else class="w-3.5 h-3.5 shrink-0" />
+                <span>{{ isDark ? (isEn ? 'Light' : '浅色') : (isEn ? 'Dark' : '深色') }}</span>
+              </button>
+              <NuxtLink
+                :to="isEn ? '/en' : '/'"
+                class="h-8 px-2 rounded-lg text-[12px] font-medium inline-flex items-center justify-center dt-ml-drawer-util"
+                @click="mobileSidebarOpen = false"
+              >
+                {{ isEn ? 'Website' : '返回官网' }}
+              </NuxtLink>
+            </div>
+
+            <a
+              :href="demoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full h-9 rounded-xl bg-[#52AD36] hover:bg-[#46982D] text-white text-[13px] font-semibold inline-flex items-center justify-center gap-1 transition-colors"
+            >
+              <span>{{ isEn ? 'Live Demo' : '免费体验' }}</span>
+              <ChevronRight class="w-3.5 h-3.5" />
+            </a>
+
+            <div class="flex items-center justify-center gap-4 pt-0.5 text-[12px] dt-ml-muted">
+              <a :href="appstoreUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#52AD36] dark:hover:text-[#7BC95E]">
+                {{ isEn ? 'App Store' : '应用商城' }}
+              </a>
+              <NuxtLink :to="isEn ? '/en/download' : '/download'" class="hover:text-[#52AD36] dark:hover:text-[#7BC95E]" @click="mobileSidebarOpen = false">
+                {{ isEn ? 'Download' : '下载' }}
+              </NuxtLink>
+              <a :href="githubUrl" target="_blank" rel="noopener noreferrer" class="hover:text-[#52AD36] dark:hover:text-[#7BC95E]">
+                GitHub
+              </a>
             </div>
           </div>
         </div>
@@ -453,7 +553,7 @@
               v-model="searchQuery"
               type="text"
               :placeholder="isEn ? 'Search DooTask docs, AI features, deployment...' : '搜索 DooTask 使用文档、AI 功能、私有化部署...'"
-              class="flex-1 bg-transparent text-[14.5px] dt-ml-heading placeholder:opacity-50 focus:outline-none"
+              class="flex-1 bg-transparent text-[16px] sm:text-[14.5px] dt-ml-heading placeholder:opacity-50 focus:outline-none"
               @keydown.down.prevent="moveSearchSelection(1)"
               @keydown.up.prevent="moveSearchSelection(-1)"
               @keydown.enter.prevent="goSelectedResult"
@@ -558,6 +658,7 @@ import {
   Globe,
   Link2,
   List,
+  Menu,
   Moon,
   PanelLeft,
   Search,
@@ -753,6 +854,30 @@ function askAiAboutPage() {
 }
 
 const mobileSidebarOpen = ref(false)
+const drawerTabName = ref('')
+const drawerActiveTab = computed(() => {
+  if (drawerTabName.value) {
+    const matched = navigation.value.find(t => t.tab === drawerTabName.value)
+    if (matched) return matched
+  }
+  return activeTab.value || navigation.value[0] || null
+})
+
+function openMobileDrawer() {
+  drawerTabName.value = activeTab.value?.tab || navigation.value[0]?.tab || ''
+  mobileSidebarOpen.value = true
+}
+
+function selectDrawerTab(tab: DocNavTab) {
+  const singlePage = tab.groups.length === 1 && tab.groups[0]?.pages.length === 1 ? tab.groups[0].pages[0] : null
+  if (singlePage) {
+    mobileSidebarOpen.value = false
+    navigateTo(singlePage.url)
+    return
+  }
+  drawerTabName.value = tab.tab
+}
+
 const searchOpen = ref(false)
 const searchQuery = ref('')
 const selectedResultIdx = ref(0)

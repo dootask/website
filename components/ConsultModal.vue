@@ -146,7 +146,7 @@
                   type="text"
                   maxlength="60"
                   :placeholder="$t('consult.fieldNamePlaceholder')"
-                  class="w-full h-10 px-3.5 rounded-xl bg-bg-subtle dark:bg-[#222227] border border-line focus:border-line-strong text-[13.5px] text-ink placeholder:text-ink-3 outline-none transition-colors"
+                  class="w-full h-10 px-3.5 rounded-xl bg-bg-subtle dark:bg-[#222227] border border-line focus:border-line-strong text-[16px] sm:text-[13.5px] text-ink placeholder:text-ink-3 outline-none transition-colors"
                 >
               </div>
 
@@ -161,7 +161,7 @@
                   maxlength="120"
                   required
                   :placeholder="$t('consult.fieldContactPlaceholder')"
-                  class="w-full h-10 px-3.5 rounded-xl bg-bg-subtle dark:bg-[#222227] border border-line focus:border-line-strong text-[13.5px] text-ink placeholder:text-ink-3 outline-none transition-colors"
+                  class="w-full h-10 px-3.5 rounded-xl bg-bg-subtle dark:bg-[#222227] border border-line focus:border-line-strong text-[16px] sm:text-[13.5px] text-ink placeholder:text-ink-3 outline-none transition-colors"
                 >
               </div>
 
@@ -181,7 +181,7 @@
                   maxlength="800"
                   required
                   :placeholder="$t('consult.fieldMessagePlaceholder')"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-bg-subtle dark:bg-[#222227] border border-line focus:border-line-strong text-[13.5px] text-ink placeholder:text-ink-3 outline-none resize-none leading-relaxed transition-colors"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-bg-subtle dark:bg-[#222227] border border-line focus:border-line-strong text-[16px] sm:text-[13.5px] text-ink placeholder:text-ink-3 outline-none resize-none leading-relaxed transition-colors"
                 />
               </div>
 

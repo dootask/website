@@ -260,7 +260,7 @@
                         type="text"
                         maxlength="60"
                         :placeholder="$t('aiWidget.leadNamePlaceholder')"
-                        class="sm:col-span-2 h-9 px-3 rounded-xl bg-surface dark:bg-[#27272C] border border-line focus:border-line-strong text-[12.5px] text-ink placeholder:text-ink-3 outline-none transition-colors"
+                        class="sm:col-span-2 h-9 px-3 rounded-xl bg-surface dark:bg-[#27272C] border border-line focus:border-line-strong text-[16px] sm:text-[12.5px] text-ink placeholder:text-ink-3 outline-none transition-colors"
                       >
                       <input
                         v-model="ensureLeadForm(msg).contact"
@@ -268,7 +268,7 @@
                         maxlength="120"
                         required
                         :placeholder="$t('aiWidget.leadContactPlaceholder')"
-                        class="sm:col-span-3 h-9 px-3 rounded-xl bg-surface dark:bg-[#27272C] border border-line focus:border-line-strong text-[12.5px] text-ink placeholder:text-ink-3 outline-none transition-colors"
+                        class="sm:col-span-3 h-9 px-3 rounded-xl bg-surface dark:bg-[#27272C] border border-line focus:border-line-strong text-[16px] sm:text-[12.5px] text-ink placeholder:text-ink-3 outline-none transition-colors"
                       >
                     </div>
                     <textarea
@@ -277,7 +277,7 @@
                       maxlength="800"
                       required
                       :placeholder="$t('aiWidget.leadSummaryPlaceholder')"
-                      class="w-full px-3 py-2 rounded-xl bg-surface dark:bg-[#27272C] border border-line focus:border-line-strong text-[12.5px] text-ink placeholder:text-ink-3 outline-none resize-none leading-relaxed transition-colors"
+                      class="w-full px-3 py-2 rounded-xl bg-surface dark:bg-[#27272C] border border-line focus:border-line-strong text-[16px] sm:text-[12.5px] text-ink placeholder:text-ink-3 outline-none resize-none leading-relaxed transition-colors"
                     />
                     <p
                       v-if="ensureLeadForm(msg).error"

@@ -331,10 +331,52 @@ html.dark .dt-ml-split-menu {
   color: var(--ml-ink);
 }
 
-.dt-ml-drawer,
 .dt-ml-modal {
   background: var(--ml-surface);
   border: 1px solid var(--ml-line-strong);
+  color: var(--ml-ink);
+}
+
+.dt-ml-drawer {
+  background: var(--ml-surface);
+  border: 0;
+  border-right: 1px solid var(--ml-line);
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.18);
+  color: var(--ml-ink);
+}
+
+html.dark .dt-ml-drawer {
+  box-shadow: 12px 0 44px rgba(0, 0, 0, 0.52);
+}
+
+.dt-ml-drawer-chip {
+  border: 1px solid var(--ml-line-strong);
+  background: var(--ml-subtle);
+  color: var(--ml-ink-2);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dt-ml-drawer-chip:hover {
+  background: var(--ml-card-hover);
+  color: var(--ml-ink);
+}
+
+.dt-ml-drawer-chip-active {
+  border: 1px solid rgba(82, 173, 54, 0.36);
+  background: var(--ml-accent-soft);
+  color: var(--ml-accent-text);
+  font-weight: 600;
+}
+
+.dt-ml-drawer-util {
+  border: 1px solid var(--ml-line-strong);
+  background: var(--ml-subtle);
+  color: var(--ml-ink-2);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dt-ml-drawer-util:hover {
+  background: var(--ml-card-hover);
   color: var(--ml-ink);
 }
 
