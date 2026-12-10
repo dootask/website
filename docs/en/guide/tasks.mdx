@@ -17,3 +17,11 @@ Each task brings together specifications, attachments, subtasks, live discussion
 - **Recurring Tasks with Auto-Links**: Repeating tasks automatically link back to their origin task for clear traceability.
 - **Linked Task Activity**: Adding or removing a task link logs activity on both tasks automatically.
 - **AI Delegation**: Assign tasks directly to an AI Employee in the project or ask AI Assistant to break down subtasks.
+
+## Task Custom Fields (v1.12.0+)
+
+Extend tasks with structured business properties via two layers — **Global Fields** and **Project Fields** (up to 20 per layer; supported on main tasks, not subtasks):
+
+- **Two-Layer Governance**: System admins maintain global fields under **System Settings → Task Settings → Task Custom Fields** (project leads/admins can disable or re-enable any global field per project while preserving historical values); project leads/admins manage project-specific fields under **Project "⋯" → Custom Fields** with drag-and-drop ordering.
+- **9 Field Types & Presets**: Supports single-line text, multi-line text, number (decimals, prefix/suffix units, range limits), single select, multi-select, date (optional time and current-day default), member, checkbox, and URL — complete with custom icons, default values, required validation, and task template presets across Web and native mobile apps.
+- **Views, Exports & AI Integration**: Toggle visibility independently on Kanban cards (up to 4 populated fields) and Table views (inline editing across all 9 types, column sorting, and numeric group subtotals). Custom fields also integrate with cross-project task moves, exports, global search, AI Assistant / AI Employees, `doo` CLI, and MCP Server.
