@@ -58,8 +58,12 @@
     "aiModelsDesc": "Works with managed AI, OpenAI, Claude, DeepSeek & local Ollama"
   },
   "home": {
-    "announcementTag": "NEW",
-    "announcementText": "DooTask v1.12 · Custom Fields, AI Docs & Full Encryption",
+    "announcements": [
+      { "tag": "NEW", "text": "DooTask v1.12 · See What's New", "to": "/log" },
+      { "tag": "NEW", "text": "Global & Project Custom Fields", "to": "/docs/guide/tasks" },
+      { "tag": "AI", "text": "AI Docs & Dedicated AI Employees", "to": "/ai" },
+      { "tag": "SEC", "text": "Full HTTP/WS Transport Encryption", "to": "/docs/guide/system-settings" }
+    ],
     "heroTitleLine1": "Projects, chat & AI.",
     "heroTitleLine2": "All in one place.",
     "heroSub": "Unify task boards, team messaging, collaborative docs, and dedicated AI employees — self-hosted on your own servers with one-time licensing.",

@@ -6,16 +6,30 @@
     <section class="pt-24 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 px-5 sm:px-8">
       <div class="max-w-[1320px] mx-auto">
         <div class="max-w-[820px] mx-auto text-center">
-          <NuxtLink
-            :to="localePath('/ai')"
-            class="inline-flex items-center gap-2 max-w-full px-3 py-1.5 rounded-full border border-line-strong bg-surface hover:bg-bg-subtle transition-colors text-[12.5px] text-ink-2 mb-7 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+          <div
+            class="mb-7 flex justify-center"
+            @mouseenter="announcementPaused = true"
+            @mouseleave="announcementPaused = false"
+            @focusin="announcementPaused = true"
+            @focusout="announcementPaused = false"
           >
-            <span class="px-1.5 py-0.5 rounded-full bg-brand text-white text-[10.5px] font-bold tracking-wider uppercase shrink-0">
-              {{ $t('home.announcementTag') }}
-            </span>
-            <span class="font-medium text-ink truncate">{{ $t('home.announcementText') }}</span>
-            <ArrowRight class="w-3.5 h-3.5 text-ink-3 shrink-0" />
-          </NuxtLink>
+            <NuxtLink
+              v-if="currentAnnouncement"
+              :to="currentAnnouncement.href"
+              aria-live="polite"
+              class="inline-flex items-center gap-2 max-w-full px-3 py-1.5 rounded-full border border-line-strong bg-surface hover:bg-bg-subtle transition-colors text-[12.5px] text-ink-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden"
+            >
+              <Transition name="announcement-slide" mode="out-in">
+                <span :key="activeAnnouncementIdx" class="inline-flex items-center gap-2 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded-full bg-brand text-white text-[10.5px] font-bold tracking-wider uppercase shrink-0">
+                    {{ currentAnnouncement.tag }}
+                  </span>
+                  <span class="font-medium text-ink truncate">{{ currentAnnouncement.text }}</span>
+                </span>
+              </Transition>
+              <ArrowRight class="w-3.5 h-3.5 text-ink-3 shrink-0" />
+            </NuxtLink>
+          </div>
 
           <h1 class="text-[44px] sm:text-[64px] lg:text-[74px] font-bold tracking-[-0.04em] leading-[1.06] text-ink">
             <span>{{ $t('home.heroTitleLine1') }}</span>
@@ -640,6 +654,31 @@ useSeoMeta({
   ogDescription: () => t('seo.homeDesc'),
 })
 
+const activeAnnouncementIdx = ref(0)
+const announcementPaused = ref(false)
+let announcementTimer: ReturnType<typeof setInterval> | null = null
+
+function resolveAnnouncementTo(to: string) {
+  if (to.startsWith('/docs/')) {
+    return docsPath(to.slice('/docs/'.length))
+  }
+  return localePath(to)
+}
+
+const announcements = computed(() =>
+  (tm('home.announcements') as Array<{ tag: string; text: string; to: string }>).map(item => ({
+    tag: rt(item.tag),
+    text: rt(item.text),
+    href: resolveAnnouncementTo(rt(item.to)),
+  })),
+)
+
+const currentAnnouncement = computed(() => {
+  const list = announcements.value
+  if (!list.length) return null
+  return list[activeAnnouncementIdx.value % list.length]
+})
+
 const heroTabs = [
   { key: 'live' },
   { key: 'dashboard' },
@@ -662,10 +701,23 @@ onMounted(() => {
   mobileHeroMql = window.matchMedia('(max-width: 639px)')
   syncMobileHeroTab(mobileHeroMql)
   mobileHeroMql.addEventListener('change', syncMobileHeroTab)
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!prefersReducedMotion && announcements.value.length > 1) {
+    announcementTimer = setInterval(() => {
+      if (!announcementPaused.value && announcements.value.length > 1) {
+        activeAnnouncementIdx.value = (activeAnnouncementIdx.value + 1) % announcements.value.length
+      }
+    }, 4500)
+  }
 })
 
 onUnmounted(() => {
   mobileHeroMql?.removeEventListener('change', syncMobileHeroTab)
+  if (announcementTimer) {
+    clearInterval(announcementTimer)
+    announcementTimer = null
+  }
 })
 
 const heroMediaMap = {
@@ -781,3 +833,20 @@ const ecoRow2 = [
   { zh: '离线内网授权', en: 'Offline License', subZh: '纯内网安全运行', subEn: 'Air-Gapped Ready', color: '#15803D', icon: ShieldCheck },
 ]
 </script>
+
+<style scoped>
+.announcement-slide-enter-active,
+.announcement-slide-leave-active {
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.announcement-slide-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.announcement-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+</style>

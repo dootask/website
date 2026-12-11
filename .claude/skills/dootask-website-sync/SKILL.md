@@ -63,7 +63,9 @@ node .claude/skills/dootask-website-sync/scripts/diff-release.mjs
      ```
      英文页对应 `/images/en/<name>.png` 与 `/images/en/<name>-dark.png`（欢迎页 Hero 为 `/images/hero-{zh,en}{,-dark}.png`）。
 4. **官网文案与展示**：
-   - 检查 `i18n/locales/zh.json` 与 `i18n/locales/en.json`：首页顶部 `NEW` 公告条、版本号提及、核心能力介绍。
+   - 检查 `i18n/locales/zh.json` 与 `i18n/locales/en.json`：首页顶部 `home.announcements` 多条通知轮播（数组，每项含 `tag` / `text` / `to`；第 1 条固定为最新版本公告并指向 `/log`，其余保留 2–3 条核心特性入口并各自精准指向对应路由如 `/ai`、`/docs/guide/...`）、版本号提及、核心能力介绍。
+   - **手机单行字数红线**：`home.announcements` 每条 `text` 须严格控制在 **≤ 18 个中文字 / ≤ 36 个英文字符**，确保 375px 手机屏单行完整展示不触发省略号截断。
+   - 同步检查 `pages/log.vue` 内的 `fallbackZh` / `fallbackEn` 离线兜底摘要是否跟随最新大版本更新。
    - 若新版本新增了面向套餐差异化的功能，同步更新 `pages/price.vue` 及其 `i18n` 版本能力对比矩阵。
    - 若官网法律/公司信息被触及，保持公司主体为「广西阿贾克斯网络科技有限公司 / Guangxi Ajax Network Technology Co., Ltd.」。
 

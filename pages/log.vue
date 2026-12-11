@@ -42,15 +42,15 @@ import { marked } from 'marked'
 const { t, locale } = useI18n()
 const visibleCount = ref(15)
 
-const fallbackZh = `## v1.11.0
-- 全新工作台视觉焕新：仪表盘、项目看板、甘特图、任务详情、即时通讯、云盘、日历与深色模式整体升级。
-- 全新推出「AI 员工」：支持按角色配置记忆与关注点、三档权限控制、项目任务委派，以及晨报、逾期跟进等主动触达能力。
-- 全格式 AI 文档深度协同：支持富文本红绿 Diff 审阅、OnlyOffice 10.0 原地改稿与 7 套+自定义配色整套 PPT 生成、Draw.io 32.8 与思维导图选区快捷 AI。`
+const fallbackZh = `## v1.12.0
+- 新增任务自定义字段：支持全局与项目级自定义字段（9 种类型）、模板预设、看板与表格行内编辑汇总，以及 AI / MCP / 全局搜索联动。
+- AI 文件深度编辑与全编辑器 AI 体验升级：支持富文本原地红绿 Diff 审阅、OnlyOffice 10.0 原地协同、选区 AI 快捷栏与右键 AI 菜单。
+- 全新全量传输加密与组织管理优化：覆盖全站 HTTP/WebSocket 且兼容 HTTP/HTTPS；会话升级为无遮罩自由浮窗；取消每人 10 个部门上限并内置应用商店 0.8.1。`
 
-const fallbackEn = `## v1.11.0
-- Redesigned workspace across Dashboard, Kanban, Gantt, Task Details, Team Chat, Cloud Drive, Calendar, and Dark Mode.
-- Launched Dedicated AI Employees with role-based memory, 3-tier permissions, task delegation, and proactive morning briefings.
-- Full-format AI document collaboration across Rich Text (inline Diff), Markdown, Code, Mind Maps, Draw.io 32.8, and OnlyOffice 10.0 with themed PPT deck generation.`
+const fallbackEn = `## v1.12.0
+- Added Task Custom Fields: global and project-level fields (9 types) with template presets, Kanban badges, inline table editing/subtotals, and AI / MCP / search integration.
+- Upgraded AI Deep File Editing: inline red/green Diff for rich text, live OnlyOffice 10.0 collaboration, floating selection AI bars, and top-positioned AI context menus.
+- Upgraded Transport Encryption & Department Management: full HTTP/WebSocket encryption over HTTP and HTTPS, modeless floating chat windows, unlimited department memberships, and bundled App Store 0.8.1.`
 
 const { data, pending } = await useFetch<{ data?: { updateLog?: string, source?: string, lang?: string } }>('/api/changelog', {
   query: computed(() => ({ lang: locale.value === 'en' ? 'en' : 'zh' })),

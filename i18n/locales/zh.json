@@ -58,8 +58,12 @@
     "aiModelsDesc": "内置即用模型，支持 DeepSeek、OpenAI、Claude 与本地 Ollama"
   },
   "home": {
-    "announcementTag": "NEW",
-    "announcementText": "DooTask v1.12 · 任务自定义字段、AI 文件协同与全量传输加密",
+    "announcements": [
+      { "tag": "NEW", "text": "DooTask v1.12 发布 · 查看完整更新", "to": "/log" },
+      { "tag": "NEW", "text": "任务自定义字段 · 全局与项目双层配置", "to": "/docs/guide/tasks" },
+      { "tag": "AI", "text": "全格式 AI 文档协同与专属 AI 员工", "to": "/ai" },
+      { "tag": "安全", "text": "全新全量传输加密 · 兼容 HTTP/HTTPS", "to": "/docs/guide/system-settings" }
+    ],
     "heroTitleLine1": "团队协作与 AI，",
     "heroTitleLine2": "一处全部搞定。",
     "heroSub": "项目管理、即时通讯、在线文档与专属 AI 员工融为一体。部署在企业自有服务器，一次买断、不限人数。",
