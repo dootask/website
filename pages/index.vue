@@ -66,7 +66,7 @@
         </div>
 
         <!-- Hero Product Stage: Full-Width 1:1 Interactive Desktop Window + Real Retina App Views -->
-        <div class="mt-16 sm:mt-20">
+        <div ref="heroStageRef" class="mt-16 sm:mt-20 scroll-mt-24">
           <div class="flex items-center justify-center mb-5">
             <div class="inline-flex flex-wrap items-center justify-center gap-1 p-1 rounded-xl bg-bg-subtle border border-line">
               <button
@@ -80,7 +80,7 @@
                     ? 'bg-surface dark:bg-[#27272B] text-ink dark:text-white shadow-[0_1px_3px_rgba(0,0,0,0.08)] dark:shadow-none'
                     : 'text-ink-2 hover:text-ink',
                 ]"
-                @click="activeHeroTab = tab.key"
+                @click="selectHeroTab(tab.key)"
               >
                 <span
                   v-if="tab.key === 'live'"
@@ -369,35 +369,63 @@
 
       <div class="dt-marquee-wrap space-y-3.5">
         <div class="dt-marquee-track-l gap-3.5">
-          <div
-            v-for="(item, i) in [...ecoRow1, ...ecoRow1]"
+          <a
+            v-for="(item, i) in [...liveEcoRow1, ...liveEcoRow1]"
             :key="`r1-${i}`"
-            class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-surface border border-line shrink-0"
+            :href="item.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface border border-line hover:border-line-strong transition-colors shrink-0 max-w-[260px]"
           >
-            <span class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-[13px] font-bold shrink-0" :style="{ backgroundColor: item.color }">
-              <component :is="item.icon" class="w-4 h-4" :stroke-width="1.8" />
+            <img
+              v-if="item.iconUrl"
+              :src="item.iconUrl"
+              :alt="locale === 'en' ? item.en : item.zh"
+              loading="lazy"
+              class="w-9 h-9 rounded-xl object-contain shrink-0"
+            />
+            <span
+              v-else
+              class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-[13px] font-bold shrink-0"
+              :style="{ backgroundColor: item.color || '#52AD36' }"
+            >
+              <component :is="item.icon" v-if="item.icon" class="w-4 h-4" :stroke-width="1.8" />
             </span>
-            <div>
-              <div class="text-[14px] font-semibold text-ink leading-tight">{{ locale === 'en' ? item.en : item.zh }}</div>
-              <div class="text-[12px] text-ink-3 mt-0.5">{{ locale === 'en' ? item.subEn : item.subZh }}</div>
+            <div class="min-w-0">
+              <div class="text-[14px] font-semibold text-ink leading-tight truncate">{{ locale === 'en' ? item.en : item.zh }}</div>
+              <div class="text-[12px] text-ink-3 mt-0.5 truncate">{{ locale === 'en' ? item.subEn : item.subZh }}</div>
             </div>
-          </div>
+          </a>
         </div>
 
         <div class="dt-marquee-track-r gap-3.5">
-          <div
-            v-for="(item, i) in [...ecoRow2, ...ecoRow2]"
+          <a
+            v-for="(item, i) in [...liveEcoRow2, ...liveEcoRow2]"
             :key="`r2-${i}`"
-            class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-surface border border-line shrink-0"
+            :href="item.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface border border-line hover:border-line-strong transition-colors shrink-0 max-w-[260px]"
           >
-            <span class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-[13px] font-bold shrink-0" :style="{ backgroundColor: item.color }">
-              <component :is="item.icon" class="w-4 h-4" :stroke-width="1.8" />
+            <img
+              v-if="item.iconUrl"
+              :src="item.iconUrl"
+              :alt="locale === 'en' ? item.en : item.zh"
+              loading="lazy"
+              class="w-9 h-9 rounded-xl object-contain shrink-0"
+            />
+            <span
+              v-else
+              class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-[13px] font-bold shrink-0"
+              :style="{ backgroundColor: item.color || '#52AD36' }"
+            >
+              <component :is="item.icon" v-if="item.icon" class="w-4 h-4" :stroke-width="1.8" />
             </span>
-            <div>
-              <div class="text-[14px] font-semibold text-ink leading-tight">{{ locale === 'en' ? item.en : item.zh }}</div>
-              <div class="text-[12px] text-ink-3 mt-0.5">{{ locale === 'en' ? item.subEn : item.subZh }}</div>
+            <div class="min-w-0">
+              <div class="text-[14px] font-semibold text-ink leading-tight truncate">{{ locale === 'en' ? item.en : item.zh }}</div>
+              <div class="text-[12px] text-ink-3 mt-0.5 truncate">{{ locale === 'en' ? item.subEn : item.subZh }}</div>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -688,6 +716,14 @@ const heroTabs = [
   { key: 'ai' },
 ] as const
 const activeHeroTab = ref<(typeof heroTabs)[number]['key']>('live')
+const heroStageRef = ref<HTMLElement | null>(null)
+
+function selectHeroTab(key: (typeof heroTabs)[number]['key']) {
+  activeHeroTab.value = key
+  nextTick(() => {
+    heroStageRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  })
+}
 
 let mobileHeroMql: MediaQueryList | null = null
 function syncMobileHeroTab(e?: MediaQueryListEvent | MediaQueryList) {
@@ -752,12 +788,34 @@ const currentAiMedia = computed(() => aiMediaMap[activeAiTab.value])
 const activeStoryIdx = ref(0)
 const openFaqIdx = ref(0)
 
-const metrics = computed(() =>
-  (tm('home.metrics') as Array<{ val: string; label: string }>).map(item => ({
-    val: rt(item.val),
-    label: rt(item.label),
-  })),
-)
+interface AppstoreHighlightResp {
+  total: number
+  apps: Array<{
+    id: string
+    zhName: string
+    enName: string
+    zhDesc: string
+    enDesc: string
+    icon: string
+    url: string
+  }>
+}
+
+const { data: appstoreHighlights } = useFetch<AppstoreHighlightResp>('/api/appstore/highlights', {
+  default: () => ({ total: 0, apps: [] }),
+})
+
+const metrics = computed(() => {
+  const liveTotal = appstoreHighlights.value?.total || 0
+  return (tm('home.metrics') as Array<{ val: string; label: string }>).map((item, idx) => {
+    const baseVal = rt(item.val)
+    const val = idx === 1 && liveTotal >= 100 ? `${Math.floor(liveTotal / 10) * 10}+` : baseVal
+    return {
+      val,
+      label: rt(item.label),
+    }
+  })
+})
 
 const flowSteps = computed(() =>
   (tm('home.flowSteps') as Array<{ title: string; desc: string; key: string }>).map(item => ({
@@ -807,31 +865,67 @@ const faqs = computed(() =>
   })),
 )
 
-const ecoRow1 = [
-  { zh: 'AI 中心', en: 'AI Center', subZh: '员工 · 助手 · 模型', subEn: 'Agents & Models', color: '#52AD36', icon: Bot },
-  { zh: 'OKR 目标管理', en: 'OKR Goals', subZh: '战略对齐与复盘', subEn: 'Goal Alignment', color: '#2563EB', icon: Target },
-  { zh: '审批中心', en: 'Approvals', subZh: '请假 · 报销 · 用章', subEn: 'Visual Workflows', color: '#059669', icon: CheckSquare },
-  { zh: 'CRM 客户管理', en: 'CRM Pipeline', subZh: '线索 · 商机 · 跟进', subEn: 'Deals & Contacts', color: '#7C3AED', icon: Briefcase },
-  { zh: 'OnlyOffice 10.0', en: 'OnlyOffice 10.0', subZh: 'Word · Excel · PPT', subEn: 'Live Office Suite', color: '#D97706', icon: FileSpreadsheet },
-  { zh: 'Draw.io 32.8', en: 'Draw.io 32.8', subZh: '流程图与架构图', subEn: 'Diagrams + AI', color: '#EA580C', icon: Workflow },
-  { zh: 'Minder 脑图', en: 'Minder', subZh: '在线思维导图', subEn: 'Mind Mapping', color: '#0891B2', icon: Network },
-  { zh: '固定资产管理', en: 'Asset Hub', subZh: '设备领用与盘点', subEn: 'Asset Lifecycle', color: '#0F172A', icon: Package },
+interface EcoMarqueeItem {
+  zh: string
+  en: string
+  subZh: string
+  subEn: string
+  url: string
+  iconUrl?: string
+  color?: string
+  icon?: typeof Bot
+}
+
+const fallbackEcoRow1: EcoMarqueeItem[] = [
+  { zh: 'AI 中心', en: 'AI Center', subZh: '员工 · 助手 · 模型', subEn: 'Agents & Models', color: '#52AD36', icon: Bot, url: `${appstoreUrl}/apps/ai` },
+  { zh: 'OKR 目标管理', en: 'OKR Goals', subZh: '战略对齐与复盘', subEn: 'Goal Alignment', color: '#2563EB', icon: Target, url: `${appstoreUrl}/apps/okr` },
+  { zh: '审批中心', en: 'Approvals', subZh: '请假 · 报销 · 用章', subEn: 'Visual Workflows', color: '#059669', icon: CheckSquare, url: `${appstoreUrl}/apps/approve` },
+  { zh: 'CRM 客户管理', en: 'CRM Pipeline', subZh: '线索 · 商机 · 跟进', subEn: 'Deals & Contacts', color: '#7C3AED', icon: Briefcase, url: `${appstoreUrl}/apps/community_kuaifan_crm` },
+  { zh: 'OnlyOffice 10.0', en: 'OnlyOffice 10.0', subZh: 'Word · Excel · PPT', subEn: 'Live Office Suite', color: '#D97706', icon: FileSpreadsheet, url: `${appstoreUrl}/apps/office` },
+  { zh: 'Draw.io 流程图', en: 'Draw.io Diagrams', subZh: '流程图与架构图', subEn: 'Diagrams + AI', color: '#EA580C', icon: Workflow, url: `${appstoreUrl}/apps/drawio` },
+  { zh: 'Minder 脑图', en: 'Minder', subZh: '在线思维导图', subEn: 'Mind Mapping', color: '#0891B2', icon: Network, url: `${appstoreUrl}/apps/minder` },
+  { zh: '固定资产管理', en: 'Asset Hub', subZh: '设备领用与盘点', subEn: 'Asset Lifecycle', color: '#0F172A', icon: Package, url: `${appstoreUrl}/apps/community_kuaifan_asset-hub` },
 ]
 
-const ecoRow2 = [
-  { zh: '绩效考核 KPI', en: 'KPI Reviews', subZh: '多维评分与统计', subEn: 'Performance', color: '#4F46E5', icon: BarChart3 },
-  { zh: '电子工资条', en: 'Payslips', subZh: '批量加密发放', subEn: 'Encrypted Payroll', color: '#0D9488', icon: Receipt },
-  { zh: 'Manticore 语义搜索', en: 'Semantic Search', subZh: '毫秒向量检索', subEn: 'Vector Search', color: '#16A34A', icon: Search },
-  { zh: 'Ollama 本地模型', en: 'Local Ollama', subZh: '数据 100% 不出内网', subEn: 'Private LLMs', color: '#18181B', icon: Cpu },
-  { zh: 'MCP 外部工具', en: 'MCP Protocol', subZh: '打通外部 AI 生态', subEn: 'Tool Integration', color: '#6366F1', icon: Layers },
-  { zh: 'LDAP / AD 同步', en: 'LDAP / AD', subZh: '企业目录单点登录', subEn: 'Directory Sync', color: '#334155', icon: KeyRound },
-  { zh: 'WebDAV 挂载', en: 'WebDAV Mount', subZh: '本地盘直接读写', subEn: 'Desktop Drive', color: '#0284C7', icon: HardDrive },
-  { zh: '全端原生客户端', en: 'Native Clients', subZh: 'Mac · Win · iOS · Android', subEn: 'Desktop & Mobile', color: '#111827', icon: Smartphone },
-  { zh: 'Docker 私有化', en: 'Docker Deploy', subZh: '5 分钟一键启动', subEn: '5-Min Self-Host', color: '#1D4ED8', icon: Server },
-  { zh: '日程与工作报告', en: 'Calendar & Reports', subZh: '排期与周报汇总', subEn: 'Schedules', color: '#B45309', icon: CalendarDays },
-  { zh: 'Git / Webhook', en: 'Git & Webhooks', subZh: '研发事件自动推送', subEn: 'Dev Alerts', color: '#374151', icon: FolderGit2 },
-  { zh: '离线内网授权', en: 'Offline License', subZh: '纯内网安全运行', subEn: 'Air-Gapped Ready', color: '#15803D', icon: ShieldCheck },
+const fallbackEcoRow2: EcoMarqueeItem[] = [
+  { zh: '绩效考核 KPI', en: 'KPI Reviews', subZh: '多维评分与统计', subEn: 'Performance', color: '#4F46E5', icon: BarChart3, url: `${appstoreUrl}/apps/community_kuaifan_kpi` },
+  { zh: '电子工资条', en: 'Payslips', subZh: '批量加密发放', subEn: 'Encrypted Payroll', color: '#0D9488', icon: Receipt, url: `${appstoreUrl}/apps/community_kuaifan_payslip` },
+  { zh: 'Manticore 语义搜索', en: 'Semantic Search', subZh: '毫秒向量检索', subEn: 'Vector Search', color: '#16A34A', icon: Search, url: `${appstoreUrl}/apps/search` },
+  { zh: 'Ollama 本地模型', en: 'Local Ollama', subZh: '数据 100% 不出内网', subEn: 'Private LLMs', color: '#18181B', icon: Cpu, url: appstoreUrl },
+  { zh: 'MCP 外部工具', en: 'MCP Protocol', subZh: '打通外部 AI 生态', subEn: 'Tool Integration', color: '#6366F1', icon: Layers, url: `${appstoreUrl}/apps/community_kuaifan_mcp` },
+  { zh: 'LDAP / AD 同步', en: 'LDAP / AD', subZh: '企业目录单点登录', subEn: 'Directory Sync', color: '#334155', icon: KeyRound, url: appstoreUrl },
+  { zh: 'WebDAV 挂载', en: 'WebDAV Mount', subZh: '本地盘直接读写', subEn: 'Desktop Drive', color: '#0284C7', icon: HardDrive, url: appstoreUrl },
+  { zh: '全端原生客户端', en: 'Native Clients', subZh: 'Mac · Win · iOS · Android', subEn: 'Desktop & Mobile', color: '#111827', icon: Smartphone, url: appstoreUrl },
+  { zh: 'Docker 私有化', en: 'Docker Deploy', subZh: '5 分钟一键启动', subEn: '5-Min Self-Host', color: '#1D4ED8', icon: Server, url: appstoreUrl },
+  { zh: '会议室预约', en: 'Meeting Rooms', subZh: '日程冲突检测', subEn: 'Room Booking', color: '#B45309', icon: CalendarDays, url: `${appstoreUrl}/apps/meeting-room` },
+  { zh: 'Git / Webhook', en: 'Git & Webhooks', subZh: '研发事件自动推送', subEn: 'Dev Alerts', color: '#374151', icon: FolderGit2, url: appstoreUrl },
+  { zh: '离线内网授权', en: 'Offline License', subZh: '纯内网安全运行', subEn: 'Air-Gapped Ready', color: '#15803D', icon: ShieldCheck, url: appstoreUrl },
 ]
+
+const liveEcoItems = computed<EcoMarqueeItem[]>(() => {
+  const apps = appstoreHighlights.value?.apps || []
+  if (apps.length < 12) return []
+  return apps.map(a => ({
+    zh: a.zhName,
+    en: a.enName,
+    subZh: a.zhDesc,
+    subEn: a.enDesc,
+    iconUrl: a.icon,
+    url: a.url,
+  }))
+})
+
+const liveEcoRow1 = computed<EcoMarqueeItem[]>(() => {
+  if (!liveEcoItems.value.length) return fallbackEcoRow1
+  const half = Math.ceil(liveEcoItems.value.length / 2)
+  return liveEcoItems.value.slice(0, half)
+})
+
+const liveEcoRow2 = computed<EcoMarqueeItem[]>(() => {
+  if (!liveEcoItems.value.length) return fallbackEcoRow2
+  const half = Math.ceil(liveEcoItems.value.length / 2)
+  return liveEcoItems.value.slice(half)
+})
 </script>
 
 <style scoped>

@@ -266,35 +266,36 @@ onMounted(() => {
   }
 })
 
-const fallbackZh = `## v1.11.0
+const fallbackZh = `## v1.13.0
+- **APP 推送内容模式与 FCM 通道**：支持「完整内容 / 隐私模式 / 自定义格式」灵活配置并接入 FCM 推送通道，海内外多端触达更稳健。
+- **插件 MCP 调用与语音转文字**：支持通过 MCP 安全调用已安装应用能力，并向插件开放主程序语音转写模型。
+- **内置应用商店升级**：优化大列表加载与安装管理体验，支撑 100+ 官方与社区双端应用一键装配。
+
+## v1.12.0
+- **任务自定义字段**：支持全局与项目级自定义字段（9 种类型）、模板预设、看板与表格行内编辑汇总，以及 AI / MCP / 全局搜索联动。
+- **AI 文件深度协同**：支持富文本原地红绿 Diff 审阅、OnlyOffice 10.0 原地协同、选区 AI 快捷栏与右键 AI 菜单。
+- **全量传输加密与自由浮窗**：覆盖全站 HTTP/WebSocket 且兼容 HTTP/HTTPS；会话升级为无遮罩自由浮窗。
+
+## v1.11.0
 - **全新视觉与工作台焕新**：仪表盘、项目看板、甘特图、任务详情、即时通讯、云盘、日历与深色模式全面升级。
-- **推出「AI 员工」**：按角色配置记忆、关注点与三档权限模式，支持项目任务委派、每日晨报与逾期主动跟进。
-- **全格式 AI 文档协同**：覆盖富文本红绿 Diff 审阅、Markdown、代码、思维导图、Draw.io 与 OnlyOffice 10.0 原地协同及主题 PPT 一键生成。
-- **多端客户端全面升级**：桌面端支持多标签页与独立应用窗口，手机 App 全面升级原生体验与全厂商推送。
+- **推出「AI 员工」**：按角色配置记忆、关注点与三档权限模式，支持项目任务委派、每日晨报与逾期主动跟进。`
 
-## v1.10.38
-- **AI 助手响应提速**：点击 AI 助手即刻秒开，不再因加载历史会话而等待；每个场景自动保留最近 200 条历史会话。
-- **会话体验优化**：切换 AI 场景时自动完整保存当前对话与正在生成的回复，修复浮动按钮偶发点击无响应问题。
+const fallbackEn = `## v1.13.0
+- **Mobile Push Privacy Modes & FCM**: Configure full, privacy-masked, or custom push templates with FCM delivery support across global devices.
+- **Plugin MCP Calls & Speech-to-Text**: Invoke installed apps safely via MCP and share built-in speech transcription with plugins.
+- **Upgraded App Store**: Streamlined catalog management powering 100+ official and community desktop/mobile apps.
 
-## v1.10.35
-- **移动端体验改版**：设置页全新分组重构；图片与视频支持类微信下拉关闭预览；消息长按支持全屏「选择复制」部分文本。
-- **页面导航与推送增强**：移动端二级页面切换采用流畅右侧滑入动效并记忆浏览滚动位置；完善小米等多厂商推送通道与 iOS 自建 HTTP 实例连接。`
+## v1.12.0
+- **Task Custom Fields**: Global and project-level fields (9 types) with template presets, Kanban badges, inline table editing/subtotals, and AI / MCP / search integration.
+- **AI Deep File Editing**: Inline red/green Diff for rich text, live OnlyOffice 10.0 collaboration, floating selection AI bars, and top-positioned AI context menus.
+- **Full Transport Encryption & Floating Chat**: Full HTTP/WebSocket encryption over HTTP and HTTPS plus modeless floating chat windows.
 
-const fallbackEn = `## v1.11.0
+## v1.11.0
 - **Redesigned Workspace**: Refreshed dashboard, Kanban, Gantt, task details, team chat, cloud drive, calendar, and dark mode.
-- **Dedicated AI Employees**: Role-based memory, focus areas, 3-tier permissions, task delegation, and proactive morning briefings.
-- **Full-Format AI Document Collaboration**: Inline red/green Diff for rich docs plus in-place AI editing and themed slide generation across OnlyOffice 10.0, Draw.io, and Mind Maps.
-- **Upgraded Desktop & Mobile Apps**: Multi-tab Electron desktop windows and redesigned native iOS & Android apps.
-
-## v1.10.38
-- **Instant AI Assistant Open**: AI Assistant now opens instantaneously without blocking on session history, retaining up to 200 recent conversations per context.
-- **Reliable Context Switching**: Preserves in-progress AI replies when switching scenes and fixes occasional missed clicks on the floating button.
-
-## v1.10.35
-- **Mobile Experience Upgrade**: Redesigned grouped Settings screen, swipe-down media viewer, and full-screen partial text copy for messages.
-- **Navigation & Push Improvements**: Smooth slide-in navigation with remembered scroll positions, improved multi-vendor Android push delivery, and iOS HTTP self-hosted connectivity.`
+- **Dedicated AI Employees**: Role-based memory, focus areas, 3-tier permissions, task delegation, and proactive morning briefings.`
 
 const { data: logRes } = await useFetch<{ data?: { updateLog?: string } }>('/api/changelog', {
+  query: computed(() => ({ lang: locale.value === 'en' ? 'en' : 'zh' })),
   default: () => ({ data: { updateLog: '' } }),
 })
 
@@ -309,11 +310,9 @@ function extractRecentVersions(md: string, count = 3): string {
 
 const previewHtml = computed(() => {
   const raw = logRes.value?.data?.updateLog?.trim()
-  const md = locale.value === 'en'
-    ? fallbackEn
-    : raw
-      ? extractRecentVersions(raw, 3)
-      : fallbackZh
+  const md = raw
+    ? extractRecentVersions(raw, 3)
+    : (locale.value === 'en' ? fallbackEn : fallbackZh)
   return marked.parse(md) as string
 })
 

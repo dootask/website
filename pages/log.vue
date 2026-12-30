@@ -42,15 +42,25 @@ import { marked } from 'marked'
 const { t, locale } = useI18n()
 const visibleCount = ref(15)
 
-const fallbackZh = `## v1.12.0
+const fallbackZh = `## v1.13.0
+- 新增 APP 推送内容模式配置：支持选择「完整内容」、「隐私模式」（隐藏聊天明文并按接收人语言自动翻译）或「自定义格式」，兼顾提醒效率与隐私保护。
+- 移动端 App 接入 FCM 消息推送通道，海内外及多端消息触达更稳定。
+- 开放插件语音转文字能力，并支持通过 MCP 安全调用已安装应用能力（审批、会议室、OKR、资产管理、KPI 等）。
+
+## v1.12.0
 - 新增任务自定义字段：支持全局与项目级自定义字段（9 种类型）、模板预设、看板与表格行内编辑汇总，以及 AI / MCP / 全局搜索联动。
 - AI 文件深度编辑与全编辑器 AI 体验升级：支持富文本原地红绿 Diff 审阅、OnlyOffice 10.0 原地协同、选区 AI 快捷栏与右键 AI 菜单。
-- 全新全量传输加密与组织管理优化：覆盖全站 HTTP/WebSocket 且兼容 HTTP/HTTPS；会话升级为无遮罩自由浮窗；取消每人 10 个部门上限并内置应用商店 0.8.1。`
+- 全新全量传输加密与组织管理优化：覆盖全站 HTTP/WebSocket 且兼容 HTTP/HTTPS；会话升级为无遮罩自由浮窗；取消每人 10 个部门上限。`
 
-const fallbackEn = `## v1.12.0
+const fallbackEn = `## v1.13.0
+- Added Mobile Push Content Modes: choose between Full Content, Privacy Mode (hides chat plaintext with auto-translation), or Custom Format.
+- Integrated FCM push delivery for native mobile apps with reliable notification deep-linking.
+- Opened speech-to-text transcription to plugins and added MCP invocation for installed apps (Approvals, Meeting Rooms, OKRs, Assets, KPI, and more).
+
+## v1.12.0
 - Added Task Custom Fields: global and project-level fields (9 types) with template presets, Kanban badges, inline table editing/subtotals, and AI / MCP / search integration.
 - Upgraded AI Deep File Editing: inline red/green Diff for rich text, live OnlyOffice 10.0 collaboration, floating selection AI bars, and top-positioned AI context menus.
-- Upgraded Transport Encryption & Department Management: full HTTP/WebSocket encryption over HTTP and HTTPS, modeless floating chat windows, unlimited department memberships, and bundled App Store 0.8.1.`
+- Upgraded Transport Encryption & Department Management: full HTTP/WebSocket encryption over HTTP and HTTPS, modeless floating chat windows, and unlimited department memberships.`
 
 const { data, pending } = await useFetch<{ data?: { updateLog?: string, source?: string, lang?: string } }>('/api/changelog', {
   query: computed(() => ({ lang: locale.value === 'en' ? 'en' : 'zh' })),

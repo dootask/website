@@ -2,7 +2,7 @@ export interface AiCitation {
   id: string
   title: string
   url: string
-  source: 'site' | 'docs' | 'ai-kb'
+  source: 'site' | 'docs' | 'ai-kb' | 'appstore'
 }
 
 export interface AiLeadDraft {

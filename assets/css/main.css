@@ -246,13 +246,13 @@ html.dark .dt-bento-card:hover {
 .dt-marquee-track-l {
   display: flex;
   width: max-content;
-  animation: dt-marquee-left 42s linear infinite;
+  animation: dt-marquee-left 72s linear infinite;
 }
 
 .dt-marquee-track-r {
   display: flex;
   width: max-content;
-  animation: dt-marquee-right 46s linear infinite;
+  animation: dt-marquee-right 78s linear infinite;
 }
 
 .dt-marquee-wrap:hover .dt-marquee-track-l,
@@ -495,13 +495,15 @@ html.dark .dt-bento-card:hover {
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
   border-radius: 10px;
   border: 1px solid var(--dt-line-strong);
   background-color: var(--dt-surface);
 }
 
 .dt-ai-prose .dt-table-wrap table {
-  width: 100%;
+  display: table;
+  width: max-content;
   min-width: 100%;
   border-collapse: collapse;
   font-size: 12.5px;
@@ -513,7 +515,7 @@ html.dark .dt-bento-card:hover {
 }
 
 .dt-ai-prose .dt-table-wrap th {
-  padding: 0.5rem 0.72rem;
+  padding: 0.5rem 0.75rem;
   font-weight: 600;
   color: var(--dt-ink);
   text-align: left;
@@ -522,11 +524,15 @@ html.dark .dt-bento-card:hover {
 }
 
 .dt-ai-prose .dt-table-wrap td {
-  padding: 0.5rem 0.72rem;
+  padding: 0.5rem 0.75rem;
   color: var(--dt-ink);
   vertical-align: top;
+  white-space: nowrap;
   border-bottom: 1px solid var(--dt-line);
-  min-width: 72px;
+}
+
+.dt-ai-prose .dt-table-wrap code {
+  white-space: nowrap;
 }
 
 .dt-ai-prose .dt-table-wrap th + th,

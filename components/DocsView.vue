@@ -116,7 +116,7 @@
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-1 h-[30px] px-3 rounded-full bg-[#52AD36] hover:bg-[#46982D] text-white text-[12.5px] font-medium whitespace-nowrap shadow-[0_1px_2px_rgba(0,0,0,0.12)] transition-colors ml-0.5"
             >
-              <span>{{ isEn ? 'Live Demo' : '免费体验' }}</span>
+              <span>{{ isEn ? 'Live Demo' : '立即体验' }}</span>
               <ChevronRight class="w-3.5 h-3.5 -mr-0.5 opacity-90" />
             </a>
           </div>
@@ -518,7 +518,7 @@
               rel="noopener noreferrer"
               class="w-full h-9 rounded-xl bg-[#52AD36] hover:bg-[#46982D] text-white text-[13px] font-semibold inline-flex items-center justify-center gap-1 transition-colors"
             >
-              <span>{{ isEn ? 'Live Demo' : '免费体验' }}</span>
+              <span>{{ isEn ? 'Live Demo' : '立即体验' }}</span>
               <ChevronRight class="w-3.5 h-3.5" />
             </a>
 

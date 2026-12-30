@@ -31,7 +31,7 @@
     "docs": "Docs",
     "saas": "Cloud",
     "consult": "Book a Demo",
-    "tryFree": "Try Free",
+    "tryFree": "Live Demo",
     "switchTheme": "Toggle theme",
     "switchLang": "简体中文"
   },
@@ -43,7 +43,7 @@
     "filesTitle": "Cloud Drive & Office",
     "filesDesc": "Co-edit Word, Excel, PowerPoint, mind maps & flowcharts",
     "appsTitle": "App Ecosystem",
-    "appsDesc": "Approvals, OKRs, CRM, Assets, KPIs & Payslips on demand",
+    "appsDesc": "100+ official & community apps across CRM, HR, finance, and more",
     "securityTitle": "Self-Hosting & Security",
     "securityDesc": "Air-gapped intranet ready, LDAP/AD sync & custom branding",
     "clientsTitle": "Native Clients",
@@ -59,10 +59,10 @@
   },
   "home": {
     "announcements": [
-      { "tag": "NEW", "text": "DooTask v1.12 · See What's New", "to": "/log" },
+      { "tag": "NEW", "text": "DooTask v1.13 · Privacy Push, FCM & Plugin MCP Calls", "to": "/log" },
+      { "tag": "APPS", "text": "100+ Official & Community Apps for Desktop & Mobile", "to": "/product#apps" },
       { "tag": "NEW", "text": "Global & Project Custom Fields", "to": "/docs/guide/tasks" },
-      { "tag": "AI", "text": "AI Docs & Dedicated AI Employees", "to": "/ai" },
-      { "tag": "SEC", "text": "Full HTTP/WS Transport Encryption", "to": "/docs/guide/system-settings" }
+      { "tag": "AI", "text": "AI Docs & Dedicated AI Employees", "to": "/ai" }
     ],
     "heroTitleLine1": "Projects, chat & AI.",
     "heroTitleLine2": "All in one place.",
@@ -80,7 +80,7 @@
     },
     "metrics": [
       { "val": "10,000+", "label": "Self-hosted deployments" },
-      { "val": "20+", "label": "Official & community apps" },
+      { "val": "100+", "label": "Official & community apps" },
       { "val": "5 Platforms", "label": "Web, Mac, Win, iOS & Android" },
       { "val": "100%", "label": "Data stays on your servers" }
     ],
@@ -155,14 +155,14 @@
         "tag": "AI Search"
       },
       {
-        "title": "CRM, Assets & HR Extensions",
-        "desc": "Enable CRM pipelines, asset lifecycle tracking, KPI reviews, and payslips from the built-in App Store.",
+        "title": "100+ Modular Business Apps",
+        "desc": "Enable CRM, contracts, expenses, HR, dev tools, and QMS from the App Store — responsive across desktop and mobile.",
         "tag": "Ecosystem"
       }
     ],
     "ecoEyebrow": "App Ecosystem",
-    "ecoTitle": "20+ modular apps,\nenabled on demand.",
-    "ecoSub": "Install official extensions in one click, hide what you don't need, or integrate internal ERP and directory systems via SDK.",
+    "ecoTitle": "100+ modular apps,\nenabled on demand.",
+    "ecoSub": "Spanning 14 business categories across collaboration, CRM, finance, HR, engineering, and manufacturing — install in one click or extend via SDK.",
     "ecoLink": "Browse App Docs",
     "storiesEyebrow": "Built for Real Teams",
     "storiesTitle": "How organizations run\ntheir day on DooTask.",
@@ -188,7 +188,7 @@
       }
     ],
     "priceEyebrow": "Transparent Licensing",
-    "priceTitle": "Try free first. Pay once when ready.",
+    "priceTitle": "Try online first. Pay once when ready.",
     "priceSub": "Say goodbye to per-seat annual subscriptions — scale your headcount without scaling your bill.",
     "priceLink": "Compare all plans",
     "faqEyebrow": "FAQ",
@@ -217,7 +217,7 @@
     ],
     "ctaTitle": "Give your team a workspace\nyou truly own.",
     "ctaSub": "Explore the live demo in under a minute, or talk to our team about private deployment.",
-    "ctaBtnPrimary": "Launch Free Demo",
+    "ctaBtnPrimary": "Try Live Demo",
     "ctaBtnSecondary": "Book a Demo"
   },
   "product": {
@@ -250,17 +250,17 @@
         "desc": "Redesigned from the ground up across Web, multi-tab desktop clients, and native mobile apps with instant push notifications."
       }
     },
-    "appsTitle": "Modular Built-in Apps — Enable Only What You Need",
-    "appsSub": "Install official extensions from the built-in App Store or hide unused modules anytime to keep your workspace clean.",
+    "appsTitle": "100+ Official & Community Apps — Enable Only What You Need",
+    "appsSub": "Covering 14 business categories across desktop and mobile — install in one click from the built-in App Store or hide unused modules anytime.",
     "apps": [
-      { "name": "AI Center", "desc": "Manage AI employees, model providers, and full-format AI document skills." },
-      { "name": "Approvals", "desc": "Flexible workflows for leave, expenses, and procurement with mobile sign-off." },
-      { "name": "OKR Management", "desc": "Align company goals down to departments and individuals with review drawers." },
-      { "name": "Semantic Search", "desc": "Find messages, tasks, and file contents instantly by meaning, not just keywords." },
-      { "name": "CRM Pipeline", "desc": "Track accounts, follow-ups, deals, and linked delivery tasks in one place." },
-      { "name": "Asset Lifecycle", "desc": "Manage equipment inventory, requests, consumables, and audits." },
-      { "name": "KPI & Payslips", "desc": "Structured performance evaluations plus password-protected monthly payslips." },
-      { "name": "Diagrams & Mind Maps", "desc": "Draw.io 32.8 and Minder built in with AI selection expansion." }
+      { "name": "AI Center & Knowledge Base", "desc": "Manage AI employees, model providers, AI document editing, and team wiki spaces." },
+      { "name": "Approvals & OKRs", "desc": "Flexible workflows for leave, expenses, and procurement alongside company-wide OKR tracking." },
+      { "name": "Semantic & Federated Search", "desc": "Find messages, tasks, docs, and records across installed apps in milliseconds." },
+      { "name": "CRM, Contracts & Helpdesk", "desc": "Track leads, quotes, contract milestones, and support tickets linked to project delivery." },
+      { "name": "Expenses, Seals & Finance", "desc": "Expense claims, budget pools, seal requests, and SaaS subscriptions with strict role isolation." },
+      { "name": "HR, Assets & Operations", "desc": "Employee roster, recruiting, KPI & payslips, asset hub, company fleet, and room booking." },
+      { "name": "Engineering & Manufacturing", "desc": "Test hub, error tracking, API lab, plus BOM, QMS, lot traceability, and field inspection." },
+      { "name": "Diagrams, Forms & Tables", "desc": "Draw.io, Minder mind maps, forms, and flexible database tables built right into your workspace." }
     ],
     "securityTitle": "Hosted on Your Terms, Built for the Long Run",
     "securityItems": [
@@ -323,7 +323,7 @@
   },
   "price": {
     "heroTitle": "Simple, One-Time Licensing",
-    "heroSub": "Try free first and pay once when ready. No per-seat annual tax as your company grows.",
+    "heroSub": "Try online first and pay once when ready. No per-seat annual tax as your company grows.",
     "recommended": "Most Popular",
     "plans": {
       "open": {
@@ -369,7 +369,7 @@
     },
     "customTitle": "Need Custom Branding, ERP/OA Integration, or a Zero-Setup Trial?",
     "customSub": "We offer tailored enterprise solutions as well as a 7-day hosted trial so you can evaluate immediately.",
-    "customTrial": "7-Day Free Trial",
+    "customTrial": "7-Day Hosted Trial",
     "customConsult": "Request Custom Quote",
     "compareTitle": "Compare Plans",
     "compareCols": ["Capability", "Open Source", "Basic", "Pro", "Custom"],
@@ -404,16 +404,16 @@
           ["Dedicated AI Employees (Memory / 3-tier perms / Briefings)", "Included", "Included", "Full Access", "Tailored"],
           ["One-click AI PPT deck generation (7+ & custom themes)", "Included", "Included", "Full Access", "Custom Themes"],
           ["Bring your own model (DeepSeek / OpenAI / Claude / Local Ollama)", "Included", "Included", "Full Access", "Private Tuning"],
-          ["MCP external tool integrations & per-member usage tracking", "Included", "Included", "Full Access", "Custom Tools"]
+          ["MCP external tool integrations, plugin calls & usage tracking", "Included", "Included", "Full Access", "Custom Tools"]
         ]
       },
       {
         "title": "Enterprise Apps & Open Platform",
         "rows": [
-          ["App Store & built-in apps (OKR / Approvals / CRM / Assets / KPI)", "Core", "Included", "Full Access", "Custom Apps"],
+          ["App Store & 100+ modular apps (Approvals / OKR / CRM / Contracts / QMS)", "Core", "Included", "Full Access", "Custom Apps"],
           ["Site-wide Manticore vector semantic search", "Included", "Included", "Included", "Included"],
           ["LDAP / Active Directory directory sync", "Included", "Included", "Included", "Custom SSO / OIDC"],
-          ["Multi-vendor mobile push notifications (DooPush)", "Included", "Included", "Included", "Included"],
+          ["Multi-vendor & FCM mobile push with privacy mode", "Included", "Included", "Included", "Included"],
           ["REST API, Personal Access Tokens (PAT) & Micro-App SDK", "Included", "Included", "Full Access", "Guided Integration"],
           ["Open source access for secondary development", "Included", "Included", "Full Access", "Assisted"]
         ]
@@ -563,11 +563,12 @@
     "subtitleWithCount": "{count} docs & knowledge entries indexed",
     "launcherTooltip": "Ask DooTask AI",
     "welcomeTitle": "Hi! Ask me anything about DooTask.",
-    "welcomeDesc": "I know DooTask features, AI Center, Docker self-hosting, REST API, Micro-App SDK, and licensing — with direct links to official docs.",
+    "welcomeDesc": "I know DooTask features, 100+ App Store plugins, AI Center, Docker self-hosting, REST API, Micro-App SDK, and licensing — with direct links.",
     "suggestionsLabel": "Suggested questions",
     "placeholder": "Ask anything about DooTask…",
     "thinking": "Searching docs & knowledge base…",
     "sourcesLabel": "Sources",
+    "tagApp": "App",
     "tagDocs": "Docs",
     "tagKb": "KB",
     "tagSite": "Site",

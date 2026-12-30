@@ -153,7 +153,7 @@
               </div>
 
               <!-- Assistant Message -->
-              <div v-else class="w-full max-w-full">
+              <div v-else class="w-full min-w-0 max-w-full">
                 <div class="flex items-center gap-2 mb-1.5">
                   <AiMascotAvatar size="message" :animate="false" />
                   <span class="text-[11.5px] font-medium text-ink-3">DooTask AI</span>
@@ -195,10 +195,12 @@
                       v-for="src in msg.sources"
                       :key="src.id"
                       :href="src.url"
-                      class="inline-flex items-center gap-1.5 max-w-full px-2.5 py-1 rounded-lg bg-bg-subtle hover:bg-bg-card border border-line hover:border-line-strong text-[11.5px] text-ink-2 hover:text-ink transition-colors"
+                      :target="/^https?:\/\//i.test(src.url) ? '_blank' : undefined"
+                      :rel="/^https?:\/\//i.test(src.url) ? 'noopener noreferrer' : undefined"
+                      class="inline-flex items-center gap-1.5 max-w-full px-2.5 py-1 rounded-lg bg-black/[0.045] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.11] text-[11.5px] text-ink-2 hover:text-ink transition-colors"
                       @click="handleSourceClick($event, src.url)"
                     >
-                      <span class="px-1 py-0.5 rounded bg-surface border border-line text-[10px] font-semibold text-ink-3 shrink-0">
+                      <span class="-ml-1 px-1.5 py-0.5 rounded bg-surface/90 dark:bg-white/[0.08] text-[10px] font-semibold text-ink-3 shrink-0">
                         {{ sourceTagLabel(src.source) }}
                       </span>
                       <span class="truncate max-w-[200px]">{{ src.title }}</span>
@@ -665,6 +667,7 @@ const contextSuggestions = computed(() => {
 })
 
 function sourceTagLabel(source: AiCitation['source']) {
+  if (source === 'appstore') return t('aiWidget.tagApp')
   if (source === 'docs') return t('aiWidget.tagDocs')
   if (source === 'ai-kb') return t('aiWidget.tagKb')
   return t('aiWidget.tagSite')
@@ -703,9 +706,33 @@ mdRenderer.image = ({ href, title, text }) => {
   return `<img src="${escapeHtml(href)}" alt="${escapeHtml(text || '')}"${titleAttr} loading="lazy" />`
 }
 
+function normalizeMarkdownUrls(raw: string): string {
+  if (!raw) return ''
+  const parts = raw.split(/(```[\s\S]*?```|`[^`\n]+`)/g)
+  const re = /(!?\[[^\]]*\]\([^)\n]+\)|<https?:\/\/[^>\s]+>)|(https?:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]+)/g
+  return parts.map((part, idx) => {
+    if (idx % 2 === 1) return part
+    return part.replace(re, (_full, existing: string | undefined, bare: string | undefined) => {
+      if (existing) return existing
+      if (!bare) return _full
+      let url = bare
+      let suffix = ''
+      while (/[.,;:!?]$/.test(url)) {
+        suffix = url.slice(-1) + suffix
+        url = url.slice(0, -1)
+      }
+      while (url.endsWith(')') && (url.match(/\(/g) || []).length < (url.match(/\)/g) || []).length) {
+        suffix = `)${suffix}`
+        url = url.slice(0, -1)
+      }
+      return `[${url}](${url})${suffix}`
+    })
+  }).join('')
+}
+
 function renderMarkdown(raw: string): string {
   if (!raw) return ''
-  const html = marked.parse(raw, {
+  const html = marked.parse(normalizeMarkdownUrls(raw), {
     renderer: mdRenderer,
     gfm: true,
     breaks: true,

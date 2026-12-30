@@ -1,6 +1,8 @@
+import { getAppstoreCatalog } from '~/server/utils/appstoreCatalog'
+
 export interface KbChunk {
   id: string
-  source: 'site' | 'docs' | 'ai-kb'
+  source: 'site' | 'docs' | 'ai-kb' | 'appstore'
   locale: 'zh' | 'en'
   category: string
   title: string
@@ -17,6 +19,7 @@ export interface KbIndexPayload {
     site: number
     docs: number
     aiKb: number
+    appstore?: number
   }
   chunks: KbChunk[]
 }
@@ -88,11 +91,43 @@ const SYNONYM_MAP: Record<string, string[]> = {
   '升级': ['upgrade', 'update'],
   '离线': ['offline', 'air-gapped', 'intranet'],
   '客户端': ['client', 'download', 'desktop', 'mobile'],
-  '微应用': ['microapp', 'sdk', 'appstore'],
+  '微应用': ['microapp', 'sdk', 'appstore', '插件', '应用商店'],
+  '插件': ['微应用', '应用商店', '应用商城', 'appstore', '扩展'],
+  '应用': ['插件', '微应用', '应用商店', 'appstore'],
   '接口': ['api', 'pat', 'token'],
+  '车辆': ['用车', '车队', '派车', '公车', 'fleet', 'vehicle'],
+  '用车': ['车辆', '车队', '派车', '公车', 'fleet'],
+  '车队': ['车辆', '用车', '派车', 'fleet'],
+  '报销': ['费用', '差旅', '发票', 'expenses', '财务'],
+  '合同': ['签约', '履约', '法务', 'contracts'],
+  '印章': ['用印', '盖章', '公章', 'seals'],
+  '质检': ['质量', 'qms', '巡检', '检验', '不良'],
+  '工单': ['客服', '售后', '服务台', 'helpdesk', '保修'],
+  '招聘': ['简历', '面试', '候选人', 'recruiting', '人事'],
+  '花名册': ['员工', '人事', '档案', 'roster'],
+  '库存': ['仓库', '出入库', '盘点', 'sku', 'inventory'],
+  '采购': ['供应商', '询价', 'procurement', '报价'],
+  '知识库': ['wiki', '文档', 'sop', '手册'],
+  '表单': ['问卷', '收集', '调研', 'forms'],
+  '表格': ['多维表', '台账', 'tables'],
+  '工地': ['施工', '项目现场', '安全', 'site-log', '外勤'],
+  '会议室': ['预约', '会议', 'meeting'],
+  '资产': ['固定资产', '设备', '领用', 'asset'],
+  '工资条': ['薪资', '薪酬', 'payslip'],
+  '订餐': ['点餐', '团餐', '食堂', 'lunch'],
+  '快递': ['收发室', '包裹', '邮寄', 'mailroom'],
+  fleet: ['车辆', '用车', '车队', '派车'],
+  vehicle: ['车辆', '用车', '车队', 'fleet'],
+  expense: ['报销', '费用', '差旅'],
+  contract: ['合同', '法务'],
+  inventory: ['库存', '仓库', 'sku'],
+  helpdesk: ['工单', '客服', '售后'],
+  wiki: ['知识库', '文档'],
 }
 
+let cachedStaticPayload: KbIndexPayload | null = null
 let cachedIndex: SearchIndex | null = null
+let cachedAppstoreVersion = -1
 
 function tokenize(text: string): string[] {
   const clean = text.toLowerCase().replace(/[`*_~#[\](){}<>|\\/"'.,!?;:，。！？；：、（）【】《》—\-+=]/g, ' ')
@@ -176,17 +211,37 @@ function buildSearchIndex(payload: KbIndexPayload): SearchIndex {
 }
 
 export async function getKbIndex(): Promise<SearchIndex> {
-  if (cachedIndex) return cachedIndex
+  if (!cachedStaticPayload) {
+    const storage = useStorage('assets:server')
+    let raw = await storage.getItem<KbIndexPayload | string>('ai-kb-index.json')
+    if (typeof raw === 'string') {
+      raw = JSON.parse(raw) as KbIndexPayload
+    }
+    if (!raw || !Array.isArray(raw.chunks)) {
+      throw createError({ statusCode: 500, statusMessage: 'AI knowledge base index is unavailable.' })
+    }
+    cachedStaticPayload = raw
+  }
 
-  const storage = useStorage('assets:server')
-  let raw = await storage.getItem<KbIndexPayload | string>('ai-kb-index.json')
-  if (typeof raw === 'string') {
-    raw = JSON.parse(raw) as KbIndexPayload
+  const catalog = await getAppstoreCatalog()
+  if (cachedIndex && cachedAppstoreVersion === catalog.version) {
+    return cachedIndex
   }
-  if (!raw || !Array.isArray(raw.chunks)) {
-    throw createError({ statusCode: 500, statusMessage: 'AI knowledge base index is unavailable.' })
+
+  const merged: KbIndexPayload = {
+    version: cachedStaticPayload.version,
+    builtAt: catalog.fetchedAt || cachedStaticPayload.builtAt,
+    stats: {
+      site: cachedStaticPayload.stats.site,
+      docs: cachedStaticPayload.stats.docs,
+      aiKb: cachedStaticPayload.stats.aiKb,
+      appstore: catalog.total,
+      total: cachedStaticPayload.stats.total + catalog.total,
+    },
+    chunks: [...cachedStaticPayload.chunks, ...catalog.chunks],
   }
-  cachedIndex = buildSearchIndex(raw)
+  cachedIndex = buildSearchIndex(merged)
+  cachedAppstoreVersion = catalog.version
   return cachedIndex
 }
 
@@ -227,6 +282,7 @@ export async function searchKb(
   const b = 0.65
 
   const routeHint = (options.routePath || '').toLowerCase()
+  const isAppQuery = /插件|应用|微应用|模块|扩展|商店|商城|appstore|plugin|micro-?app|extension/i.test(query)
 
   const scored: KbSearchHit[] = []
 
@@ -242,7 +298,7 @@ export async function searchKb(
 
     if (score <= 0) continue
 
-    // Exact substring bonus on title or aliases (huge precision win for specific features/errors)
+    // Exact substring bonus on title or aliases (huge precision win for specific features/errors/plugins)
     if (qLower.length >= 2) {
       if (doc.titleLower.includes(qLower)) score *= 1.65
       for (const al of doc.aliasesLower) {
@@ -262,6 +318,14 @@ export async function searchKb(
     }
     else {
       score *= 0.65
+    }
+
+    // Boost live App Store catalog chunks and deprioritize stale static common-apps lists
+    if (doc.chunk.source === 'appstore') {
+      score *= isAppQuery ? 1.45 : 1.18
+    }
+    if (doc.chunk.source === 'ai-kb' && /common-apps|micro-?apps/i.test(doc.chunk.id)) {
+      score *= 0.45
     }
 
     // Slight boost for site pricing/overview chunks & route-relevant chunks
