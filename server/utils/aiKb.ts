@@ -1,4 +1,5 @@
 import { getAppstoreCatalog } from '~/server/utils/appstoreCatalog'
+import { cosineDot, embedQuery, ensureKbVectorsWarm, getChunkVector } from '~/server/utils/aiVector'
 
 export interface KbChunk {
   id: string
@@ -242,6 +243,7 @@ export async function getKbIndex(): Promise<SearchIndex> {
   }
   cachedIndex = buildSearchIndex(merged)
   cachedAppstoreVersion = catalog.version
+  ensureKbVectorsWarm(merged.chunks)
   return cachedIndex
 }
 
@@ -275,7 +277,6 @@ export async function searchKb(
   const limit = options.limit ?? 8
   const qLower = query.toLowerCase().trim()
   const qWeights = buildWeightedQueryTokens(query)
-  if (!qWeights.size) return []
 
   const N = idx.docs.length
   const k1 = 1.4
@@ -284,22 +285,35 @@ export async function searchKb(
   const routeHint = (options.routePath || '').toLowerCase()
   const isAppQuery = /插件|应用|微应用|模块|扩展|商店|商城|appstore|plugin|micro-?app|extension/i.test(query)
 
+  // 可选向量检索：配置了 AI_EMBEDDING_MODEL 且索引已预热时并发获取 query 向量
+  const queryVec = await embedQuery(query)
+  if (!qWeights.size && !queryVec) return []
+
   const scored: KbSearchHit[] = []
 
   for (const doc of idx.docs) {
-    let score = 0
+    let bm25 = 0
     for (const [tok, qWeight] of qWeights.entries()) {
       const freq = doc.tf.get(tok)
       if (!freq) continue
       const docFreq = idx.df.get(tok) || 1
       const idf = Math.log(1 + (N - docFreq + 0.5) / (docFreq + 0.5))
-      score += qWeight * idf * ((freq * (k1 + 1)) / (freq + k1 * (1 - b + b * (doc.len / idx.avgLen))))
+      bm25 += qWeight * idf * ((freq * (k1 + 1)) / (freq + k1 * (1 - b + b * (doc.len / idx.avgLen))))
     }
 
-    if (score <= 0) continue
+    let vecSim = 0
+    if (queryVec) {
+      const docVec = getChunkVector(doc.chunk.id)
+      if (docVec) {
+        vecSim = cosineDot(queryVec, docVec)
+      }
+    }
 
+    if (bm25 <= 0 && vecSim < 0.36) continue
+
+    let score = bm25
     // Exact substring bonus on title or aliases (huge precision win for specific features/errors/plugins)
-    if (qLower.length >= 2) {
+    if (score > 0 && qLower.length >= 2) {
       if (doc.titleLower.includes(qLower)) score *= 1.65
       for (const al of doc.aliasesLower) {
         if (al.length >= 2 && (qLower.includes(al) || al.includes(qLower))) {
@@ -309,12 +323,17 @@ export async function searchKb(
       }
     }
 
+    // 融合向量语义分（将 [0.36..1.0] 语义相似度映射到与 BM25 同量级，强语义命中可独立入围）
+    if (vecSim >= 0.36) {
+      score += (vecSim - 0.3) * 22
+    }
+
     // Strongly prefer same-locale chunks while still allowing cross-lingual ai-kb recall
     if (doc.chunk.locale === locale) {
       score *= 1.45
     }
     else if (locale === 'en' && doc.chunk.source === 'ai-kb') {
-      score *= 0.82
+      score *= queryVec && vecSim >= 0.45 ? 1.08 : 0.82
     }
     else {
       score *= 0.65

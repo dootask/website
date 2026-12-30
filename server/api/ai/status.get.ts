@@ -1,4 +1,5 @@
 import { getKbIndex } from '~/server/utils/aiKb'
+import { getVectorStats } from '~/server/utils/aiVector'
 
 export default defineEventHandler(async () => {
   const config = useRuntimeConfig()
@@ -9,6 +10,7 @@ export default defineEventHandler(async () => {
     mode: apiKey ? 'llm' : 'retrieval',
     model: apiKey ? model : undefined,
     stats: idx.stats,
+    vector: getVectorStats(idx.stats.total),
     builtAt: idx.builtAt,
   }
 })

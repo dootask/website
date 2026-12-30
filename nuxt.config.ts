@@ -155,6 +155,7 @@ export default defineNuxtConfig({
     aiApiKey: process.env.AI_API_KEY || '',
     aiBaseUrl: process.env.AI_BASE_URL || 'https://api.openai.com/v1',
     aiModel: process.env.AI_MODEL || 'gpt-4o-mini',
+    aiEmbeddingModel: process.env.AI_EMBEDDING_MODEL || '',
     aiRateLimitPerMin: Number(process.env.AI_RATE_LIMIT_PER_MIN || 12),
     aiRateLimitPerDay: Number(process.env.AI_RATE_LIMIT_PER_DAY || 80),
     leadNotifyUrl: process.env.LEAD_NOTIFY_URL || 'https://t.hitosea.com/api/dialog/msg/sendtext',
