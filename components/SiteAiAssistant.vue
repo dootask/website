@@ -127,7 +127,7 @@
                 v-for="(q, idx) in contextSuggestions"
                 :key="idx"
                 type="button"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl bg-bg-subtle dark:bg-[#1F1F23] hover:bg-bg-card dark:hover:bg-[#28282D] sm:border sm:border-line sm:hover:border-line-strong text-[13.5px] sm:text-[13px] text-ink transition-colors flex items-center justify-between gap-2.5 group cursor-pointer"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl bg-black/[0.045] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.11] text-[13.5px] sm:text-[13px] text-ink transition-colors flex items-center justify-between gap-2.5 group cursor-pointer"
                 @click="sendQuestion(q)"
               >
                 <span class="truncate">{{ q }}</span>
@@ -212,7 +212,7 @@
                 <!-- Inline Pre-Filled Lead Card (Shown when AI detects buying / demo / message intent) -->
                 <div
                   v-if="msg.leadDraft && !msg.streaming"
-                  class="mt-3 rounded-2xl bg-bg-subtle dark:bg-[#1F1F23] ring-1 ring-ink/10 p-3.5"
+                  class="mt-3 rounded-2xl bg-black/[0.04] dark:bg-white/[0.055] p-3.5"
                 >
                   <div class="flex items-center justify-between gap-2 mb-2.5">
                     <div class="flex items-center gap-1.5 min-w-0">
