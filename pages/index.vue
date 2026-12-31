@@ -3,71 +3,74 @@
     <!-- ============================================================ -->
     <!-- 1. HERO · Cal.com v7 Architecture + 100% Real App Windows    -->
     <!-- ============================================================ -->
-    <section class="pt-24 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 px-5 sm:px-8">
+    <section class="pb-20 sm:pb-24 px-5 sm:px-8">
       <div class="max-w-[1320px] mx-auto">
-        <div class="max-w-[820px] mx-auto text-center">
-          <div
-            class="mb-7 flex justify-center"
-            @mouseenter="announcementPaused = true"
-            @mouseleave="announcementPaused = false"
-            @focusin="announcementPaused = true"
-            @focusout="announcementPaused = false"
-          >
-            <NuxtLink
-              v-if="currentAnnouncement"
-              :to="currentAnnouncement.href"
-              aria-live="polite"
-              class="inline-flex items-center gap-2 max-w-full px-3 py-1.5 rounded-full border border-line-strong bg-surface hover:bg-bg-subtle transition-colors text-[12.5px] text-ink-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden"
-            >
-              <Transition name="announcement-slide" mode="out-in">
-                <span :key="activeAnnouncementIdx" class="inline-flex items-center gap-2 min-w-0">
-                  <span class="px-1.5 py-0.5 rounded-full bg-brand text-white text-[10.5px] font-bold tracking-wider uppercase shrink-0">
-                    {{ currentAnnouncement.tag }}
-                  </span>
-                  <span class="font-medium text-ink truncate">{{ currentAnnouncement.text }}</span>
-                </span>
-              </Transition>
-              <ArrowRight class="w-3.5 h-3.5 text-ink-3 shrink-0" />
-            </NuxtLink>
+        <!-- 三档自适应 Hero 首屏：很矮(<660px)自然排布；中等(660~852px如MacBook)整屏Hero上下对称；超高(>852px)封顶780px上下144px对称并露出演示窗 -->
+        <div class="flex flex-col min-h-[min(calc(100svh-72px),780px)]">
+          <div class="flex-1 flex flex-col justify-center py-12">
+            <div class="max-w-[820px] mx-auto text-center">
+              <div
+                class="mb-7 flex justify-center"
+                @mouseenter="announcementPaused = true"
+                @mouseleave="announcementPaused = false"
+                @focusin="announcementPaused = true"
+                @focusout="announcementPaused = false"
+              >
+                <NuxtLink
+                  v-if="currentAnnouncement"
+                  :to="currentAnnouncement.href"
+                  aria-live="polite"
+                  class="inline-flex items-center gap-2 max-w-full px-3 py-1.5 rounded-full border border-line-strong bg-surface hover:bg-bg-subtle transition-colors text-[12.5px] text-ink-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden"
+                >
+                  <Transition name="announcement-slide" mode="out-in">
+                    <span :key="activeAnnouncementIdx" class="inline-flex items-center gap-2 min-w-0">
+                      <span class="px-1.5 py-0.5 rounded-full bg-brand text-white text-[10.5px] font-bold tracking-wider uppercase shrink-0">
+                        {{ currentAnnouncement.tag }}
+                      </span>
+                      <span class="font-medium text-ink truncate">{{ currentAnnouncement.text }}</span>
+                    </span>
+                  </Transition>
+                  <ArrowRight class="w-3.5 h-3.5 text-ink-3 shrink-0" />
+                </NuxtLink>
+              </div>
+
+              <h1 class="text-[clamp(42px,min(5.4vw,8.8svh),74px)] font-bold tracking-[-0.04em] leading-[1.06] text-ink">
+                <span>{{ $t('home.heroTitleLine1') }}</span>
+                <br />
+                <span>{{ $t('home.heroTitleLine2') }}</span>
+              </h1>
+
+              <p class="mt-5 sm:mt-6 text-[clamp(15px,min(1.8vw,2.35svh),19px)] text-ink-2 max-w-[660px] mx-auto leading-[1.65] font-normal">
+                {{ $t('home.heroSub') }}
+              </p>
+
+              <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+                <a
+                  :href="demoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="dt-btn-primary inline-flex items-center justify-center gap-2 h-[54px] min-w-[186px] px-8 sm:px-9 rounded-[14px] text-[16px] font-semibold"
+                >
+                  <span>{{ $t('home.ctaPrimary') }}</span>
+                  <ArrowRight class="w-[18px] h-[18px]" />
+                </a>
+                <button
+                  type="button"
+                  class="dt-btn-secondary inline-flex items-center justify-center h-[54px] min-w-[186px] px-8 sm:px-9 rounded-[14px] text-[16px] font-semibold cursor-pointer"
+                  @click="openConsult('contact')"
+                >
+                  {{ $t('home.ctaSecondary') }}
+                </button>
+              </div>
+
+              <p class="mt-4 text-[12.5px] text-ink-3">
+                {{ $t('home.heroFootnote') }}
+              </p>
+            </div>
           </div>
 
-          <h1 class="text-[44px] sm:text-[64px] lg:text-[74px] font-bold tracking-[-0.04em] leading-[1.06] text-ink">
-            <span>{{ $t('home.heroTitleLine1') }}</span>
-            <br />
-            <span>{{ $t('home.heroTitleLine2') }}</span>
-          </h1>
-
-          <p class="mt-6 text-[17px] sm:text-[19px] text-ink-2 max-w-[660px] mx-auto leading-[1.65] font-normal">
-            {{ $t('home.heroSub') }}
-          </p>
-
-          <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-            <a
-              :href="demoUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="dt-btn-primary inline-flex items-center justify-center gap-2 h-[54px] min-w-[186px] px-8 sm:px-9 rounded-[14px] text-[16px] font-semibold"
-            >
-              <span>{{ $t('home.ctaPrimary') }}</span>
-              <ArrowRight class="w-[18px] h-[18px]" />
-            </a>
-            <button
-              type="button"
-              class="dt-btn-secondary inline-flex items-center justify-center h-[54px] min-w-[186px] px-8 sm:px-9 rounded-[14px] text-[16px] font-semibold cursor-pointer"
-              @click="openConsult('contact')"
-            >
-              {{ $t('home.ctaSecondary') }}
-            </button>
-          </div>
-
-          <p class="mt-4 text-[12.5px] text-ink-3">
-            {{ $t('home.heroFootnote') }}
-          </p>
-        </div>
-
-        <!-- Hero Product Stage: Full-Width 1:1 Interactive Desktop Window + Real Retina App Views -->
-        <div ref="heroStageRef" class="mt-24 sm:mt-32 lg:mt-36 scroll-mt-24">
-          <div class="flex items-center justify-center mb-5">
+          <!-- Hero Product Stage Tabs -->
+          <div ref="heroStageRef" class="flex items-center justify-center pb-5 sm:pb-6 scroll-mt-24">
             <div class="inline-flex flex-wrap items-center justify-center gap-1 p-1 rounded-xl bg-bg-subtle border border-line">
               <button
                 v-for="tab in heroTabs"
@@ -90,26 +93,27 @@
               </button>
             </div>
           </div>
+        </div>
 
-          <div ref="heroContentRef">
-            <HeroLiveDesktop v-if="activeHeroTab === 'live'" class="hidden sm:block" />
-            <div :class="activeHeroTab === 'live' ? 'sm:hidden' : ''">
-              <div
-                class="w-full aspect-[16/10] rounded-[10px] sm:rounded-[14px] lg:rounded-[16px] overflow-hidden transition-shadow"
-                :class="isDark ? 'dt-app-window-dark bg-[#141518]' : 'dt-app-window-light bg-surface'"
-              >
-                <img
-                  :src="resolveScreenshot(currentHeroMedia.light, currentHeroMedia.dark)"
-                  :alt="isZhLocale(locale) ? currentHeroMedia.title : currentHeroMedia.enTitle"
-                  loading="eager"
-                  class="w-full h-full object-cover object-top block select-none"
-                />
-              </div>
-              <div class="mt-4 h-9 flex items-center justify-center">
-                <span class="text-[12.5px] text-ink-3">
-                  {{ isZhLocale(locale) ? currentHeroMedia.title : currentHeroMedia.enTitle }}
-                </span>
-              </div>
+        <!-- Hero Product Stage Content: Full-Width 1:1 Interactive Desktop Window + Real Retina App Views -->
+        <div ref="heroContentRef">
+          <HeroLiveDesktop v-if="activeHeroTab === 'live'" class="hidden sm:block" />
+          <div :class="activeHeroTab === 'live' ? 'sm:hidden' : ''">
+            <div
+              class="w-full aspect-[16/10] rounded-[10px] sm:rounded-[14px] lg:rounded-[16px] overflow-hidden transition-shadow"
+              :class="isDark ? 'dt-app-window-dark bg-[#141518]' : 'dt-app-window-light bg-surface'"
+            >
+              <img
+                :src="resolveScreenshot(currentHeroMedia.light, currentHeroMedia.dark)"
+                :alt="isZhLocale(locale) ? currentHeroMedia.title : currentHeroMedia.enTitle"
+                loading="eager"
+                class="w-full h-full object-cover object-top block select-none"
+              />
+            </div>
+            <div class="mt-4 h-9 flex items-center justify-center">
+              <span class="text-[12.5px] text-ink-3">
+                {{ isZhLocale(locale) ? currentHeroMedia.title : currentHeroMedia.enTitle }}
+              </span>
             </div>
           </div>
         </div>
@@ -743,10 +747,12 @@ function selectHeroTab(key: (typeof heroTabs)[number]['key']) {
 
     if (!stageEl) return
     const stageRect = stageEl.getBoundingClientRect()
+    const contentBottom = contentEl ? contentEl.getBoundingClientRect().bottom : stageRect.bottom
+    const totalStageHeight = Math.max(stageRect.height, contentBottom - stageRect.top)
     const availableHeight = window.innerHeight - headerBottom
-    if (availableHeight > stageRect.height) {
+    if (availableHeight > totalStageHeight) {
       const stageTopInDoc = stageRect.top + window.scrollY
-      const centeredTop = stageTopInDoc - headerBottom - (availableHeight - stageRect.height) / 2
+      const centeredTop = stageTopInDoc - headerBottom - (availableHeight - totalStageHeight) / 2
       window.scrollTo({ top: Math.max(0, centeredTop), behavior: 'smooth' })
       return
     }
