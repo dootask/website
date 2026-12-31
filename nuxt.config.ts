@@ -199,8 +199,8 @@ export default defineNuxtConfig({
       ],
       script: [
         {
-          // Prevent FOUC when dark mode is stored in localStorage
-          innerHTML: `(function(){try{var t=localStorage.getItem('dootask-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`,
+          // Prevent FOUC when dark mode is stored in localStorage/cookie or OS preference, and sync cookie for SSR
+          innerHTML: `(function(){try{var m=document.cookie.match(/(?:^|;\\s*)dootask-theme=(dark|light)/);var t=localStorage.getItem('dootask-theme')||(m&&m[1]);var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark');}var v=d?'dark':'light';if(!m||m[1]!==v){document.cookie='dootask-theme='+v+';path=/;max-age=31536000;SameSite=Lax';}}catch(e){}})();`,
         },
       ],
     },

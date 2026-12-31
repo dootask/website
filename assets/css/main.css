@@ -641,3 +641,9 @@ html.dark .dt-bento-card:hover {
   border-radius: 0;
   font-size: inherit;
 }
+
+/* Prevent light/dark flash on JS-driven theme components before client hydration */
+html.dark .dt-theme-sync[data-rendered-theme='light'],
+html:not(.dark) .dt-theme-sync[data-rendered-theme='dark'] {
+  opacity: 0;
+}

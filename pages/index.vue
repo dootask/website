@@ -66,7 +66,7 @@
         </div>
 
         <!-- Hero Product Stage: Full-Width 1:1 Interactive Desktop Window + Real Retina App Views -->
-        <div ref="heroStageRef" class="mt-16 sm:mt-20 scroll-mt-24">
+        <div ref="heroStageRef" class="mt-24 sm:mt-32 lg:mt-36 scroll-mt-24">
           <div class="flex items-center justify-center mb-5">
             <div class="inline-flex flex-wrap items-center justify-center gap-1 p-1 rounded-xl bg-bg-subtle border border-line">
               <button
@@ -91,23 +91,25 @@
             </div>
           </div>
 
-          <HeroLiveDesktop v-if="activeHeroTab === 'live'" class="hidden sm:block" />
-          <div :class="activeHeroTab === 'live' ? 'sm:hidden' : ''">
-            <div
-              class="w-full aspect-[16/10] rounded-[10px] sm:rounded-[14px] lg:rounded-[16px] overflow-hidden transition-shadow"
-              :class="isDark ? 'dt-app-window-dark bg-[#141518]' : 'dt-app-window-light bg-surface'"
-            >
-              <img
-                :src="resolveScreenshot(currentHeroMedia.light, currentHeroMedia.dark)"
-                :alt="locale === 'en' ? currentHeroMedia.enTitle : currentHeroMedia.title"
-                loading="eager"
-                class="w-full h-full object-cover object-top block select-none"
-              />
-            </div>
-            <div class="mt-4 h-9 flex items-center justify-center">
-              <span class="text-[12.5px] text-ink-3">
-                {{ locale === 'en' ? currentHeroMedia.enTitle : currentHeroMedia.title }}
-              </span>
+          <div ref="heroContentRef">
+            <HeroLiveDesktop v-if="activeHeroTab === 'live'" class="hidden sm:block" />
+            <div :class="activeHeroTab === 'live' ? 'sm:hidden' : ''">
+              <div
+                class="w-full aspect-[16/10] rounded-[10px] sm:rounded-[14px] lg:rounded-[16px] overflow-hidden transition-shadow"
+                :class="isDark ? 'dt-app-window-dark bg-[#141518]' : 'dt-app-window-light bg-surface'"
+              >
+                <img
+                  :src="resolveScreenshot(currentHeroMedia.light, currentHeroMedia.dark)"
+                  :alt="locale === 'en' ? currentHeroMedia.enTitle : currentHeroMedia.title"
+                  loading="eager"
+                  class="w-full h-full object-cover object-top block select-none"
+                />
+              </div>
+              <div class="mt-4 h-9 flex items-center justify-center">
+                <span class="text-[12.5px] text-ink-3">
+                  {{ locale === 'en' ? currentHeroMedia.enTitle : currentHeroMedia.title }}
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -202,11 +204,11 @@
     <!-- 4. DRAMATIC OBSIDIAN AI THEATER (100% Real Dark App Windows) -->
     <!-- ============================================================ -->
     <section v-reveal class="px-5 sm:px-8 pb-8">
-      <div class="dt-theater-section max-w-[1320px] mx-auto rounded-[28px] sm:rounded-[32px] py-14 sm:py-16 lg:py-20 px-6 sm:px-10 lg:px-12 border border-white/[0.08]">
+      <div class="dt-theater-section max-w-[1320px] mx-auto rounded-[28px] sm:rounded-[32px] py-9 sm:py-10 lg:py-12 px-6 sm:px-10 lg:px-12 border border-white/[0.08]">
         <div class="max-w-[1260px] mx-auto">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end mb-7">
             <div class="lg:col-span-6">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-white/15 bg-white/[0.06] text-[12px] font-semibold text-[#86EFAC] mb-5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-white/15 bg-white/[0.06] text-[12px] font-semibold text-[#86EFAC] mb-3.5">
                 <Sparkles class="w-3.5 h-3.5" />
                 <span>{{ $t('home.aiEyebrow') }}</span>
               </span>
@@ -216,7 +218,7 @@
             </div>
 
             <div class="lg:col-span-6">
-              <p class="text-[16px] sm:text-[17px] text-[#A1A1AA] leading-[1.7] mb-6">
+              <p class="text-[16px] sm:text-[17px] text-[#A1A1AA] leading-[1.7] mb-4">
                 {{ $t('home.aiSub') }}
               </p>
               <div class="flex flex-wrap items-center gap-3">
@@ -238,7 +240,7 @@
           </div>
 
           <!-- Glass Segmented Switcher -->
-          <div class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white/[0.05] border border-white/[0.09] w-fit mb-4">
+          <div class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white/[0.05] border border-white/[0.09] w-fit mb-3">
             <button
               v-for="tab in aiTabs"
               :key="tab"
@@ -253,15 +255,16 @@
             </button>
           </div>
 
-          <p class="text-[13.5px] text-[#A1A1AA] mb-6">
+          <p class="text-[13.5px] text-[#A1A1AA] mb-4">
             {{ $t(`home.aiTabCaptions.${activeAiTab}`) }}
           </p>
 
-          <!-- Full-Width 100% Real Dark App Window -->
+          <!-- Full-Width 100% Real Dark App Window (top 72% crop) -->
           <AppWindowFrame
             :light-src="currentAiMedia.src"
             :dark-src="currentAiMedia.src"
             force-dark
+            aspect-class="aspect-[2232/1002]"
             :window-title="currentAiMedia.title"
             :alt="currentAiMedia.title"
           />
@@ -717,11 +720,35 @@ const heroTabs = [
 ] as const
 const activeHeroTab = ref<(typeof heroTabs)[number]['key']>('live')
 const heroStageRef = ref<HTMLElement | null>(null)
+const heroContentRef = ref<HTMLElement | null>(null)
 
 function selectHeroTab(key: (typeof heroTabs)[number]['key']) {
   activeHeroTab.value = key
   nextTick(() => {
-    heroStageRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const stageEl = heroStageRef.value
+    const contentEl = heroContentRef.value
+    const headerBottom = Math.max(0, document.querySelector('header')?.getBoundingClientRect().bottom ?? 0)
+
+    if (contentEl) {
+      const rect = contentEl.getBoundingClientRect()
+      const visibleTop = Math.max(rect.top, headerBottom)
+      const visibleBottom = Math.min(rect.bottom, window.innerHeight)
+      const visibleHeight = Math.max(0, visibleBottom - visibleTop)
+      if (rect.height > 0 && visibleHeight / rect.height > 0.66) {
+        return
+      }
+    }
+
+    if (!stageEl) return
+    const stageRect = stageEl.getBoundingClientRect()
+    const availableHeight = window.innerHeight - headerBottom
+    if (availableHeight > stageRect.height) {
+      const stageTopInDoc = stageRect.top + window.scrollY
+      const centeredTop = stageTopInDoc - headerBottom - (availableHeight - stageRect.height) / 2
+      window.scrollTo({ top: Math.max(0, centeredTop), behavior: 'smooth' })
+      return
+    }
+    stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
   })
 }
 

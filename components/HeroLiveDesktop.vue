@@ -3,12 +3,12 @@
     <!-- Cal.com v7 Style Automated macOS Desktop Stage · 1320x825 Native Canvas Auto-Scaled (16:10 Locked · Click to Pause/Resume) -->
     <div
       ref="stageOuterRef"
-      class="relative w-full aspect-[16/10] rounded-[12px] sm:rounded-[16px] lg:rounded-[18px] overflow-hidden select-none transition-colors cursor-pointer"
-      :class="isDark ? 'bg-[#111214]' : 'bg-[#DFE4EC]'"
+      class="relative w-full aspect-[16/10] rounded-[12px] sm:rounded-[16px] lg:rounded-[18px] overflow-hidden select-none transition-colors cursor-pointer bg-[#DFE4EC] dark:bg-[#111214]"
       @click="togglePause"
     >
       <div
-        class="absolute top-0 left-0 w-[1320px] h-[825px] origin-top-left"
+        :data-rendered-theme="isDark ? 'dark' : 'light'"
+        class="dt-theme-sync absolute top-0 left-0 w-[1320px] h-[825px] origin-top-left transition-opacity duration-150"
         :style="{ transform: `scale(${stageScale})` }"
       >
     <!-- Soft Architectural Studio Desktop Wallpaper -->
