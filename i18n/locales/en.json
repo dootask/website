@@ -64,12 +64,12 @@
       { "tag": "NEW", "text": "Global & Project Custom Fields", "to": "/docs/guide/tasks" },
       { "tag": "AI", "text": "AI Docs & Dedicated AI Employees", "to": "/ai" }
     ],
-    "heroTitleLine1": "Projects, chat & AI.",
-    "heroTitleLine2": "All in one place.",
+    "heroTitleLine1": "Stop chasing updates",
+    "heroTitleLine2": "AI follows up for you",
     "heroSub": "Unify task boards, team messaging, collaborative docs, and dedicated AI employees — self-hosted on your own servers with one-time licensing.",
     "ctaPrimary": "Try Live Demo",
     "ctaSecondary": "Book a Demo",
-    "heroFootnote": "Open source self-hosting · One-time Pro license with unlimited seats · Web, Desktop & Mobile",
+    "heroFootnote": "Open Source · Self-Hosted · Web / Desktop / Mobile",
     "heroTabs": {
       "live": "Auto Walkthrough",
       "dashboard": "Dashboard Shot",

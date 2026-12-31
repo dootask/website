@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="visible"
-    class="fixed bottom-5 left-5 z-40 max-w-[calc(100vw-6rem)] sm:max-w-[360px] rounded-2xl bg-surface border border-line-strong p-4 dt-window-shadow"
+    class="fixed bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-auto z-40 sm:max-w-[360px] rounded-2xl bg-surface border border-line-strong p-4 dt-window-shadow"
   >
     <p class="text-[13px] text-ink-2 leading-relaxed mb-3.5">
       {{ $t('cookie.text') }}
@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
 const localePath = useLocalePath()
-const visible = ref(false)
+const visible = useState<boolean>('cookieBannerVisible', () => false)
 
 onMounted(() => {
   try {

@@ -4,12 +4,13 @@
       ref="navWrapRef"
       class="pointer-events-auto max-w-[1320px] mx-auto rounded-[16px] dt-cal-nav px-4 sm:px-6 h-[64px] flex items-center justify-between gap-4 relative"
     >
-      <NuxtLink :to="localePath('/')" aria-label="DooTask Home" class="inline-flex items-center shrink-0" @click="closeMenus">
-        <BrandLogo />
-      </NuxtLink>
+      <div class="flex items-center gap-6 xl:gap-8 min-w-0">
+        <NuxtLink :to="localePath('/')" aria-label="DooTask Home" class="inline-flex items-center shrink-0" @click="closeMenus">
+          <BrandLogo />
+        </NuxtLink>
 
-      <!-- Desktop Nav with Cal.com v7 precision dropdowns -->
-      <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary Navigation">
+        <!-- Desktop Nav with Cal.com v7 precision dropdowns -->
+        <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary Navigation">
         <!-- Products Dropdown -->
         <div
           class="relative"
@@ -157,7 +158,8 @@
         >
           {{ $t('nav.saas') }}
         </a>
-      </nav>
+        </nav>
+      </div>
 
       <!-- Right Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">

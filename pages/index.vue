@@ -6,11 +6,11 @@
     <section class="pb-20 sm:pb-24 px-5 sm:px-8">
       <div class="max-w-[1320px] mx-auto">
         <!-- 三档自适应 Hero 首屏：很矮(<660px)自然排布；中等(660~852px如MacBook)整屏Hero上下对称；超高(>852px)封顶780px上下144px对称并露出演示窗 -->
-        <div class="flex flex-col min-h-[min(calc(100svh-72px),780px)]">
-          <div class="flex-1 flex flex-col justify-center py-12">
-            <div class="max-w-[820px] mx-auto text-center">
+        <div class="flex flex-col min-h-[min(calc(100svh-72px),640px)] sm:min-h-[min(calc(100svh-72px),780px)] min-w-0">
+          <div class="flex-1 flex flex-col justify-center pt-7 pb-9 sm:py-12 min-w-0">
+            <div class="w-full max-w-[820px] mx-auto text-center min-w-0">
               <div
-                class="mb-7 flex justify-center"
+                class="mb-6 sm:mb-7 flex justify-center"
                 @mouseenter="announcementPaused = true"
                 @mouseleave="announcementPaused = false"
                 @focusin="announcementPaused = true"
@@ -34,49 +34,63 @@
                 </NuxtLink>
               </div>
 
-              <h1 class="text-[clamp(42px,min(5.4vw,8.8svh),74px)] font-bold tracking-[-0.04em] leading-[1.06] text-ink">
+              <h1
+                class="text-[clamp(42px,min(5.4vw,8.8svh),74px)] font-bold text-ink"
+                :class="isCjkLocale ? 'tracking-[-0.02em] leading-[1.16]' : 'tracking-[-0.04em] leading-[1.06]'"
+              >
                 <span>{{ $t('home.heroTitleLine1') }}</span>
                 <br />
                 <span>{{ $t('home.heroTitleLine2') }}</span>
               </h1>
 
-              <p class="mt-5 sm:mt-6 text-[clamp(15px,min(1.8vw,2.35svh),19px)] text-ink-2 max-w-[660px] mx-auto leading-[1.65] font-normal">
-                {{ $t('home.heroSub') }}
+              <p
+                class="mt-5 sm:mt-6 text-[clamp(15px,min(1.8vw,2.35svh),19px)] text-ink-2 max-w-[350px] sm:max-w-[660px] mx-auto leading-[1.68] sm:leading-[1.65] font-normal"
+                :class="isCjkLocale ? '' : 'text-balance'"
+              >
+                <template v-if="heroSubParts">
+                  <span class="block">
+                    <span>{{ heroSubParts.leadA }}</span><br class="sm:hidden" /><span>{{ heroSubParts.leadB }}</span>
+                  </span>
+                  <span class="block">{{ heroSubParts.tail }}</span>
+                </template>
+                <template v-else>
+                  {{ $t('home.heroSub') }}
+                </template>
               </p>
 
-              <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+              <div class="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
                 <a
                   :href="demoUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="dt-btn-primary inline-flex items-center justify-center gap-2 h-[54px] min-w-[186px] px-8 sm:px-9 rounded-[14px] text-[16px] font-semibold"
+                  class="dt-btn-primary inline-flex items-center justify-center gap-2 h-[52px] sm:h-[54px] min-w-[216px] sm:min-w-[186px] px-8 sm:px-9 rounded-[14px] text-[16px] font-semibold"
                 >
                   <span>{{ $t('home.ctaPrimary') }}</span>
                   <ArrowRight class="w-[18px] h-[18px]" />
                 </a>
                 <button
                   type="button"
-                  class="dt-btn-secondary inline-flex items-center justify-center h-[54px] min-w-[186px] px-8 sm:px-9 rounded-[14px] text-[16px] font-semibold cursor-pointer"
+                  class="dt-btn-secondary inline-flex items-center justify-center h-[52px] sm:h-[54px] min-w-[216px] sm:min-w-[186px] px-8 sm:px-9 rounded-[14px] text-[16px] font-semibold cursor-pointer"
                   @click="openConsult('contact')"
                 >
                   {{ $t('home.ctaSecondary') }}
                 </button>
               </div>
 
-              <p class="mt-4 text-[12.5px] text-ink-3">
+              <p class="mt-4 text-[12.5px] text-ink-2/75 dark:text-ink-2/80">
                 {{ $t('home.heroFootnote') }}
               </p>
             </div>
           </div>
 
           <!-- Hero Product Stage Tabs -->
-          <div ref="heroStageRef" class="flex items-center justify-center pb-5 sm:pb-6 scroll-mt-24">
-            <div class="inline-flex flex-wrap items-center justify-center gap-1 p-1 rounded-xl bg-bg-subtle border border-line">
+          <div ref="heroStageRef" class="flex items-center justify-center pb-5 sm:pb-6 scroll-mt-24 w-full min-w-0">
+            <div class="inline-flex flex-nowrap items-center max-w-full gap-0.5 sm:gap-1 p-1 rounded-xl bg-bg-subtle border border-line overflow-hidden">
               <button
                 v-for="tab in heroTabs"
                 :key="tab.key"
                 type="button"
-                class="items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[13px] font-medium transition-all cursor-pointer"
+                class="items-center justify-center gap-1.5 min-w-0 px-2 sm:px-3.5 py-1.5 rounded-lg text-[12px] sm:text-[13px] font-medium transition-all cursor-pointer"
                 :class="[
                   tab.key === 'live' ? 'hidden sm:inline-flex' : 'inline-flex',
                   activeHeroTab === tab.key
@@ -89,7 +103,7 @@
                   v-if="tab.key === 'live'"
                   class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"
                 />
-                <span>{{ $t(`home.heroTabs.${tab.key}`) }}</span>
+                <span class="truncate">{{ $t(`home.heroTabs.${tab.key}`) }}</span>
               </button>
             </div>
           </div>
@@ -136,15 +150,41 @@
 
         <div class="pt-9 text-center">
           <p class="text-[12.5px] text-ink-3 mb-6 tracking-wide">{{ $t('home.trustCaption') }}</p>
-          <div class="flex flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-5">
+          <div
+            v-if="isZhLocale(locale)"
+            class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-items-center sm:justify-center gap-x-8 sm:gap-x-14 gap-y-6"
+          >
             <img
-              v-for="n in 4"
-              :key="n"
-              :src="`/brand/partner-${n}-${isDark ? 'dark' : 'light'}.png`"
-              alt="Partner Logo"
+              v-for="p in partnerLogos"
+              :key="p.id"
+              :src="`/brand/partner-${p.id}-${isDark ? 'dark' : 'light'}.png`"
+              :alt="p.zh"
               loading="lazy"
               class="h-7 sm:h-8 w-auto object-contain opacity-65 hover:opacity-100 transition-opacity"
             />
+          </div>
+          <div
+            v-else
+            class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-items-center sm:justify-center gap-x-6 sm:gap-x-12 gap-y-6"
+          >
+            <div
+              v-for="p in partnerLogos"
+              :key="p.id"
+              class="inline-flex items-center gap-2 sm:gap-2.5 opacity-70 hover:opacity-100 transition-opacity select-none"
+            >
+              <img
+                :src="`/brand/partner-${p.id}-mark-${isDark ? 'dark' : 'light'}.png`"
+                :alt="p.en"
+                loading="lazy"
+                class="h-6 sm:h-7 w-auto object-contain shrink-0"
+              />
+              <span
+                class="text-[13.5px] sm:text-[15px] font-semibold leading-none whitespace-nowrap text-[#A6A6A6] dark:text-[#747474]"
+                :class="p.tracking"
+              >
+                {{ p.en }}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -678,6 +718,22 @@ import {
 import { isZhLocale } from '~/utils/locales'
 
 const { t, tm, rt, locale } = useI18n()
+const isCjkLocale = computed(() => ['zh', 'zh-CHT', 'ja', 'ko'].includes(locale.value))
+const heroSubParts = computed<{ leadA: string; leadB: string; tail: string } | null>(() => {
+  if (!isZhLocale(locale.value)) return null
+  const text = t('home.heroSub')
+  const periodIdx = text.indexOf('。')
+  if (periodIdx <= 0 || periodIdx >= text.length - 1) return null
+  const lead = text.slice(0, periodIdx + 1)
+  const tail = text.slice(periodIdx + 1)
+  const conjIdx = lead.search(/[与與]/)
+  if (conjIdx <= 0) return { leadA: lead, leadB: '', tail }
+  return {
+    leadA: lead.slice(0, conjIdx),
+    leadB: lead.slice(conjIdx),
+    tail,
+  }
+})
 const localePath = useLocalePath()
 const { demoUrl, docsPath, appstoreUrl } = useDooSite()
 const { openConsult } = useConsultModal()
@@ -802,6 +858,13 @@ const currentHeroMedia = computed(() => {
   const key = activeHeroTab.value === 'live' ? 'dashboard' : activeHeroTab.value
   return heroMediaMap[key]
 })
+
+const partnerLogos = [
+  { id: 1, zh: '陕建集团', en: 'SHAANJIAN GROUP', tracking: 'tracking-[0.03em]' },
+  { id: 2, zh: '艾特科', en: 'AITECH', tracking: 'tracking-[0.07em]' },
+  { id: 3, zh: '中国联通', en: 'China Unicom', tracking: 'tracking-[-0.01em]' },
+  { id: 4, zh: '旗雲科技', en: 'QIYUN TECH', tracking: 'tracking-[0.04em]' },
+] as const
 
 const activeFlowIdx = ref(0)
 const flowMedia = [

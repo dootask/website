@@ -2112,6 +2112,22 @@ const beats: Beat[] = [
 
 let beatTimer: ReturnType<typeof setTimeout> | null = null
 let clickTimer: ReturnType<typeof setTimeout> | null = null
+let intersectionObserver: IntersectionObserver | null = null
+
+const isInViewport = ref(false)
+const isTabVisible = ref(true)
+const hasStartedPlayback = ref(false)
+
+function canAutoPlay() {
+  return !isPaused.value && isInViewport.value && isTabVisible.value
+}
+
+function stopBeatTimer() {
+  if (beatTimer) {
+    clearTimeout(beatTimer)
+    beatTimer = null
+  }
+}
 
 function triggerClick() {
   cursorClicking.value = true
@@ -2122,10 +2138,11 @@ function triggerClick() {
 }
 
 function waitAndAdvance(delayMs: number) {
-  if (beatTimer) clearTimeout(beatTimer)
-  if (isPaused.value) return
+  stopBeatTimer()
+  if (!canAutoPlay()) return
   beatTimer = setTimeout(() => {
-    if (isPaused.value) return
+    beatTimer = null
+    if (!canAutoPlay()) return
     stepIndex.value = (stepIndex.value + 1) % beats.length
     scheduleNextBeat()
   }, delayMs)
@@ -2137,19 +2154,39 @@ function scheduleNextBeat() {
   waitAndAdvance(current.ms)
 }
 
+function syncPlayback(resumeDelayMs = 500) {
+  if (!canAutoPlay()) {
+    stopBeatTimer()
+    return
+  }
+  if (beatTimer) return
+  if (!hasStartedPlayback.value) {
+    hasStartedPlayback.value = true
+    waitAndAdvance(900)
+    return
+  }
+  waitAndAdvance(resumeDelayMs)
+}
+
+function handleVisibilityChange() {
+  isTabVisible.value = !document.hidden
+  syncPlayback(500)
+}
+
 function togglePause() {
   isPaused.value = !isPaused.value
   if (isPaused.value) {
-    if (beatTimer) clearTimeout(beatTimer)
+    stopBeatTimer()
   } else {
-    waitAndAdvance(500)
+    syncPlayback(500)
   }
 }
 
 function jumpToScene(startBeat: number) {
   isPaused.value = false
-  if (beatTimer) clearTimeout(beatTimer)
+  stopBeatTimer()
   stepIndex.value = startBeat
+  hasStartedPlayback.value = true
   scheduleNextBeat()
 }
 
@@ -2160,13 +2197,44 @@ onMounted(() => {
     resizeObserver.observe(stageOuterRef.value)
   }
   window.addEventListener('resize', updateStageScale, { passive: true })
-  scheduleNextBeat()
+
+  // Render initial frame statically; only begin auto-advancing once >= 20% visible in viewport
+  beats[stepIndex.value].run()
+  isTabVisible.value = !document.hidden
+  document.addEventListener('visibilitychange', handleVisibilityChange)
+
+  if (typeof IntersectionObserver !== 'undefined' && stageOuterRef.value) {
+    intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1]
+        if (!entry) return
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+          if (!isInViewport.value) {
+            isInViewport.value = true
+            syncPlayback(500)
+          }
+        } else if (!entry.isIntersecting || entry.intersectionRatio < 0.1) {
+          if (isInViewport.value) {
+            isInViewport.value = false
+            stopBeatTimer()
+          }
+        }
+      },
+      { threshold: [0, 0.1, 0.2] },
+    )
+    intersectionObserver.observe(stageOuterRef.value)
+  } else {
+    isInViewport.value = true
+    syncPlayback(900)
+  }
 })
 
 onUnmounted(() => {
   if (resizeObserver) resizeObserver.disconnect()
+  if (intersectionObserver) intersectionObserver.disconnect()
   window.removeEventListener('resize', updateStageScale)
-  if (beatTimer) clearTimeout(beatTimer)
+  document.removeEventListener('visibilitychange', handleVisibilityChange)
+  stopBeatTimer()
   if (clickTimer) clearTimeout(clickTimer)
 })
 </script>

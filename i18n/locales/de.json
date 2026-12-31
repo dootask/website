@@ -64,12 +64,12 @@
       { "tag": "NEU", "text": "Benutzerdefinierte Aufgabenfelder · Global & pro Projekt konfigurierbar", "to": "/docs/guide/tasks" },
       { "tag": "KI", "text": "KI-Dokumentenzusammenarbeit & dedizierte KI-Mitarbeiter", "to": "/ai" }
     ],
-    "heroTitleLine1": "Teamarbeit & KI.",
-    "heroTitleLine2": "Alles an einem Ort.",
+    "heroTitleLine1": "Schluss mit Nachfragen",
+    "heroTitleLine2": "KI hakt proaktiv nach",
     "heroSub": "Projektmanagement, Teamchat, Online-Dokumente und dedizierte KI-Mitarbeiter in einer Plattform. Auf Ihren eigenen Servern gehostet – mit Einmallizenz und ohne Nutzerlimit.",
     "ctaPrimary": "Live-Demo testen",
     "ctaSecondary": "Demo buchen",
-    "heroFootnote": "Open-Source-Self-Hosting · Pro-Einmallizenz ohne Nutzerlimit · Web, Desktop & Mobile",
+    "heroFootnote": "Open Source · Self-Hosted · Web / Desktop / Mobile",
     "heroTabs": {
       "live": "Auto-Tour",
       "dashboard": "Dashboard",

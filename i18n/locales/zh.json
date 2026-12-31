@@ -64,12 +64,12 @@
       { "tag": "NEW", "text": "任务自定义字段 · 全局与项目双层配置", "to": "/docs/guide/tasks" },
       { "tag": "AI", "text": "全格式 AI 文档协同与专属 AI 员工", "to": "/ai" }
     ],
-    "heroTitleLine1": "团队协作与 AI，",
-    "heroTitleLine2": "一处全部搞定。",
+    "heroTitleLine1": "进度不用追",
+    "heroTitleLine2": "AI 主动跟进",
     "heroSub": "项目管理、即时通讯、在线文档与专属 AI 员工融为一体。部署在企业自有服务器，一次买断、不限人数。",
     "ctaPrimary": "立即在线体验",
     "ctaSecondary": "预约私有化演示",
-    "heroFootnote": "支持开源自部署 · 商业专业版一次买断无按人头年费 · 覆盖 Web / 桌面端 / 手机端",
+    "heroFootnote": "开源 · 可私有部署 · Web / 桌面 / 移动端",
     "heroTabs": {
       "live": "自动演示",
       "dashboard": "工作台实景",

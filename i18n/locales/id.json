@@ -64,12 +64,12 @@
       { "tag": "NEW", "text": "Bidang Kustom Tugas · Konfigurasi Tingkat Global & Proyek", "to": "/docs/guide/tasks" },
       { "tag": "AI", "text": "Kolaborasi Dokumen AI Lengkap & Karyawan AI Khusus", "to": "/ai" }
     ],
-    "heroTitleLine1": "Kolaborasi Tim & AI,",
-    "heroTitleLine2": "Semua di Satu Tempat.",
+    "heroTitleLine1": "Tak perlu kejar progres",
+    "heroTitleLine2": "AI aktif menindaklanjuti",
     "heroSub": "Satukan manajemen proyek, pesan tim, dokumen online, dan karyawan AI khusus. Deploy di server Anda sendiri dengan lisensi sekali bayar tanpa batas pengguna.",
     "ctaPrimary": "Coba Demo Online",
     "ctaSecondary": "Jadwalkan Demo Privat",
-    "heroFootnote": "Mendukung self-hosting open source · Lisensi Pro sekali bayar tanpa biaya per pengguna · Web / Desktop / Mobile",
+    "heroFootnote": "Open Source · Self-Hosted · Web / Desktop / Mobile",
     "heroTabs": {
       "live": "Tur Otomatis",
       "dashboard": "Dasbor",

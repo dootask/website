@@ -64,12 +64,12 @@
       { "tag": "NEW", "text": "タスクカスタムフィールド · グローバルとプロジェクトの 2 階層設定", "to": "/docs/guide/tasks" },
       { "tag": "AI", "text": "全形式 AI ドキュメント共同編集と専属 AI 社員", "to": "/ai" }
     ],
-    "heroTitleLine1": "チーム協業と AI を、",
-    "heroTitleLine2": "ひとつの基盤で完結。",
+    "heroTitleLine1": "進捗確認はもう不要",
+    "heroTitleLine2": "AI が先回りでフォロー",
     "heroSub": "プロジェクト管理、ビジネスチャット、オンラインドキュメント、専属 AI 社員をひとつに統合。自社サーバー導入・買い切り型・ユーザー数無制限。",
     "ctaPrimary": "オンラインデモを体験",
     "ctaSecondary": "導入デモを予約",
-    "heroFootnote": "オープンソース自社導入対応 · プロ版はユーザー数無制限の買い切り型 · Web / PC / モバイル対応",
+    "heroFootnote": "オープンソース · 自社導入可 · Web / PC / モバイル",
     "heroTabs": {
       "live": "自動デモ",
       "dashboard": "ダッシュボード",

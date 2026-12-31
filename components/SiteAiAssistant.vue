@@ -398,10 +398,11 @@
       </section>
     </Transition>
 
-    <!-- Bottom-Right Floating Circular Launcher Button (hidden while panel is open) -->
+    <!-- Bottom-Right Floating Circular Launcher Button (hidden while panel is open, and on mobile while Cookie banner is shown) -->
     <div
       v-if="!isOpen"
-      class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2.5 group"
+      class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 items-center gap-2.5 group"
+      :class="cookieBannerVisible ? 'hidden sm:flex' : 'flex'"
     >
       <span
         class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-line-strong dt-window-shadow text-[12.5px] font-medium text-ink opacity-0 translate-x-1 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap"
@@ -447,6 +448,7 @@ const { t, tm, rt, locale } = useI18n()
 const { demoUrl } = useDooSite()
 const { shortcutLabel } = useShortcutHint()
 const { isOpen: isConsultOpen, openConsult } = useConsultModal()
+const cookieBannerVisible = useState<boolean>('cookieBannerVisible', () => false)
 const {
   isOpen,
   isExpanded,
@@ -1036,7 +1038,11 @@ function handleKeydown(e: KeyboardEvent) {
 watch(isOpen, (open) => {
   if (open) {
     nextTick(() => {
-      inputRef.value?.focus()
+      const isTouchOrSmall = import.meta.client
+        && window.matchMedia('(max-width: 639px), (pointer: coarse)').matches
+      if (!isTouchOrSmall) {
+        inputRef.value?.focus()
+      }
       scrollToBottom()
     })
   }

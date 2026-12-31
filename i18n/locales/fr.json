@@ -64,12 +64,12 @@
       { "tag": "NOUVEAU", "text": "Champs personnalisés de tâches · Configuration globale et par projet", "to": "/docs/guide/tasks" },
       { "tag": "IA", "text": "Documents collaboratifs IA & collaborateurs IA dédiés", "to": "/ai" }
     ],
-    "heroTitleLine1": "Projets, échanges & IA.",
-    "heroTitleLine2": "Tout au même endroit.",
+    "heroTitleLine1": "Fini les relances",
+    "heroTitleLine2": "L'IA assure le suivi",
     "heroSub": "Réunissez gestion de projet, messagerie d'équipe, documents collaboratifs et collaborateurs IA dédiés — hébergés sur vos propres serveurs, avec une licence unique sans limite d'utilisateurs.",
     "ctaPrimary": "Tester la démo live",
     "ctaSecondary": "Réserver une démo",
-    "heroFootnote": "Auto-hébergement open source · Licence Pro unique utilisateurs illimités · Web, Desktop & Mobile",
+    "heroFootnote": "Open Source · Auto-hébergé · Web / Desktop / Mobile",
     "heroTabs": {
       "live": "Visite auto",
       "dashboard": "Tableau de bord",

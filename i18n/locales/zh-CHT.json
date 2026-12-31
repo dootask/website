@@ -64,12 +64,12 @@
       { "tag": "NEW", "text": "任務自訂欄位 · 全域與專案雙層配置", "to": "/docs/guide/tasks" },
       { "tag": "AI", "text": "全格式 AI 文件協同與專屬 AI 員工", "to": "/ai" }
     ],
-    "heroTitleLine1": "團隊協作與 AI，",
-    "heroTitleLine2": "一處全部搞定。",
+    "heroTitleLine1": "進度不用追",
+    "heroTitleLine2": "AI 主動跟進",
     "heroSub": "專案管理、即時通訊、線上文件與專屬 AI 員工融為一體。部署於企業自有伺服器，一次買斷、不限人數。",
     "ctaPrimary": "立即線上體驗",
     "ctaSecondary": "預約私有化展示",
-    "heroFootnote": "支援開源自主部署 · 商業專業版一次買斷無按人頭年費 · 涵蓋 Web / 桌面端 / 手機端",
+    "heroFootnote": "開源 · 可私有部署 · Web / 桌面 / 行動端",
     "heroTabs": {
       "live": "自動展示",
       "dashboard": "工作台實景",
