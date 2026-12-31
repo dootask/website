@@ -100,14 +100,14 @@
               >
                 <img
                   :src="resolveScreenshot(currentHeroMedia.light, currentHeroMedia.dark)"
-                  :alt="locale === 'en' ? currentHeroMedia.enTitle : currentHeroMedia.title"
+                  :alt="isZhLocale(locale) ? currentHeroMedia.title : currentHeroMedia.enTitle"
                   loading="eager"
                   class="w-full h-full object-cover object-top block select-none"
                 />
               </div>
               <div class="mt-4 h-9 flex items-center justify-center">
                 <span class="text-[12.5px] text-ink-3">
-                  {{ locale === 'en' ? currentHeroMedia.enTitle : currentHeroMedia.title }}
+                  {{ isZhLocale(locale) ? currentHeroMedia.title : currentHeroMedia.enTitle }}
                 </span>
               </div>
             </div>
@@ -383,7 +383,7 @@
             <img
               v-if="item.iconUrl"
               :src="item.iconUrl"
-              :alt="locale === 'en' ? item.en : item.zh"
+              :alt="item.name || (isZhLocale(locale) ? item.zh : item.en)"
               loading="lazy"
               class="w-9 h-9 rounded-xl object-contain shrink-0"
             />
@@ -395,8 +395,8 @@
               <component :is="item.icon" v-if="item.icon" class="w-4 h-4" :stroke-width="1.8" />
             </span>
             <div class="min-w-0">
-              <div class="text-[14px] font-semibold text-ink leading-tight truncate">{{ locale === 'en' ? item.en : item.zh }}</div>
-              <div class="text-[12px] text-ink-3 mt-0.5 truncate">{{ locale === 'en' ? item.subEn : item.subZh }}</div>
+              <div class="text-[14px] font-semibold text-ink leading-tight truncate">{{ item.name || (isZhLocale(locale) ? item.zh : item.en) }}</div>
+              <div class="text-[12px] text-ink-3 mt-0.5 truncate">{{ item.desc || (isZhLocale(locale) ? item.subZh : item.subEn) }}</div>
             </div>
           </a>
         </div>
@@ -413,7 +413,7 @@
             <img
               v-if="item.iconUrl"
               :src="item.iconUrl"
-              :alt="locale === 'en' ? item.en : item.zh"
+              :alt="item.name || (isZhLocale(locale) ? item.zh : item.en)"
               loading="lazy"
               class="w-9 h-9 rounded-xl object-contain shrink-0"
             />
@@ -425,8 +425,8 @@
               <component :is="item.icon" v-if="item.icon" class="w-4 h-4" :stroke-width="1.8" />
             </span>
             <div class="min-w-0">
-              <div class="text-[14px] font-semibold text-ink leading-tight truncate">{{ locale === 'en' ? item.en : item.zh }}</div>
-              <div class="text-[12px] text-ink-3 mt-0.5 truncate">{{ locale === 'en' ? item.subEn : item.subZh }}</div>
+              <div class="text-[14px] font-semibold text-ink leading-tight truncate">{{ item.name || (isZhLocale(locale) ? item.zh : item.en) }}</div>
+              <div class="text-[12px] text-ink-3 mt-0.5 truncate">{{ item.desc || (isZhLocale(locale) ? item.subZh : item.subEn) }}</div>
             </div>
           </a>
         </div>
@@ -671,6 +671,8 @@ import {
   Workflow,
 } from 'lucide-vue-next'
 
+import { isZhLocale } from '~/utils/locales'
+
 const { t, tm, rt, locale } = useI18n()
 const localePath = useLocalePath()
 const { demoUrl, docsPath, appstoreUrl } = useDooSite()
@@ -819,6 +821,8 @@ interface AppstoreHighlightResp {
   total: number
   apps: Array<{
     id: string
+    name?: string
+    desc?: string
     zhName: string
     enName: string
     zhDesc: string
@@ -829,6 +833,7 @@ interface AppstoreHighlightResp {
 }
 
 const { data: appstoreHighlights } = useFetch<AppstoreHighlightResp>('/api/appstore/highlights', {
+  query: computed(() => ({ lang: locale.value })),
   default: () => ({ total: 0, apps: [] }),
 })
 
@@ -893,6 +898,8 @@ const faqs = computed(() =>
 )
 
 interface EcoMarqueeItem {
+  name?: string
+  desc?: string
   zh: string
   en: string
   subZh: string
@@ -933,6 +940,8 @@ const liveEcoItems = computed<EcoMarqueeItem[]>(() => {
   const apps = appstoreHighlights.value?.apps || []
   if (apps.length < 12) return []
   return apps.map(a => ({
+    name: a.name,
+    desc: a.desc,
     zh: a.zhName,
     en: a.enName,
     subZh: a.zhDesc,

@@ -15,12 +15,36 @@
               <span class="w-1.5 h-1.5 rounded-full bg-brand" />
               {{ $t('footer.statusText') }}
             </span>
-            <NuxtLink
-              :to="switchLocalePath(otherLocale)"
-              class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/[0.08] text-[12px] text-[#D4D4D8] hover:text-white hover:bg-white/[0.09] transition-colors"
-            >
-              {{ $t('nav.switchLang') }}
-            </NuxtLink>
+            <div ref="langMenuRef" class="relative">
+              <button
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/[0.08] text-[12px] leading-none text-[#D4D4D8] hover:text-white hover:bg-white/[0.09] transition-colors cursor-pointer"
+                :aria-expanded="langMenuOpen"
+                @click.stop="langMenuOpen = !langMenuOpen"
+              >
+                <Globe class="w-3.5 h-3.5 shrink-0" />
+                <span>{{ currentLocaleName }}</span>
+                <ChevronDown class="w-3 h-3 shrink-0 opacity-75 transition-transform duration-200" :class="langMenuOpen ? 'rotate-180' : ''" />
+              </button>
+              <div
+                v-if="langMenuOpen"
+                class="absolute left-0 bottom-full mb-2 w-44 rounded-xl bg-[#18181B] border border-white/[0.12] p-1.5 shadow-xl z-40 max-h-[300px] overflow-y-auto"
+              >
+                <button
+                  v-for="lang in SITE_LOCALES"
+                  :key="lang.code"
+                  type="button"
+                  class="flex w-full items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[12.5px] transition-colors cursor-pointer text-left"
+                  :class="lang.code === locale
+                    ? 'bg-brand/20 text-[#86EFAC] font-semibold'
+                    : 'text-[#D4D4D8] hover:text-white hover:bg-white/[0.07]'"
+                  @click="selectFooterLanguage(lang.code)"
+                >
+                  <span class="truncate">{{ lang.name }}</span>
+                  <Check v-if="lang.code === locale" class="w-3.5 h-3.5 shrink-0" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -103,12 +127,50 @@
 </template>
 
 <script setup lang="ts">
-const { locale } = useI18n()
+import { Check, ChevronDown, Globe } from 'lucide-vue-next'
+import { getSiteLocaleMeta, isZhLocale, SITE_LOCALES, type SiteLocaleCode } from '~/utils/locales'
+
+const route = useRoute()
+const { locale, setLocale } = useI18n()
 const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const { openConsult } = useConsultModal()
 const { docsUrl, appstoreUrl, githubUrl, giteeUrl } = useDooSite()
 
 const year = new Date().getFullYear()
-const otherLocale = computed(() => (locale.value === 'zh' ? 'en' : 'zh'))
+const langMenuOpen = ref(false)
+const langMenuRef = ref<HTMLElement | null>(null)
+const currentLocaleName = computed(() => getSiteLocaleMeta(locale.value).name)
+
+async function selectFooterLanguage(code: SiteLocaleCode) {
+  langMenuOpen.value = false
+  if (route.path === '/docs' || route.path.startsWith('/docs/')) {
+    await setLocale(code)
+    const rest = route.path.replace(/^\/docs\/?/, '').replace(/\/+$/, '')
+    const pureSlug = rest === 'en' ? '' : rest.replace(/^en\//, '')
+    const targetPath = isZhLocale(code)
+      ? (pureSlug ? `/docs/${pureSlug}` : '/docs/')
+      : (pureSlug ? `/docs/en/${pureSlug}` : '/docs/en/')
+    if (targetPath !== route.path) {
+      await navigateTo(targetPath)
+    }
+    return
+  }
+  const target = switchLocalePath(code)
+  if (target && target !== route.fullPath) {
+    await navigateTo(target)
+  }
+  else if (locale.value !== code) {
+    await setLocale(code)
+  }
+}
+
+function onOutsideClick(e: MouseEvent) {
+  if (langMenuRef.value && !langMenuRef.value.contains(e.target as Node)) {
+    langMenuOpen.value = false
+  }
+}
+
+onMounted(() => document.addEventListener('click', onOutsideClick))
+onUnmounted(() => document.removeEventListener('click', onOutsideClick))
 </script>

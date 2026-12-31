@@ -236,6 +236,7 @@
 <script setup lang="ts">
 import { ArrowRight, Download, Laptop, Monitor, Server, Smartphone, Terminal } from 'lucide-vue-next'
 import { marked } from 'marked'
+import { isZhLocale, toBilingualLocale } from '~/utils/locales'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -295,7 +296,7 @@ const fallbackEn = `## v1.13.0
 - **Dedicated AI Employees**: Role-based memory, focus areas, 3-tier permissions, task delegation, and proactive morning briefings.`
 
 const { data: logRes } = await useFetch<{ data?: { updateLog?: string } }>('/api/changelog', {
-  query: computed(() => ({ lang: locale.value === 'en' ? 'en' : 'zh' })),
+  query: computed(() => ({ lang: toBilingualLocale(locale.value) })),
   default: () => ({ data: { updateLog: '' } }),
 })
 
@@ -312,7 +313,7 @@ const previewHtml = computed(() => {
   const raw = logRes.value?.data?.updateLog?.trim()
   const md = raw
     ? extractRecentVersions(raw, 3)
-    : (locale.value === 'en' ? fallbackEn : fallbackZh)
+    : (isZhLocale(locale.value) ? fallbackZh : fallbackEn)
   return marked.parse(md) as string
 })
 

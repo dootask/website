@@ -21,14 +21,14 @@
             class="dt-btn-secondary h-10 px-5 text-[13.5px] font-medium cursor-pointer"
             @click="visibleCount += 20"
           >
-            {{ locale === 'en' ? `Load more (${remainingCount} earlier releases)` : `加载更多历史版本（还有 ${remainingCount} 个版本）` }}
+            {{ $t('log.loadMore', { count: remainingCount }) }}
           </button>
           <button
             type="button"
             class="h-10 px-4 rounded-xl text-[13.5px] font-medium text-ink-2 hover:text-ink hover:bg-bg-subtle transition-colors cursor-pointer"
             @click="visibleCount = allSections.length"
           >
-            {{ locale === 'en' ? 'Show all' : '展开全部' }}
+            {{ $t('log.showAll') }}
           </button>
         </div>
       </div>
@@ -38,6 +38,7 @@
 
 <script setup lang="ts">
 import { marked } from 'marked'
+import { isZhLocale, toBilingualLocale } from '~/utils/locales'
 
 const { t, locale } = useI18n()
 const visibleCount = ref(15)
@@ -63,7 +64,7 @@ const fallbackEn = `## v1.13.0
 - Upgraded Transport Encryption & Department Management: full HTTP/WebSocket encryption over HTTP and HTTPS, modeless floating chat windows, and unlimited department memberships.`
 
 const { data, pending } = await useFetch<{ data?: { updateLog?: string, source?: string, lang?: string } }>('/api/changelog', {
-  query: computed(() => ({ lang: locale.value === 'en' ? 'en' : 'zh' })),
+  query: computed(() => ({ lang: toBilingualLocale(locale.value) })),
   default: () => ({ data: { updateLog: '' } }),
 })
 
@@ -71,7 +72,7 @@ const isFallback = computed(() => !data.value?.data?.updateLog?.trim())
 
 const allSections = computed<string[]>(() => {
   const raw = data.value?.data?.updateLog?.trim()
-  const md = raw || (locale.value === 'en' ? fallbackEn : fallbackZh)
+  const md = raw || (isZhLocale(locale.value) ? fallbackZh : fallbackEn)
   const parts = md.split(/\n(?=##\s+)/).map(s => s.trim()).filter(Boolean)
   return parts.length > 0 ? parts : [md]
 })

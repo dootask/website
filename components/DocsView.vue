@@ -81,7 +81,7 @@
           <div class="hidden md:flex items-center gap-1.5">
             <!-- Back to Website -->
             <NuxtLink
-              :to="isEn ? '/en' : '/'"
+              :to="localePath('/')"
               class="inline-flex items-center h-8 px-2.5 rounded-lg text-[13px] font-medium whitespace-nowrap dt-ml-nav-link"
             >
               {{ isEn ? 'Website' : '返回官网' }}
@@ -504,7 +504,7 @@
                 <span>{{ isDark ? (isEn ? 'Light' : '浅色') : (isEn ? 'Dark' : '深色') }}</span>
               </button>
               <NuxtLink
-                :to="isEn ? '/en' : '/'"
+                :to="localePath('/')"
                 class="h-8 px-2 rounded-lg text-[12px] font-medium inline-flex items-center justify-center dt-ml-drawer-util"
                 @click="mobileSidebarOpen = false"
               >
@@ -647,6 +647,7 @@
 </template>
 
 <script setup lang="ts">
+import { isZhLocale } from '~/utils/locales'
 import {
   BookOpen,
   Check,
@@ -687,6 +688,7 @@ const props = defineProps<{
 }>()
 
 const { locale, setLocale } = useI18n()
+const localePath = useLocalePath()
 const { isDark, toggleTheme } = useThemeMode()
 const { demoUrl, appstoreUrl, githubUrl } = useDooSite()
 const { openAssistant, askAssistant } = useAiAssistant()
@@ -698,9 +700,12 @@ const isEn = computed(() => cleanSlug.value === 'en' || cleanSlug.value.startsWi
 watch(
   isEn,
   (en) => {
-    const target = en ? 'en' : 'zh'
-    if (locale.value !== target) {
-      setLocale(target)
+    // 仅当文档语言与当前语族冲突时同步切换，保留日/韩/德/法/俄/印尼用户在英文文档下的界面语言
+    if (en && isZhLocale(locale.value)) {
+      setLocale('en')
+    }
+    else if (!en && !isZhLocale(locale.value)) {
+      setLocale('zh')
     }
   },
   { immediate: true },

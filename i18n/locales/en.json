@@ -262,6 +262,14 @@
       { "name": "Engineering & Manufacturing", "desc": "Test hub, error tracking, API lab, plus BOM, QMS, lot traceability, and field inspection." },
       { "name": "Diagrams, Forms & Tables", "desc": "Draw.io, Minder mind maps, forms, and flexible database tables built right into your workspace." }
     ],
+    "appShowcases": [
+      { "title": "OKR Goals", "desc": "Align company, team, and individual objectives with KR reviews." },
+      { "title": "Approval Center", "desc": "Visual leave, expense, and contract approval workflows with mobile sign-off." },
+      { "title": "CRM Pipeline", "desc": "Track leads, deals, follow-ups, and linked project delivery tasks." },
+      { "title": "Asset Hub", "desc": "Full-lifecycle IT equipment inventory, requests, and audits." },
+      { "title": "KPI Evaluation", "desc": "Multi-stage self, manager, and HR performance evaluations." },
+      { "title": "AI Semantic Search", "desc": "Vector + full-text search across chats, tasks, people, and documents." }
+    ],
     "securityTitle": "Hosted on Your Terms, Built for the Long Run",
     "securityItems": [
       { "title": "Intranet & Offline Ready", "desc": "Run smoothly on private cloud, on-premise servers, or air-gapped intranets — your data never leaves your perimeter." },
@@ -319,7 +327,18 @@
       }
     ],
     "modelsTitle": "Complete Model Freedom",
-    "modelsSub": "Start immediately with managed AI, or connect DeepSeek, OpenAI, Claude, and self-hosted Ollama / vLLM models."
+    "modelsSub": "Start immediately with managed AI, or connect DeepSeek, OpenAI, Claude, and self-hosted Ollama / vLLM models.",
+    "modelList": [
+      "Doo AI (Ready Out of the Box)",
+      "DeepSeek",
+      "OpenAI / GPT",
+      "Claude",
+      "Gemini",
+      "Alibaba Qwen",
+      "Zhipu GLM",
+      "Ollama (Local Private LLMs)",
+      "vLLM / OpenAI-Compatible API"
+    ]
   },
   "price": {
     "heroTitle": "Simple, One-Time Licensing",
@@ -446,7 +465,8 @@
         "desc": "Share quality #DooTask content (40+ likes kept for 3 months) to earn Pro access up to a lifetime license.",
         "cta": "Submit Post"
       }
-    ]
+    ],
+    "swipeHint": "Swipe horizontally to compare all plans →"
   },
   "download": {
     "heroTitle": "Download DooTask",
@@ -480,7 +500,9 @@
     "title": "Changelog",
     "sub": "Every major upgrade and milestone shipped to DooTask.",
     "loading": "Loading changelog...",
-    "fallbackNote": "Showing recent highlights. Visit GitHub Releases for complete commit history."
+    "fallbackNote": "Showing recent highlights. Visit GitHub Releases for complete commit history.",
+    "loadMore": "Load more ({count} earlier releases)",
+    "showAll": "Show all"
   },
   "about": {
     "heroTitle": "A Modern Workspace Every Organization Truly Owns",
@@ -598,6 +620,48 @@
     "stop": "Stop generating",
     "disclaimer": "Answers are grounded in official DooTask docs.",
     "rateLimited": "You're sending requests too quickly. Please wait a moment and try again.",
-    "networkError": "Request failed. Please check your connection and try again."
+    "networkError": "Request failed. Please check your connection and try again.",
+    "resizeTitle": "Drag to resize · Double-click to reset",
+    "copy": "Copy",
+    "copied": "Copied",
+    "thinkingPhrases": [
+      "Understanding your question…",
+      "Searching official docs…",
+      "Checking knowledge base…",
+      "Drafting answer…",
+      "Verifying details…"
+    ],
+    "suggestions": {
+      "price": [
+        "Open Source vs. Pro differences?",
+        "How does one-time Pro licensing work?",
+        "Is offline air-gapped licensing supported?",
+        "Can I upgrade from Open Source to Pro?"
+      ],
+      "ai": [
+        "How to connect local Ollama or DeepSeek?",
+        "What can dedicated AI Employees do?",
+        "How does MCP tool integration work?",
+        "How does AI doc & PPT creation work?"
+      ],
+      "download": [
+        "How to deploy DooTask with Docker?",
+        "How to upgrade and back up DooTask?",
+        "Which desktop & mobile apps are supported?",
+        "How to troubleshoot LDAP or notifications?"
+      ],
+      "product": [
+        "How does REST API PAT auth work?",
+        "How to build a custom Micro-App?",
+        "How to configure LDAP and WebDAV?",
+        "Which built-in enterprise apps are included?"
+      ],
+      "default": [
+        "How to self-host DooTask with Docker?",
+        "Open Source vs. Pro licensing differences?",
+        "Can AI Center use Ollama or DeepSeek?",
+        "How do REST API & Micro-App SDK work?"
+      ]
+    }
   }
 }

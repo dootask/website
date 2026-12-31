@@ -1,10 +1,12 @@
+import { isZhLocale } from '~/utils/locales'
+
 export function useLocalizedScreenshot() {
   const { locale } = useI18n()
   const { isDark } = useThemeMode()
 
   function localizePath(src: string): string {
     if (!src) return src
-    if (locale.value === 'en' && src.startsWith('/screenshots/') && !src.startsWith('/screenshots/en/')) {
+    if (!isZhLocale(locale.value) && src.startsWith('/screenshots/') && !src.startsWith('/screenshots/en/')) {
       return src.replace(/^\/screenshots\//, '/screenshots/en/')
     }
     return src

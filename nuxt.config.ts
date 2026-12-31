@@ -126,7 +126,11 @@ export default defineNuxtConfig({
   sitemap: {
     cacheMaxAgeSeconds: 3600,
     urls: loadDocSitemapUrls,
-    exclude: ['/cookie', '/privacy', '/zh/cookie', '/zh/privacy', '/en/cookie', '/en/privacy'],
+    exclude: [
+      '/cookie',
+      '/privacy',
+      ...['zh', 'zh-CHT', 'en', 'ja', 'ko', 'de', 'fr', 'ru', 'id'].flatMap(code => [`/${code}/cookie`, `/${code}/privacy`]),
+    ],
   },
 
   ogImage: {
@@ -135,8 +139,15 @@ export default defineNuxtConfig({
 
   i18n: {
     locales: [
-      { code: 'zh', language: 'zh-CN', name: '简体中文', file: 'zh.json' },
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+      { code: 'de', language: 'de-DE', name: 'Deutsch', file: 'de.json' },
+      { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
+      { code: 'id', language: 'id-ID', name: 'Indonesia', file: 'id.json' },
+      { code: 'ru', language: 'ru-RU', name: 'Русский', file: 'ru.json' },
+      { code: 'zh', language: 'zh-CN', name: '简体中文', file: 'zh.json' },
+      { code: 'zh-CHT', language: 'zh-TW', name: '繁體中文', file: 'zh-CHT.json' },
+      { code: 'ja', language: 'ja-JP', name: '日本語', file: 'ja.json' },
+      { code: 'ko', language: 'ko-KR', name: '한국어', file: 'ko.json' },
     ],
     defaultLocale: 'zh',
     strategy: 'prefix_and_default',
@@ -175,15 +186,18 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/solutions': { redirect: { to: '/product', statusCode: 301 } },
-    '/zh/solutions': { redirect: { to: '/zh/product', statusCode: 301 } },
-    '/en/solutions': { redirect: { to: '/en/product', statusCode: 301 } },
     '/appstore': { redirect: { to: '/product#apps', statusCode: 301 } },
-    '/zh/appstore': { redirect: { to: '/zh/product#apps', statusCode: 301 } },
-    '/en/appstore': { redirect: { to: '/en/product#apps', statusCode: 301 } },
-    '/zh/docs': { redirect: { to: '/docs/', statusCode: 301 } },
-    '/zh/docs/**': { redirect: { to: '/docs/**', statusCode: 301 } },
-    '/en/docs': { redirect: { to: '/docs/en/', statusCode: 301 } },
-    '/en/docs/**': { redirect: { to: '/docs/en/**', statusCode: 301 } },
+    ...Object.fromEntries(
+      ['zh', 'zh-CHT', 'en', 'ja', 'ko', 'de', 'fr', 'ru', 'id'].flatMap((code) => {
+        const docsPrefix = code === 'zh' || code === 'zh-CHT' ? '/docs' : '/docs/en'
+        return [
+          [`/${code}/solutions`, { redirect: { to: `/${code}/product`, statusCode: 301 } }],
+          [`/${code}/appstore`, { redirect: { to: `/${code}/product#apps`, statusCode: 301 } }],
+          [`/${code}/docs`, { redirect: { to: `${docsPrefix}/`, statusCode: 301 } }],
+          [`/${code}/docs/**`, { redirect: { to: `${docsPrefix}/**`, statusCode: 301 } }],
+        ]
+      }),
+    ),
   },
 
   app: {

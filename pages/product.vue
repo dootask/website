@@ -100,14 +100,14 @@
             <div class="bg-bg-subtle border-b border-line overflow-hidden aspect-[16/10]">
               <img
                 :src="resolveScreenshot(shot.lightImg, shot.darkImg)"
-                :alt="locale === 'en' ? shot.en : shot.zh"
+                :alt="shot.title"
                 loading="lazy"
                 class="w-full h-full object-cover object-left-top block"
               />
             </div>
             <div class="px-5 py-4 flex-1">
-              <h3 class="text-[16px] font-semibold text-ink mb-1">{{ locale === 'en' ? shot.en : shot.zh }}</h3>
-              <p class="text-[13.5px] text-ink-2 leading-relaxed">{{ locale === 'en' ? shot.descEn : shot.descZh }}</p>
+              <h3 class="text-[16px] font-semibold text-ink mb-1">{{ shot.title }}</h3>
+              <p class="text-[13.5px] text-ink-2 leading-relaxed">{{ shot.desc }}</p>
             </div>
           </div>
         </div>
@@ -190,7 +190,7 @@ import {
   Target,
 } from 'lucide-vue-next'
 
-const { t, tm, rt, locale } = useI18n()
+const { t, tm, rt } = useI18n()
 const { demoUrl, appstoreUrl } = useDooSite()
 const { openConsult } = useConsultModal()
 const { resolveScreenshot } = useLocalizedScreenshot()
@@ -208,14 +208,22 @@ const moduleList = [
   { id: 'themes', key: 'dark', lightImg: '/screenshots/calendar.png', darkImg: '/screenshots/calendar-dark.png' },
 ]
 
-const appShowcases = [
-  { lightImg: '/screenshots/app-okr.png', darkImg: '/screenshots/app-okr-dark.png', zh: 'OKR 目标管理', en: 'OKR Goals', descZh: '公司、部门到个人目标逐层对齐，量化复盘周期达成率。', descEn: 'Align company, team, and individual objectives with KR reviews.' },
-  { lightImg: '/screenshots/app-approve.png', darkImg: '/screenshots/app-approve-dark.png', zh: '审批中心', en: 'Approval Center', descZh: '请假、报销、用章、合同流转直达消息卡片，手机端随时签批。', descEn: 'Visual leave, expense, and contract approval workflows with mobile sign-off.' },
-  { lightImg: '/screenshots/app-crm.png', darkImg: '/screenshots/app-crm-dark.png', zh: 'CRM 客户管理', en: 'CRM Pipeline', descZh: '管理客户线索、跟进时间线、商机金额并一键关联交付任务。', descEn: 'Track leads, deals, follow-ups, and linked project delivery tasks.' },
-  { lightImg: '/screenshots/app-asset.png', darkImg: '/screenshots/app-asset-dark.png', zh: '固定资产管理', en: 'Asset Hub', descZh: '设备登记、使用状态、耗材预警与定期盘点全生命周期可控。', descEn: 'Full-lifecycle IT equipment inventory, requests, and audits.' },
-  { lightImg: '/screenshots/app-kpi.png', darkImg: '/screenshots/app-kpi-dark.png', zh: '绩效考核', en: 'KPI Evaluation', descZh: '自评、主管评估到 HR 归档多阶段透明流转与分数统计。', descEn: 'Multi-stage self, manager, and HR performance evaluations.' },
-  { lightImg: '/screenshots/app-search.png', darkImg: '/screenshots/app-search-dark.png', zh: '全站 AI 语义搜索', en: 'AI Semantic Search', descZh: '毫秒检索任务、项目、群聊与文档正文，支持自然语言总结。', descEn: 'Vector + full-text search across chats, tasks, people, and documents.' },
+const appShowcaseImages = [
+  { lightImg: '/screenshots/app-okr.png', darkImg: '/screenshots/app-okr-dark.png' },
+  { lightImg: '/screenshots/app-approve.png', darkImg: '/screenshots/app-approve-dark.png' },
+  { lightImg: '/screenshots/app-crm.png', darkImg: '/screenshots/app-crm-dark.png' },
+  { lightImg: '/screenshots/app-asset.png', darkImg: '/screenshots/app-asset-dark.png' },
+  { lightImg: '/screenshots/app-kpi.png', darkImg: '/screenshots/app-kpi-dark.png' },
+  { lightImg: '/screenshots/app-search.png', darkImg: '/screenshots/app-search-dark.png' },
 ]
+
+const appShowcases = computed(() =>
+  (tm('product.appShowcases') as Array<{ title: string; desc: string }>).map((item, idx) => ({
+    ...appShowcaseImages[idx],
+    title: rt(item.title),
+    desc: rt(item.desc),
+  })),
+)
 
 const appIcons = [Sparkles, CheckSquare, Target, Search, Briefcase, Package, BarChart3, GitBranch]
 const secIcons = [Server, RefreshCw, KeyRound]

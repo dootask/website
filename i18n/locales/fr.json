@@ -1,0 +1,667 @@
+{
+  "brand": {
+    "name": "DooTask",
+    "tagline": "Projets, messagerie, documents et collaborateurs IA réunis dans un espace de travail auto-hébergé."
+  },
+  "seo": {
+    "homeTitle": "DooTask — Projets, messagerie, documents & IA dans un espace auto-hébergé",
+    "homeDesc": "Déployez sur vos propres serveurs avec une licence perpétuelle et un nombre d'utilisateurs illimité. Gestion de projet, messagerie d'équipe, documents & PPT collaboratifs avec IA et collaborateurs IA dédiés.",
+    "productTitle": "Présentation produit — DooTask",
+    "productDesc": "Découvrez la gestion de projet, la messagerie d'entreprise, le cloud drive, les validations, OKR, CRM, l'écosystème d'apps et l'auto-hébergement entreprise de DooTask.",
+    "aiTitle": "Capacités IA — DooTask",
+    "aiDesc": "Découvrez les collaborateurs IA de DooTask, la génération de présentations PPT en un clic, l'embellissement intelligent de tableaux et les briefings matinaux.",
+    "priceTitle": "Tarifs — DooTask",
+    "priceDesc": "Licences perpétuelles transparentes : Open Source ¥0, Basic ¥8 888, Pro ¥18 888 utilisateurs illimités, avec déploiement privé et marque blanche.",
+    "downloadTitle": "Téléchargements — DooTask",
+    "downloadDesc": "Téléchargez DooTask pour macOS, Windows, Linux, iOS et Android, et consultez les dernières notes de version.",
+    "logTitle": "Notes de version — DooTask",
+    "logDesc": "Suivez chaque évolution majeure et étape clé de DooTask.",
+    "aboutTitle": "À propos — DooTask",
+    "aboutDesc": "Découvrez l'équipe derrière DooTask et notre mission : offrir à chaque organisation un espace de travail moderne, souverain et prêt pour l'IA.",
+    "privacyTitle": "Politique de confidentialité — DooTask",
+    "cookieTitle": "Politique de cookies — DooTask"
+  },
+  "nav": {
+    "product": "Produit",
+    "ai": "IA",
+    "appstore": "App Store",
+    "visitAppstore": "Ouvrir l'App Store",
+    "price": "Tarifs",
+    "download": "Télécharger",
+    "docs": "Docs",
+    "saas": "Cloud",
+    "consult": "Démo guidée",
+    "tryFree": "Essai live",
+    "switchTheme": "Changer de thème",
+    "switchLang": "Français"
+  },
+  "navMenu": {
+    "workspaceTitle": "Espace de travail & Projets",
+    "workspaceDesc": "Listes, matrice, tableaux Kanban et diagrammes de Gantt synchronisés",
+    "imTitle": "Messagerie d'équipe",
+    "imDesc": "Canaux dédiés par projet et transformation de messages en tâches en un clic",
+    "filesTitle": "Cloud Drive & Bureautique",
+    "filesDesc": "Coédition en temps réel de Word, Excel, PPT, cartes mentales et diagrammes",
+    "appsTitle": "Écosystème d'applications",
+    "appsDesc": "100+ apps officielles & communautaires : validations, CRM, contrats et qualité",
+    "securityTitle": "Auto-hébergement & Sécurité",
+    "securityDesc": "Déploiement intranet hors ligne, synchro LDAP/AD et marque blanche",
+    "clientsTitle": "Clients natifs",
+    "clientsDesc": "Web, macOS, Windows, Linux, iOS & Android",
+    "aiEmpTitle": "Collaborateurs IA",
+    "aiEmpDesc": "Assistants par métier qui suivent proactivement vos projets et rapports",
+    "aiPptTitle": "Docs & Présentations IA",
+    "aiPptDesc": "Peaufinez Word, générez des graphiques Excel et des decks PPTX",
+    "aiAsstTitle": "Assistant IA & Briefings",
+    "aiAsstDesc": "Briefings matinaux quotidiens et réponses sémantiques transverses",
+    "aiModelsTitle": "Liberté de modèles",
+    "aiModelsDesc": "Doo AI prêt à l'emploi, DeepSeek, OpenAI, Claude et Ollama en local"
+  },
+  "home": {
+    "announcements": [
+      { "tag": "NOUVEAU", "text": "DooTask v1.13 · Notifications privées, FCM et appels MCP par plugin", "to": "/log" },
+      { "tag": "APPS", "text": "100+ apps officielles & communautaires sur ordinateur et mobile", "to": "/product#apps" },
+      { "tag": "NOUVEAU", "text": "Champs personnalisés de tâches · Configuration globale et par projet", "to": "/docs/guide/tasks" },
+      { "tag": "IA", "text": "Documents collaboratifs IA & collaborateurs IA dédiés", "to": "/ai" }
+    ],
+    "heroTitleLine1": "Projets, échanges & IA.",
+    "heroTitleLine2": "Tout au même endroit.",
+    "heroSub": "Réunissez gestion de projet, messagerie d'équipe, documents collaboratifs et collaborateurs IA dédiés — hébergés sur vos propres serveurs, avec une licence unique sans limite d'utilisateurs.",
+    "ctaPrimary": "Tester la démo live",
+    "ctaSecondary": "Réserver une démo",
+    "heroFootnote": "Auto-hébergement open source · Licence Pro unique utilisateurs illimités · Web, Desktop & Mobile",
+    "heroTabs": {
+      "live": "Visite auto",
+      "dashboard": "Tableau de bord",
+      "kanban": "Kanban",
+      "gantt": "Gantt",
+      "im": "Messagerie",
+      "ai": "Centre IA"
+    },
+    "metrics": [
+      { "val": "10 000+", "label": "Instances d'entreprise auto-hébergées" },
+      { "val": "100+", "label": "Apps officielles & communautaires" },
+      { "val": "5 plateformes", "label": "Web, Mac, Win, iOS & Android" },
+      { "val": "100%", "label": "Données conservées sur vos serveurs" }
+    ],
+    "trustCaption": "Adopté par des équipes d'ingénierie, de conseil, d'industrie et de grandes organisations",
+    "flowEyebrow": "Flux unifié",
+    "flowTitle": "Cinq outils cloisonnés,\nremplacés par un seul flux.",
+    "flowSub": "Reliez conversations, plannings, documents et présentations sans copier-coller d'un onglet à l'autre.",
+    "flowSteps": [
+      {
+        "title": "01 · Transformez vos échanges en tâches suivies",
+        "desc": "Convertissez n'importe quel message en tâche assignée ou rappel planifié directement dans le canal — plus aucun sujet ne passe à la trappe.",
+        "key": "im"
+      },
+      {
+        "title": "02 · Tableaux Kanban & plannings toujours alignés",
+        "desc": "Statuts, responsables et échéances se synchronisent en temps réel entre vos vues Kanban, Gantt et tableau de bord.",
+        "key": "workflow"
+      },
+      {
+        "title": "03 · Documents en ligne & Assistant IA côte à côte",
+        "desc": "Ouvrez un document de projet et appelez l'Assistant IA avec tout le contexte pour résumer, reformuler ou extraire les actions à mener.",
+        "key": "ppt"
+      }
+    ],
+    "aiEyebrow": "Centre IA DooTask",
+    "aiTitle": "Intégrez des collaborateurs IA\nau cœur de vos opérations.",
+    "aiSub": "Dépassez le simple copier-coller dans des chatbots externes. Déployez des collaborateurs IA spécialisés au sein de vos projets, échanges, documents et PPT — y compris sur vos modèles locaux privés.",
+    "aiBtnPrimary": "Explorer les capacités IA",
+    "aiBtnSecondary": "Lire la documentation IA",
+    "aiTabs": {
+      "ppt": "Docs & PPT IA",
+      "employees": "Collaborateurs IA",
+      "doc": "Vue document",
+      "brief": "Briefing matinal",
+      "models": "Fournisseurs IA"
+    },
+    "aiTabCaptions": {
+      "ppt": "Fenêtre bureau interactive 1:1 : parcourez les diapositives, changez parmi 4 thèmes business ou appliquez les révisions IA rouge/vert à droite",
+      "employees": "Vrai panneau du Centre IA : activez des contrôleurs projet, experts documentaires, agents relation client ou Ollama en local selon les rôles",
+      "doc": "Vrai document en ligne + Assistant IA flottant : exploite automatiquement le contexte ouvert pour reformuler, résumer ou créer des tâches",
+      "brief": "Vrai briefing matinal IA : synthèse quotidienne des tâches en retard, échéances du jour et mentions en attente accessibles en un clic",
+      "models": "Vraie gestion des modèles : Doo AI intégré, plus connexion libre à DeepSeek, ChatGPT, Claude, Gemini et Ollama auto-hébergé"
+    },
+    "bentoEyebrow": "Plateforme complète",
+    "bentoTitle": "Un seul espace pour\ntous vos workflows d'équipe.",
+    "bentoSub": "Pensé pour l'exécution quotidienne — sans facturation par utilisateur qui explose à mesure que votre entreprise grandit.",
+    "bentoLink": "Découvrir la visite produit complète",
+    "bentoCards": [
+      {
+        "title": "Tableau de bord & vues multiples",
+        "desc": "Passez en un clic des listes à la matrice de priorités, au Kanban, au Gantt et à la vue département pour piloter charge et risques.",
+        "tag": "Projets"
+      },
+      {
+        "title": "Cloud Drive & bureautique complète",
+        "desc": "Fichiers personnels, partagés et d'équipe avec Word, Excel, PPT, diagrammes Draw.io et cartes mentales Minder intégrés.",
+        "tag": "Cloud Docs"
+      },
+      {
+        "title": "Alignement OKR & bilans",
+        "desc": "Alignez objectifs d'entreprise, d'équipe et individuels avec suivi chiffré des résultats clés et revues périodiques.",
+        "tag": "Objectifs"
+      },
+      {
+        "title": "Centre de validations visuel",
+        "desc": "Congés, notes de frais, achats et contrats configurables sur mesure, avec cartes interactives dans le chat et validation mobile.",
+        "tag": "Validations"
+      },
+      {
+        "title": "Recherche sémantique IA",
+        "desc": "Propulsée par le moteur vectoriel Manticore pour retrouver messages, tâches, membres et documents par leur sens en quelques millisecondes.",
+        "tag": "Recherche IA"
+      },
+      {
+        "title": "100+ applications métier modulaires",
+        "desc": "Activez CRM, contrats, notes de frais, RH, outils dev et QMS depuis l'App Store — adaptés au bureau comme au mobile.",
+        "tag": "Écosystème"
+      }
+    ],
+    "ecoEyebrow": "Écosystème ouvert",
+    "ecoTitle": "100+ apps modulaires,\nactivables à la demande.",
+    "ecoSub": "Couvrant 14 domaines métier (collaboration, CRM, finance, RH, ingénierie, industrie) — installez en un clic ou développez vos propres modules via le SDK.",
+    "ecoLink": "Consulter la doc des apps",
+    "storiesEyebrow": "Cas d'usage concrets",
+    "storiesTitle": "Comment des équipes variées\npilotent leur quotidien sur DooTask.",
+    "storiesLink": "Voir les tarifs",
+    "stories": [
+      {
+        "org": "Équipes Produit & Ingénierie",
+        "headline": "Reliez backlogs, tableaux de sprint, plannings Gantt et schémas d'architecture dans un seul hub traçable.",
+        "metrics": ["Mises en production 35 % plus fluides", "Planification Gantt multi-projets", "Alertes Git & Webhook dans le chat"],
+        "tags": "Projets · Gantt · Draw.io · Suivi de livraison"
+      },
+      {
+        "org": "Cabinets de conseil & ESN",
+        "headline": "Centralisez opportunités CRM, jalons projet, validations de frais et présentations de bilan générées par IA.",
+        "metrics": ["Remplace 5+ outils SaaS par siège", "Dossiers clients centralisés et protégés", "PPTX de bilan générés en un clic"],
+        "tags": "CRM · Validations · Slides IA · Cloud Drive"
+      },
+      {
+        "org": "Grands comptes, universités & secteur public",
+        "headline": "Déploiement 100 % intranet hors ligne avec modèles locaux Ollama, synchro LDAP et marque blanche.",
+        "metrics": ["100 % de souveraineté des données", "Logo et nom de domaine personnalisés", "Licence unique, utilisateurs illimités"],
+        "tags": "Docker auto-hébergé · LLM locaux · Marque blanche · Open Source"
+      }
+    ],
+    "priceEyebrow": "Tarification transparente",
+    "priceTitle": "Testez en ligne. Payez une seule fois quand vous êtes prêt.",
+    "priceSub": "Fini les abonnements annuels par siège — faites grandir vos équipes sans alourdir la facture.",
+    "priceLink": "Comparer toutes les offres",
+    "faqEyebrow": "Questions fréquentes",
+    "faqTitle": "Les questions clés des dirigeants\net responsables IT.",
+    "faqs": [
+      {
+        "q": "DooTask est-il facturé par utilisateur et par an, ou en licence unique ?",
+        "a": "Les éditions commerciales reposent sur une licence perpétuelle en paiement unique : Basic à ¥8 888 (jusqu'à 10 utilisateurs) et Pro à ¥18 888 pour un nombre illimité d'utilisateurs, de projets et de tâches — sans frais récurrents par siège."
+      },
+      {
+        "q": "Toutes nos données restent-elles vraiment sur nos propres serveurs ? Le mode hors ligne est-il pris en charge ?",
+        "a": "Oui. Chaque message, tâche, validation et document est stocké exclusivement sur votre propre serveur ou datacenter. Nous prenons en charge le déploiement Docker en un clic ainsi que l'installation et la licence entièrement hors ligne en intranet."
+      },
+      {
+        "q": "Pouvons-nous utiliser des modèles IA locaux privés pour qu'aucune donnée sensible ne sorte du réseau ?",
+        "a": "Tout à fait. Le Centre IA de DooTask permet aux administrateurs de connecter au choix des modèles managés, DeepSeek, OpenAI, Claude ou des instances privées Ollama / vLLM hébergées sur vos propres serveurs GPU."
+      },
+      {
+        "q": "Le déploiement et les mises à jour au quotidien sont-ils complexes ?",
+        "a": "Non. Le déploiement conteneurisé via Docker prend environ 5 minutes. Les mises à jour ultérieures se lancent directement depuis l'interface d'administration web, avec sauvegarde automatique de la base de données avant chaque mise à niveau."
+      },
+      {
+        "q": "Pouvons-nous évaluer la plateforme en profondeur avant d'acheter ?",
+        "a": "Bien sûr : accédez immédiatement à notre démo publique en ligne sans installation, déployez gratuitement l'édition Open Source (jusqu'à 3 utilisateurs) ou demandez à notre équipe un environnement d'essai hébergé de 7 jours."
+      }
+    ],
+    "ctaTitle": "Offrez à votre équipe un espace\nqui vous appartient vraiment.",
+    "ctaSub": "Explorez la démo live en moins d'une minute ou échangez avec nos conseillers sur votre déploiement privé.",
+    "ctaBtnPrimary": "Tester la démo live",
+    "ctaBtnSecondary": "Réserver une démo"
+  },
+  "product": {
+    "heroTitle": "Un espace clair pour tout le quotidien de votre équipe",
+    "heroSub": "Cessez de jongler entre des outils disparates. Unifiez suivi de projet, messagerie, documents tous formats, apps modulaires et sécurité souveraine sur une seule plateforme.",
+    "modules": {
+      "dashboard": {
+        "eyebrow": "Tableau de bord global",
+        "title": "Identifiez vos priorités du jour en un coup d'œil",
+        "desc": "Passez sans effort de la liste à la matrice d'Eisenhower et à la vue département — avec un briefing IA quotidien pour suivre l'avancement sans fouiller dans les discussions."
+      },
+      "projects": {
+        "eyebrow": "Projets & Tâches",
+        "title": "Kanban, Gantt et passations parfaitement tracées",
+        "desc": "Basculez entre tableaux Kanban, vues groupées, diagrammes de Gantt et workflows personnalisés, avec filtres multicritères, modèles réutilisables et historique complet des passations."
+      },
+      "im": {
+        "eyebrow": "Messagerie d'entreprise",
+        "title": "Des échanges reliés directement à l'action",
+        "desc": "Chaque projet et chaque tâche dispose de son propre canal. Transformez un message en rappel, transférez des fils regroupés, éditez un message rappelé et laissez l'IA synthétiser l'avancement."
+      },
+      "files": {
+        "eyebrow": "Cloud Drive & Documents",
+        "title": "Votre base documentaire centralisée, modifiable partout",
+        "desc": "Distinguez fichiers personnels, partagés et collaboratifs avec reprise de transfert pour gros fichiers et montage WebDAV. Éditez en ligne Word, Excel, PPT, cartes mentales Minder et schémas Draw.io."
+      },
+      "dark": {
+        "eyebrow": "Multiplateforme & Thèmes",
+        "title": "Une expérience fluide partout, en mode clair ou sombre",
+        "desc": "Conçu pour offrir la même cohérence sur Web, client bureau multi-onglets et applications mobiles natives avec notifications push instantanées."
+      }
+    },
+    "appsTitle": "100+ apps officielles & communautaires — activez uniquement l'essentiel",
+    "appsSub": "Couvrant 14 domaines métier sur ordinateur et mobile : installez en un clic depuis l'App Store intégré ou masquez à tout moment les modules inutilisés.",
+    "apps": [
+      { "name": "Centre IA & Base de connaissances", "desc": "Pilotez collaborateurs IA, fournisseurs de modèles, édition IA et wikis d'équipe depuis un point unique." },
+      { "name": "Validations & Objectifs OKR", "desc": "Circuits souples pour congés, frais et achats associés au suivi des OKR d'entreprise." },
+      { "name": "Recherche sémantique & fédérée", "desc": "Retrouvez messages, tâches, documents et fiches d'applications installées en quelques millisecondes." },
+      { "name": "CRM, Contrats & Support", "desc": "Suivez prospects, devis, échéances contractuelles et tickets clients reliés aux projets de livraison." },
+      { "name": "Notes de frais, Cachets & Finance", "desc": "Remboursements, budgets, demandes de signature/cachet et abonnements avec cloisonnement strict des droits." },
+      { "name": "RH, Actifs & Services généraux", "desc": "Annuaire, recrutement, KPI & bulletins, parc matériel, véhicules d'entreprise et réservation de salles." },
+      { "name": "Ingénierie & Industrie", "desc": "Gestion des tests, suivi d'erreurs, console API, ainsi que BOM, QMS, traçabilité de lots et inspections terrain." },
+      { "name": "Diagrammes, Formulaires & Tables", "desc": "Draw.io, cartes mentales Minder, formulaires en ligne et bases de données flexibles intégrés nativement." }
+    ],
+    "appShowcases": [
+      { "title": "Objectifs OKR", "desc": "Alignez objectifs d'entreprise, d'équipe et individuels avec revues chiffrées." },
+      { "title": "Centre de validations", "desc": "Workflows visuels pour congés, frais et contrats avec validation sur mobile." },
+      { "title": "Pipeline CRM", "desc": "Suivez prospects, opportunités, relances et tâches de livraison associées." },
+      { "title": "Gestion d'actifs", "desc": "Inventaire IT, alertes consommables et audits sur tout le cycle de vie." },
+      { "title": "Évaluation KPI", "desc": "Auto-évaluation, revue manager et archivage RH en plusieurs étapes transparentes." },
+      { "title": "Recherche sémantique IA", "desc": "Recherche vectorielle et plein texte sur les discussions, tâches, membres et documents." }
+    ],
+    "securityTitle": "Hébergé chez vous, conçu pour durer",
+    "securityItems": [
+      { "title": "Prêt pour l'intranet & le hors ligne", "desc": "Fonctionne de manière fiable sur cloud privé, serveur sur site ou intranet isolé — vos données ne quittent jamais votre périmètre." },
+      { "title": "Mises à jour web en un clic", "desc": "Les administrateurs mettent à jour depuis le navigateur avec sauvegarde automatique de la base de données avant chaque opération." },
+      { "title": "Marque blanche & contrôle d'accès", "desc": "Personnalisez logo et nom d'entreprise, synchronisez votre annuaire LDAP / AD et révoquez un accès en un clic lors d'un départ." }
+    ]
+  },
+  "ai": {
+    "heroTitle": "L'IA directement intégrée dans vos processus métier",
+    "heroSub": "Fini les allers-retours vers des chatbots externes. Déployez des collaborateurs IA dédiés, la génération de PPT et des assistants documentaires au cœur de votre espace.",
+    "pillars": [
+      {
+        "eyebrow": "Collaborateurs IA dédiés",
+        "title": "Des assistants par métier qui suivent proactivement vos projets",
+        "desc": "Créez des collaborateurs IA dédiés à la livraison, à la relation client ou à l'administration. Ils retiennent vos règles, envoient briefings matinaux et alertes de retard, et découpent vos tâches directement dans les projets.",
+        "points": [
+          "Trois niveaux d'autorisation (Lecture seule / Confirmation auto / Accès complet) pour garder le contrôle",
+          "Suivi clair de la consommation quotidienne et des quotas par membre",
+          "Cartes de recommandations proactives applicables en un clic"
+        ],
+        "imgKey": "employee"
+      },
+      {
+        "eyebrow": "Présentations & Documents IA",
+        "title": "Générez des PPTX pro et peaufinez Word & Excel sur place",
+        "desc": "Transformez vos notes de projet en présentations multi-diapositives thématisées, ou ouvrez Word et Excel pour embellir vos tableaux, insérer des graphiques et relire avec annotations IA sans quitter le fichier.",
+        "points": [
+          "Génération de présentations corporate (PPTX) avec plus de 7 thèmes, entièrement modifiables",
+          "Édition sur place sans perte dans Word et Excel, avec graphiques automatiques et historique d'annulation",
+          "Sélectionnez un nœud dans Draw.io ou Minder pour enrichir flux et branches avec l'IA"
+        ],
+        "imgKey": "ppt"
+      },
+      {
+        "eyebrow": "Liberté de modèles & LLM privés",
+        "title": "Pilotez modèles cloud et Ollama local depuis une seule console",
+        "desc": "Configurez Doo AI aux côtés de DeepSeek, ChatGPT, Claude, Gemini, Qwen ou d'instances Ollama hébergées dans votre intranet, avec contrôle d'accès fin par département.",
+        "points": [
+          "Utilisez vos propres clés API et affectez le modèle optimal à chaque collaborateur IA",
+          "Exécutez Ollama / vLLM en intranet pour garantir qu'aucune donnée sensible ne sorte",
+          "Suivez les usages et quotas de jetons en temps réel pour maîtriser votre budget IA"
+        ],
+        "imgKey": "excel"
+      },
+      {
+        "eyebrow": "Assistant IA & Briefing matinal",
+        "title": "Synthèses quotidiennes proactives et réponses instantanées",
+        "desc": "Recevez chaque matin un briefing structuré recensant retards, échéances et mentions, ou invoquez l'assistant IA partout pour rechercher, résumer et créer des tâches.",
+        "points": [
+          "Cartes de tâches actionnables pour ouvrir le projet ou créer un suivi en un clic",
+          "Compatible avec les modèles prêts à l'emploi comme avec vos LLM cloud ou privés",
+          "Contrôle administrateur précis sur la visibilité de chaque modèle"
+        ],
+        "imgKey": "assistant"
+      }
+    ],
+    "modelsTitle": "Liberté totale de modèles, entre simplicité et confidentialité",
+    "modelsSub": "Démarrez immédiatement avec nos modèles managés ou connectez DeepSeek, OpenAI, Claude ainsi que vos modèles privés Ollama / vLLM.",
+    "modelList": [
+      "Doo AI (Prêt à l'emploi)",
+      "DeepSeek",
+      "OpenAI / GPT",
+      "Claude",
+      "Gemini",
+      "Alibaba Qwen",
+      "Zhipu GLM",
+      "Ollama (LLM privés locaux)",
+      "vLLM / API compatible OpenAI"
+    ]
+  },
+  "price": {
+    "heroTitle": "Des licences uniques, simples et transparentes",
+    "heroSub": "Testez en ligne puis payez une seule fois lorsque vous êtes convaincu. Plus de taxe annuelle par utilisateur à mesure que vos équipes grandissent.",
+    "recommended": "Choix des entreprises",
+    "plans": {
+      "open": {
+        "name": "Open Source",
+        "price": "¥0",
+        "unit": "Gratuit à vie · Jusqu'à 3 utilisateurs",
+        "desc": "Idéal pour les indépendants et micro-équipes souhaitant tester l'auto-hébergement sans frais.",
+        "cta": "Lire le guide d'installation",
+        "features": [
+          "Déploiement privé auto-hébergé",
+          "Fonctions clés complètes : projets, chat & cloud drive",
+          "Applications Web, bureau et mobile",
+          "Code source ouvert & entraide communautaire"
+        ]
+      },
+      "basic": {
+        "name": "Basic",
+        "price": "¥8 888",
+        "unit": "Paiement unique · Jusqu'à 10 utilisateurs",
+        "desc": "Pensé pour les jeunes équipes souhaitant un accompagnement 1-à-1 et le support officiel.",
+        "cta": "Contacter l'équipe",
+        "features": [
+          "Tout ce qui est inclus dans Open Source",
+          "Déploiement sur serveur local ou cloud privé",
+          "Accompagnement au démarrage et support technique 1-à-1",
+          "Interlocuteur dédié ; passage vers Pro en réglant la différence"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "¥18 888",
+        "unit": "Paiement unique · Utilisateurs illimités",
+        "desc": "L'offre privilégiée des PME et grandes équipes — toutes les fonctions ouvertes, zéro coût par siège supplémentaire.",
+        "cta": "Demander la licence Pro",
+        "features": [
+          "Tout ce qui est inclus dans Basic",
+          "Utilisateurs, projets et tâches illimités",
+          "Écosystème complet d'apps entreprise & capacités IA",
+          "Accès au code source pour vos intégrations internes",
+          "Interlocuteur dédié + 1 an de service prioritaire offert"
+        ]
+      }
+    },
+    "customTitle": "Besoin d'une marque blanche, d'une intégration ERP/OA ou d'un essai sans installation ?",
+    "customSub": "Nous proposons des solutions entreprise sur mesure ainsi qu'un environnement d'essai hébergé pendant 7 jours.",
+    "customTrial": "Essai hébergé 7 jours",
+    "customConsult": "Demander un devis sur mesure",
+    "compareTitle": "Comparatif des éditions",
+    "compareCols": ["Fonctionnalité", "Open Source", "Basic", "Pro", "Sur mesure"],
+    "compareGroups": [
+      {
+        "title": "Déploiement, capacité & licence",
+        "rows": [
+          ["Nombre d'utilisateurs", "Jusqu'à 3", "Jusqu'à 10", "Illimité", "Illimité"],
+          ["Projets, tâches & messages", "Illimité", "Illimité", "Illimité", "Illimité"],
+          ["Déploiement privé Docker en un clic", "Inclus", "Inclus", "Inclus", "Inclus"],
+          ["Déploiement intranet hors ligne", "Inclus", "Inclus", "Inclus", "Inclus"],
+          ["Gestion de licence en ligne & hors ligne", "—", "Inclus", "Inclus", "Inclus"],
+          ["Mises à jour web en un clic & sauvegarde auto", "Inclus", "Inclus", "Inclus", "Inclus"],
+          ["Logo et nom personnalisés sur la page de connexion", "—", "—", "Inclus", "Marque blanche intégrale"]
+        ]
+      },
+      {
+        "title": "Gestion de projet & collaboration",
+        "rows": [
+          ["Vues multiples (Liste / Kanban / Gantt / Calendrier / Matrice)", "Inclus", "Inclus", "Inclus", "Inclus"],
+          ["Sous-tâches, workflows, passations & affectation par équipe", "Inclus", "Inclus", "Inclus", "Inclus"],
+          ["Messagerie d'équipe (Canaux / DM / Rappels / Audio & Vidéo)", "Inclus", "Inclus", "Inclus", "Inclus"],
+          ["Cloud Drive, envois >1 Go avec reprise & montage WebDAV", "Inclus", "Inclus", "Inclus", "Inclus"],
+          ["Documents collaboratifs (Texte riche / OnlyOffice / Draw.io / Mindmaps)", "Inclus", "Inclus", "Inclus", "Inclus"],
+          ["Organigramme, rôles RBAC, rapports d'activité & pointage", "Inclus", "Inclus", "Inclus", "Inclus"]
+        ]
+      },
+      {
+        "title": "Centre IA & Agents",
+        "rows": [
+          ["Assistant IA (Q&R multi-projets / Découpage / Diff inline)", "Inclus", "Inclus", "Accès complet", "Sur mesure"],
+          ["Collaborateurs IA dédiés (Mémoire / 3 niveaux / Briefings)", "Inclus", "Inclus", "Accès complet", "Sur mesure"],
+          ["Génération PPT IA en un clic (7+ thèmes & personnalisés)", "Inclus", "Inclus", "Accès complet", "Modèles dédiés"],
+          ["Modèles au choix (DeepSeek / OpenAI / Claude / Ollama local)", "Inclus", "Inclus", "Accès complet", "Optimisation privée"],
+          ["Intégration d'outils MCP, appels plugins & suivi des usages", "Inclus", "Inclus", "Accès complet", "Outils dédiés"]
+        ]
+      },
+      {
+        "title": "Apps entreprise & plateforme ouverte",
+        "rows": [
+          ["App Store & 100+ apps (Validations / OKR / CRM / Contrats / QMS)", "Essentiel", "Inclus", "Accès complet", "Apps sur mesure"],
+          ["Recherche sémantique vectorielle Manticore globale", "Inclus", "Inclus", "Inclus", "Inclus"],
+          ["Synchronisation d'annuaire LDAP / Active Directory", "Inclus", "Inclus", "Inclus", "SSO / OIDC dédié"],
+          ["Notifications push multi-constructeurs & FCM avec mode privé", "Inclus", "Inclus", "Inclus", "Inclus"],
+          ["REST API, jetons personnels (PAT) & SDK Micro-App", "Inclus", "Inclus", "Accès complet", "Intégration accompagnée"],
+          ["Code source ouvert pour développements spécifiques", "Inclus", "Inclus", "Accès complet", "Accompagnement dédié"]
+        ]
+      },
+      {
+        "title": "Clients & accompagnement",
+        "rows": [
+          ["Toutes plateformes (Web / macOS / Windows / Linux / iOS / Android)", "Inclus", "Inclus", "Inclus", "Builds signés dédiés"],
+          ["Client bureau multi-onglets & fenêtres d'apps indépendantes", "Inclus", "Inclus", "Inclus", "Inclus"],
+          ["Support technique 1-à-1 & interlocuteur dédié", "Communauté", "Inclus", "Inclus + 1 an VIP", "Dédié"],
+          ["Intégration ERP / OA / RH & développement sur mesure", "—", "—", "Sur étude", "Livraison clé en main"]
+        ]
+      }
+    ],
+    "welfareTitle": "Programmes Éducation, Associations & Créateurs",
+    "welfareSub": "Nous soutenons durablement les établissements scolaires, associations à but non lucratif et créateurs de contenu.",
+    "welfareItems": [
+      {
+        "title": "Éducation · -50 %",
+        "desc": "Les étudiants et enseignants vérifiés bénéficient de 50 % de remise sur DooTask Pro.",
+        "cta": "Demander le tarif Éducation"
+      },
+      {
+        "title": "Associations · -50 %",
+        "desc": "Les organisations à but non lucratif reconnues bénéficient de 50 % de remise sur la licence Pro.",
+        "cta": "Demander le tarif Association"
+      },
+      {
+        "title": "Créateurs · Licence Pro offerte",
+        "desc": "Partagez un contenu de qualité avec #DooTask (≥ 40 likes conservés 3 mois) pour obtenir un accès Pro, jusqu'à une licence à vie.",
+        "cta": "Soumettre une publication"
+      }
+    ],
+    "swipeHint": "Glissez horizontalement pour comparer toutes les éditions →"
+  },
+  "download": {
+    "heroTitle": "Télécharger DooTask",
+    "heroSub": "Restez synchronisé en temps réel sur ordinateur, mobile et navigateur.",
+    "detectedPrefix": "Plateforme détectée :",
+    "recommendedBtn": "Télécharger la version recommandée",
+    "platforms": {
+      "mac": { "name": "macOS", "desc": "Client bureau multi-onglets avec capture d'écran intégrée et export PDF" },
+      "win": { "name": "Windows", "desc": "Application Windows native avec notifications instantanées et accès rapide aux fichiers" },
+      "linux": { "name": "Linux", "desc": "Paquets légers et stables pour environnements x64 et ARM64" },
+      "ios": { "name": "iOS", "desc": "Version officielle App Store avec gestes fluides et notifications natives" },
+      "android": { "name": "Android", "desc": "Application native repensée avec notifications fiables en arrière-plan" }
+    },
+    "macArm": "Apple Silicon (ARM64)",
+    "macIntel": "Intel (x64)",
+    "winX64": "Windows x64",
+    "winArm": "Windows ARM64",
+    "linuxX64": "Linux x64",
+    "linuxArm": "Linux ARM64",
+    "iosStore": "Ouvrir l'App Store",
+    "iosScan": "Scanner pour iOS",
+    "androidApk": "Télécharger l'APK",
+    "allReleases": "Voir toutes les versions sur GitHub",
+    "serverCardTitle": "Vous déployez le serveur pour votre organisation ?",
+    "serverCardDesc": "Démarrez votre serveur privé en 5 minutes avec Docker ou nos paquets d'installation hors ligne.",
+    "serverCardBtn": "Lire le guide de déploiement",
+    "changelogTitle": "Dernières mises à jour",
+    "changelogMore": "Voir toutes les notes de version"
+  },
+  "log": {
+    "title": "Notes de version",
+    "sub": "Chaque évolution majeure et amélioration livrée dans DooTask.",
+    "loading": "Chargement des notes de version...",
+    "fallbackNote": "Sélection des versions récentes. Consultez GitHub Releases pour l'historique complet.",
+    "loadMore": "Charger plus ({count} versions précédentes)",
+    "showAll": "Tout afficher"
+  },
+  "about": {
+    "heroTitle": "Un espace moderne qui appartient vraiment à chaque organisation",
+    "heroSub": "Conçu et maintenu par Guangxi Ajax Network Technology Co., Ltd., DooTask repose sur une conviction simple : un outil collaboratif doit être fluide, natif IA et à 100 % sous votre contrôle.",
+    "stats": [
+      { "val": "2020", "label": "Création" },
+      { "val": "10 000+", "label": "Instances auto-hébergées" },
+      { "val": "Open Source", "label": "Transparent & extensible" }
+    ],
+    "beliefTitle": "Nos convictions",
+    "beliefs": [
+      { "title": "Simple dès la première minute", "desc": "Nous masquons la complexité derrière des interfaces épurées pour que chaque collaborateur soit immédiatement à l'aise." },
+      { "title": "Souveraineté des données d'abord", "desc": "L'auto-hébergement et le déploiement hors ligne sont au cœur de notre architecture : votre capital documentaire reste le vôtre." },
+      { "title": "Construit pour durer, sans verrouillage", "desc": "Licence unique et code source ouvert permettent à votre espace d'évoluer librement au rythme de votre activité." }
+    ],
+    "contactTitle": "Parlons de votre projet",
+    "contactSub": "Démonstration personnalisée, conseil sur les licences ou intégration spécifique : notre équipe est à votre écoute.",
+    "contactBtn": "Réserver une démo"
+  },
+  "consult": {
+    "titleContact": "Réserver une démo & Contacter nos conseillers",
+    "titleBuy": "Demande de licence & déploiement",
+    "titleCustom": "Demande entreprise & sur-mesure",
+    "titleWelfare": "Demande Éducation / Association / Créateur",
+    "desc": "Scannez le QR code WeChat ou écrivez-nous pour une démo individuelle, un devis ou un accompagnement au déploiement privé.",
+    "formDesc": "Laissez-nous vos coordonnées et vos besoins — notre équipe vous répondra dans les plus brefs délais.",
+    "tabQr": "Contact direct",
+    "tabForm": "Laisser un message",
+    "wechatLabel": "Scanner le QR code WeChat",
+    "emailLabel": "E-mail : service{'@'}hitosea.com",
+    "qqLabel": "Groupe QQ communautaire : 546574618",
+    "fieldName": "Votre nom (facultatif)",
+    "fieldNamePlaceholder": "ex. Claire Martin / Société Exemple",
+    "fieldContact": "Coordonnées",
+    "fieldContactPlaceholder": "E-mail professionnel, téléphone ou ID WeChat",
+    "fieldMessage": "Message / Besoins",
+    "fieldMessagePlaceholder": "ex. Équipe d'environ 80 personnes, intéressée par la licence Pro unique et un déploiement intranet…",
+    "submitBtn": "Envoyer le message",
+    "submitting": "Envoi en cours…",
+    "formPrivacyHint": "Vos informations sont utilisées uniquement par l'équipe DooTask pour répondre à votre demande.",
+    "successTitle": "Message envoyé",
+    "successDesc": "Votre demande a bien été transmise à l'équipe DooTask. Nous reviendrons vers vous très prochainement.",
+    "sendAnother": "Envoyer un autre message",
+    "errorContact": "Veuillez saisir un e-mail, numéro de téléphone ou identifiant WeChat valide.",
+    "errorMessage": "Veuillez décrire brièvement votre besoin ou votre message.",
+    "errorRateLimit": "Trop d'envois en peu de temps. Veuillez patienter un instant.",
+    "errorFailed": "Échec de l'envoi. Veuillez réessayer ou écrire à service{'@'}hitosea.com.",
+    "close": "Fermer"
+  },
+  "footer": {
+    "statusText": "Tous les services sont opérationnels",
+    "colProduct": "Produit",
+    "colAi": "Centre IA",
+    "colResources": "Ressources",
+    "colCompany": "Entreprise",
+    "rights": "Tous droits réservés.",
+    "product": "Produit",
+    "ai": "IA",
+    "price": "Tarifs",
+    "download": "Télécharger",
+    "docs": "Documentation",
+    "log": "Notes de version",
+    "about": "À propos",
+    "github": "GitHub",
+    "gitee": "Gitee",
+    "privacy": "Confidentialité",
+    "cookie": "Cookies",
+    "icp": "桂ICP备2021003642号-5",
+    "police": "桂公网安备 45010802000393号"
+  },
+  "cookie": {
+    "text": "Nous utilisons des cookies essentiels internes pour mémoriser votre langue et votre thème d'affichage.",
+    "accept": "Accepter",
+    "decline": "Essentiels uniquement",
+    "policy": "En savoir plus"
+  },
+  "aiWidget": {
+    "title": "DooTask AI",
+    "subtitle": "Docs, API & base produit",
+    "subtitleWithCount": "{count} articles de doc & connaissances indexés",
+    "launcherTooltip": "Demander à DooTask AI",
+    "welcomeTitle": "Bonjour ! Que souhaitez-vous savoir sur DooTask ?",
+    "welcomeDesc": "Je peux répondre sur les fonctionnalités, les 100+ plugins de l'App Store, le Centre IA, Docker, l'API REST, le SDK Micro-App et les licences — avec liens directs.",
+    "suggestionsLabel": "Questions suggérées",
+    "placeholder": "Posez votre question sur DooTask…",
+    "thinking": "Recherche dans la documentation…",
+    "sourcesLabel": "Sources",
+    "tagApp": "App",
+    "tagDocs": "Doc",
+    "tagKb": "Base",
+    "tagSite": "Site",
+    "actionConsult": "Réserver une démo / Contact",
+    "actionDemo": "Tester la démo live",
+    "leadTitleContact": "Laisser un message / Démo",
+    "leadTitleBuy": "Demander un devis & licence",
+    "leadTitleCustom": "Déploiement privé & sur-mesure",
+    "leadTitleWelfare": "Demande Éducation / Association",
+    "leadSwitchQr": "QR WeChat",
+    "leadNamePlaceholder": "Nom (facultatif)",
+    "leadContactPlaceholder": "E-mail, téléphone ou WeChat *",
+    "leadSummaryPlaceholder": "Décrivez brièvement la taille de votre équipe ou vos besoins…",
+    "leadAutoHint": "Prérempli depuis votre échange — vérifiez et envoyez",
+    "leadSubmitBtn": "Envoyer à l'équipe",
+    "leadSubmittedText": "Transmis à l'équipe DooTask — nous vous recontacterons rapidement.",
+    "leadChipContact": "Message / Réserver une démo",
+    "leadChipBuy": "Demander un devis",
+    "leadChipCustom": "Déploiement privé",
+    "leadChipWelfare": "Éducation / Association",
+    "leadChipSubmitted": "Envoyé · Compléter",
+    "newChat": "Nouvelle discussion",
+    "expand": "Ouvrir en panneau latéral",
+    "collapse": "Réduire en fenêtre flottante",
+    "close": "Fermer",
+    "send": "Envoyer",
+    "stop": "Arrêter",
+    "disclaimer": "Réponses générées à partir de la documentation officielle DooTask.",
+    "rateLimited": "Trop de requêtes envoyées rapidement. Merci de patienter un instant.",
+    "networkError": "Échec de la requête. Vérifiez votre connexion et réessayez.",
+    "resizeTitle": "Glisser pour redimensionner · Double-clic pour réinitialiser",
+    "copy": "Copier",
+    "copied": "Copié",
+    "thinkingPhrases": [
+      "Analyse de votre question…",
+      "Recherche dans la doc officielle…",
+      "Consultation de la base produit…",
+      "Rédaction de la réponse…",
+      "Vérification des détails…"
+    ],
+    "suggestions": {
+      "price": [
+        "Différences entre Open Source et Pro ?",
+        "Comment fonctionne la licence Pro unique ?",
+        "Le déploiement et la licence hors ligne sont-ils gérés ?",
+        "Puis-je passer d'Open Source à Pro sans perte ?"
+      ],
+      "ai": [
+        "Comment connecter Ollama en local ou DeepSeek ?",
+        "Que peuvent faire les collaborateurs IA dédiés ?",
+        "Comment fonctionne l'intégration d'outils MCP ?",
+        "Comment créer des docs et PPT avec l'IA ?"
+      ],
+      "download": [
+        "Comment déployer DooTask avec Docker ?",
+        "Comment faire les mises à jour et sauvegardes ?",
+        "Quels systèmes bureau & mobile sont supportés ?",
+        "Comment dépanner LDAP ou les notifications ?"
+      ],
+      "product": [
+        "Comment authentifier l'API REST avec un PAT ?",
+        "Comment développer une Micro-App interne ?",
+        "Comment configurer LDAP et WebDAV ?",
+        "Quelles apps entreprise sont incluses ?"
+      ],
+      "default": [
+        "Comment auto-héberger DooTask avec Docker ?",
+        "Différences entre Open Source et Pro ?",
+        "Le Centre IA gère-t-il Ollama et DeepSeek ?",
+        "Comment utiliser l'API REST et le SDK Micro-App ?"
+      ]
+    }
+  }
+}

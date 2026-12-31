@@ -1,4 +1,5 @@
 import { checkAiRateLimit } from '~/server/utils/aiRateLimit'
+import { isZhLocale, normalizeSiteLocale } from '~/utils/locales'
 
 interface LeadPayload {
   name?: string
@@ -6,7 +7,7 @@ interface LeadPayload {
   message?: string
   reason?: 'contact' | 'buy' | 'custom' | 'welfare' | 'ai'
   source?: 'modal' | 'ai'
-  locale?: 'zh' | 'en'
+  locale?: string
   routePath?: string
   /** Hidden honeypot field to silently absorb bots */
   website?: string
@@ -49,7 +50,8 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const locale: 'zh' | 'en' = body?.locale === 'en' ? 'en' : 'zh'
+  const siteLocale = normalizeSiteLocale(body?.locale)
+  const isEn = !isZhLocale(siteLocale)
   const name = typeof body?.name === 'string' ? body.name.trim().slice(0, 60) : ''
   const contact = typeof body?.contact === 'string' ? body.contact.trim().slice(0, 120) : ''
   const message = typeof body?.message === 'string' ? body.message.trim().slice(0, 800) : ''
@@ -60,7 +62,7 @@ export default defineEventHandler(async (event) => {
   if (contact.length < 3) {
     throw createError({
       statusCode: 400,
-      statusMessage: locale === 'en'
+      statusMessage: isEn
         ? 'Please enter a valid email, phone number, or WeChat ID.'
         : '请填写有效的微信号、手机号或邮箱。',
     })
@@ -69,7 +71,7 @@ export default defineEventHandler(async (event) => {
   if (message.length < 2) {
     throw createError({
       statusCode: 400,
-      statusMessage: locale === 'en'
+      statusMessage: isEn
         ? 'Please briefly describe your needs or message.'
         : '请填写您的留言或需求内容。',
     })
@@ -84,7 +86,7 @@ export default defineEventHandler(async (event) => {
     console.error('[api/lead] Missing LEAD_NOTIFY_TOKEN in environment variables.')
     throw createError({
       statusCode: 503,
-      statusMessage: locale === 'en'
+      statusMessage: isEn
         ? 'Message service is temporarily unavailable. Please email service@hitosea.com.'
         : '留言服务暂未配置完成，请直接添加微信或发送邮件至 service@hitosea.com。',
     })
@@ -96,10 +98,10 @@ export default defineEventHandler(async (event) => {
 
   const lines = [
     `[来源]: ${sourceLabel}`,
-    `[称呼]: ${name || (locale === 'en' ? 'Visitor' : '未填写')}`,
+    `[称呼]: ${name || (isEn ? 'Visitor' : '未填写')}`,
     `[联系方式]: ${contact}`,
     `[留言]: ${message}`,
-    `[页面]: ${routePath || '/'} (${locale})`,
+    `[页面]: ${routePath || '/'} (${siteLocale})`,
   ]
 
   try {
@@ -125,7 +127,7 @@ export default defineEventHandler(async (event) => {
       console.error('[api/lead] upstream HTTP error:', upstream.status, rawText.slice(0, 300))
       throw createError({
         statusCode: 502,
-        statusMessage: locale === 'en'
+        statusMessage: isEn
           ? 'Failed to deliver message. Please try again later.'
           : '留言发送失败，请稍后重试。',
       })
@@ -137,7 +139,7 @@ export default defineEventHandler(async (event) => {
         console.error('[api/lead] upstream API error:', parsed)
         throw createError({
           statusCode: 502,
-          statusMessage: locale === 'en'
+          statusMessage: isEn
             ? 'Failed to deliver message. Please try again later.'
             : '留言发送失败，请稍后重试。',
         })
@@ -159,7 +161,7 @@ export default defineEventHandler(async (event) => {
     console.error('[api/lead] unexpected error:', err)
     throw createError({
       statusCode: 502,
-      statusMessage: locale === 'en'
+      statusMessage: isEn
         ? 'Network error while sending message. Please try again.'
         : '网络异常，请稍后重试。',
     })

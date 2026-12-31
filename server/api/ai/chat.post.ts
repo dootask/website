@@ -1,6 +1,8 @@
 import { searchKb, type KbSearchHit } from '~/server/utils/aiKb'
 import { checkAiRateLimit } from '~/server/utils/aiRateLimit'
 
+import { getSiteLocaleMeta, normalizeSiteLocale, toBilingualLocale, type SiteLocaleCode } from '~/utils/locales'
+
 interface IncomingMessage {
   role: 'user' | 'assistant'
   content: string
@@ -8,7 +10,7 @@ interface IncomingMessage {
 
 interface ChatPayload {
   messages?: IncomingMessage[]
-  locale?: 'zh' | 'en'
+  locale?: string
   routePath?: string
 }
 
@@ -148,7 +150,7 @@ function detectSuggestedActions(query: string): Array<'consult' | 'demo'> {
   return actions
 }
 
-function buildSystemPrompt(locale: 'zh' | 'en', routePath: string, hits: KbSearchHit[]): string {
+function buildSystemPrompt(siteLocale: SiteLocaleCode, routePath: string, hits: KbSearchHit[]): string {
   const contextBlocks = hits.map((h, i) => {
     const tag = h.chunk.source === 'appstore'
       ? 'APPSTORE'
@@ -160,9 +162,10 @@ function buildSystemPrompt(locale: 'zh' | 'en', routePath: string, hits: KbSearc
     return `[${i + 1}] (${tag}) ${h.chunk.title} — ${h.chunk.url}\n${h.chunk.content}`
   }).join('\n\n---\n\n')
 
-  const langRule = locale === 'en'
-    ? 'Reply in the same language as the user message (default English). If the retrieved DooTask knowledge chunks are in Chinese, accurately translate and synthesize them into clear, natural English.'
-    : '使用与用户提问一致的语言回复（默认简体中文），表达清晰专业、简洁直接。'
+  const langMeta = getSiteLocaleMeta(siteLocale)
+  const langRule = siteLocale === 'zh'
+    ? '使用与用户提问一致的语言回复（默认简体中文），表达清晰专业、简洁直接。'
+    : `Reply in the same language as the user message (default ${langMeta.aiName}). If the retrieved DooTask knowledge chunks are in Chinese or English, accurately translate and synthesize them into clear, natural ${langMeta.aiName}.`
 
   return `You are the official DooTask AI Assistant on dootask.com (both technical specialist and pre-sales advisor).
 
@@ -232,7 +235,8 @@ export default defineEventHandler(async (event) => {
   }
 
   const body = await readBody<ChatPayload>(event)
-  const locale: 'zh' | 'en' = body?.locale === 'en' ? 'en' : 'zh'
+  const siteLocale = normalizeSiteLocale(body?.locale)
+  const locale: 'zh' | 'en' = toBilingualLocale(siteLocale)
   const routePath = typeof body?.routePath === 'string' ? body.routePath.slice(0, 120) : '/'
   const rawMessages = Array.isArray(body?.messages) ? body.messages : []
 
@@ -297,7 +301,7 @@ export default defineEventHandler(async (event) => {
         const endpoint = cleanBase.endsWith('/chat/completions')
           ? cleanBase
           : `${cleanBase}/chat/completions`
-        const systemPrompt = buildSystemPrompt(locale, routePath, hits)
+        const systemPrompt = buildSystemPrompt(siteLocale, routePath, hits)
 
         const upstream = await fetch(endpoint, {
           method: 'POST',

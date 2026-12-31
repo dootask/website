@@ -18,7 +18,7 @@
         >
           <NuxtLink
             :to="localePath('/product')"
-            class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-[13.5px] font-medium transition-colors"
+            class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-[13.5px] font-medium whitespace-nowrap transition-colors"
             :class="activeMenu === 'products' || isRouteActive('/product') ? 'text-ink bg-black/[0.04] dark:bg-white/[0.07]' : 'text-ink-2 hover:text-ink'"
             @click="closeMenus"
           >
@@ -69,7 +69,7 @@
         >
           <NuxtLink
             :to="localePath('/ai')"
-            class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-[13.5px] font-medium transition-colors"
+            class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-[13.5px] font-medium whitespace-nowrap transition-colors"
             :class="activeMenu === 'ai' || isRouteActive('/ai') ? 'text-ink bg-black/[0.04] dark:bg-white/[0.07]' : 'text-ink-2 hover:text-ink'"
             @click="closeMenus"
           >
@@ -114,14 +114,14 @@
 
         <NuxtLink
           :to="localePath('/price')"
-          class="px-3.5 py-2 rounded-xl text-[13.5px] font-medium transition-colors"
+          class="px-3 py-2 rounded-xl text-[13.5px] font-medium whitespace-nowrap transition-colors"
           :class="isRouteActive('/price') ? 'text-ink bg-black/[0.04] dark:bg-white/[0.07]' : 'text-ink-2 hover:text-ink'"
         >
           {{ $t('nav.price') }}
         </NuxtLink>
         <NuxtLink
           :to="localePath('/download')"
-          class="px-3.5 py-2 rounded-xl text-[13.5px] font-medium transition-colors"
+          class="px-3 py-2 rounded-xl text-[13.5px] font-medium whitespace-nowrap transition-colors"
           :class="isRouteActive('/download') ? 'text-ink bg-black/[0.04] dark:bg-white/[0.07]' : 'text-ink-2 hover:text-ink'"
         >
           {{ $t('nav.download') }}
@@ -129,7 +129,7 @@
         <NuxtLink
           v-if="isDocsInternal"
           :to="docsUrl"
-          class="px-3.5 py-2 rounded-xl text-[13.5px] font-medium transition-colors"
+          class="px-3 py-2 rounded-xl text-[13.5px] font-medium whitespace-nowrap transition-colors"
           :class="isDocsActive ? 'text-ink bg-black/[0.04] dark:bg-white/[0.07]' : 'text-ink-2 hover:text-ink'"
         >
           {{ $t('nav.docs') }}
@@ -137,13 +137,13 @@
         <a
           v-else
           :href="docsUrl"
-          class="px-3.5 py-2 rounded-xl text-[13.5px] font-medium text-ink-2 hover:text-ink transition-colors"
+          class="px-3 py-2 rounded-xl text-[13.5px] font-medium whitespace-nowrap text-ink-2 hover:text-ink transition-colors"
         >
           {{ $t('nav.docs') }}
         </a>
         <NuxtLink
           :to="localePath('/log')"
-          class="px-3.5 py-2 rounded-xl text-[13.5px] font-medium transition-colors"
+          class="px-3 py-2 rounded-xl text-[13.5px] font-medium whitespace-nowrap transition-colors"
           :class="isRouteActive('/log') ? 'text-ink bg-black/[0.04] dark:bg-white/[0.07]' : 'text-ink-2 hover:text-ink'"
         >
           {{ $t('footer.log') }}
@@ -153,20 +153,57 @@
           :href="saasUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="px-3.5 py-2 rounded-xl text-[13.5px] font-medium text-ink-2 hover:text-ink transition-colors"
+          class="px-3 py-2 rounded-xl text-[13.5px] font-medium whitespace-nowrap text-ink-2 hover:text-ink transition-colors"
         >
           {{ $t('nav.saas') }}
         </a>
       </nav>
 
       <!-- Right Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <NuxtLink
-          :to="switchLangTarget"
-          class="hidden sm:inline-flex items-center justify-center h-8 px-2.5 rounded-lg text-[13px] font-medium text-ink-2 hover:text-ink hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
-        >
-          {{ $t('nav.switchLang') }}
-        </NuxtLink>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Language Dropdown -->
+        <div class="relative hidden sm:block">
+          <button
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-lg text-[13px] leading-none font-medium text-ink-2 hover:text-ink hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors whitespace-nowrap cursor-pointer"
+            :aria-expanded="activeMenu === 'lang'"
+            @click.stop="toggleLangMenu"
+          >
+            <Globe class="w-3.5 h-3.5 shrink-0" :stroke-width="1.8" />
+            <span class="leading-none">{{ currentLocaleName }}</span>
+            <ChevronDown class="w-3 h-3 shrink-0 opacity-75 transition-transform duration-200" :class="activeMenu === 'lang' ? 'rotate-180' : ''" />
+          </button>
+
+          <Transition
+            enter-active-class="transition duration-150 ease-out"
+            enter-from-class="opacity-0 translate-y-1.5 scale-[0.98]"
+            enter-to-class="opacity-100 translate-y-0 scale-100"
+            leave-active-class="transition duration-100 ease-in"
+            leave-from-class="opacity-100 translate-y-0 scale-100"
+            leave-to-class="opacity-0 translate-y-1.5 scale-[0.98]"
+          >
+            <div
+              v-if="activeMenu === 'lang'"
+              class="absolute right-0 top-full pt-2 w-44 z-50"
+            >
+              <div class="rounded-2xl bg-surface border border-line-strong p-1.5 dt-window-shadow max-h-[360px] overflow-y-auto">
+                <button
+                  v-for="lang in SITE_LOCALES"
+                  :key="lang.code"
+                  type="button"
+                  class="flex w-full items-center justify-between gap-2 px-3 py-2 rounded-xl text-[13px] transition-colors cursor-pointer text-left"
+                  :class="lang.code === locale
+                    ? 'bg-brand/10 text-brand-deep dark:text-brand font-semibold'
+                    : 'text-ink-2 hover:text-ink hover:bg-bg-subtle'"
+                  @click="selectLanguage(lang.code)"
+                >
+                  <span class="truncate">{{ lang.name }}</span>
+                  <Check v-if="lang.code === locale" class="w-3.5 h-3.5 shrink-0" />
+                </button>
+              </div>
+            </div>
+          </Transition>
+        </div>
 
         <button
           type="button"
@@ -235,17 +272,24 @@
         {{ $t('footer.log') }}
       </NuxtLink>
 
-      <div class="pt-3 mt-2 border-t border-line flex items-center justify-between gap-2.5">
-        <NuxtLink
-          :to="switchLangTarget"
-          class="px-4 py-2 rounded-xl text-sm font-medium text-ink-2 hover:text-ink bg-bg-subtle"
-          @click="mobileOpen = false"
-        >
-          {{ $t('nav.switchLang') }}
-        </NuxtLink>
+      <div class="pt-3 mt-2 border-t border-line space-y-2.5">
+        <div class="grid grid-cols-3 gap-1.5">
+          <button
+            v-for="lang in SITE_LOCALES"
+            :key="lang.code"
+            type="button"
+            class="px-2.5 py-1.5 rounded-xl text-[12.5px] font-medium transition-colors cursor-pointer truncate text-center"
+            :class="lang.code === locale
+              ? 'bg-brand/12 text-brand-deep dark:text-brand font-semibold'
+              : 'text-ink-2 hover:text-ink bg-bg-subtle'"
+            @click="selectLanguage(lang.code)"
+          >
+            {{ lang.name }}
+          </button>
+        </div>
         <button
           type="button"
-          class="flex-1 h-10 dt-btn-secondary text-sm font-medium cursor-pointer"
+          class="w-full h-10 dt-btn-secondary text-sm font-medium cursor-pointer"
           @click="mobileOpen = false; openConsult('contact')"
         >
           {{ $t('nav.consult') }}
@@ -258,10 +302,12 @@
 <script setup lang="ts">
 import {
   Bot,
+  Check,
   ChevronDown,
   Cpu,
   FileText,
   FolderKanban,
+  Globe,
   Grid2x2,
   Menu,
   MessageSquare,
@@ -273,9 +319,10 @@ import {
   Sun,
   X,
 } from 'lucide-vue-next'
+import { getSiteLocaleMeta, isZhLocale, SITE_LOCALES, type SiteLocaleCode } from '~/utils/locales'
 
 const route = useRoute()
-const { locale } = useI18n()
+const { locale, setLocale } = useI18n()
 const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const { isDark, toggleTheme } = useThemeMode()
@@ -283,24 +330,36 @@ const { openConsult } = useConsultModal()
 const { demoUrl, saasUrl, docsUrl } = useDooSite()
 
 const mobileOpen = ref(false)
-const activeMenu = ref<'products' | 'ai' | null>(null)
+const activeMenu = ref<'products' | 'ai' | 'lang' | null>(null)
 const navWrapRef = ref<HTMLElement | null>(null)
 let closeTimer: ReturnType<typeof setTimeout> | null = null
 
-const otherLocale = computed(() => (locale.value === 'zh' ? 'en' : 'zh'))
+const currentLocaleName = computed(() => getSiteLocaleMeta(locale.value).name)
 const isDocsInternal = computed(() => docsUrl.value.startsWith('/'))
 const isDocsActive = computed(() => route.path === '/docs' || route.path.startsWith('/docs/'))
-const switchLangTarget = computed(() => {
+
+async function selectLanguage(code: SiteLocaleCode) {
+  closeMenus()
   if (isDocsActive.value) {
+    await setLocale(code)
     const rest = route.path.replace(/^\/docs\/?/, '').replace(/\/+$/, '')
-    if (rest === 'en' || rest.startsWith('en/')) {
-      const zhSlug = rest.replace(/^en\/?/, '')
-      return zhSlug ? `/docs/${zhSlug}` : '/docs/'
+    const pureSlug = rest === 'en' ? '' : rest.replace(/^en\//, '')
+    const targetPath = isZhLocale(code)
+      ? (pureSlug ? `/docs/${pureSlug}` : '/docs/')
+      : (pureSlug ? `/docs/en/${pureSlug}` : '/docs/en/')
+    if (targetPath !== route.path) {
+      await navigateTo(targetPath)
     }
-    return rest ? `/docs/en/${rest}` : '/docs/en/'
+    return
   }
-  return switchLocalePath(otherLocale.value)
-})
+  const target = switchLocalePath(code)
+  if (target && target !== route.fullPath) {
+    await navigateTo(target)
+  }
+  else if (locale.value !== code) {
+    await setLocale(code)
+  }
+}
 
 const productMenu = [
   { to: '/product#workspace', title: 'navMenu.workspaceTitle', desc: 'navMenu.workspaceDesc', icon: FolderKanban },
@@ -323,6 +382,11 @@ function openMenu(name: 'products' | 'ai') {
   activeMenu.value = name
 }
 
+function toggleLangMenu() {
+  cancelClose()
+  activeMenu.value = activeMenu.value === 'lang' ? null : 'lang'
+}
+
 function scheduleClose() {
   cancelClose()
   closeTimer = setTimeout(() => {
@@ -343,7 +407,7 @@ function closeMenus() {
 }
 
 function isRouteActive(path: string) {
-  const clean = route.path.replace(/^\/(zh|en)/, '') || '/'
+  const clean = route.path.replace(/^\/(?:zh-CHT|zh|en|ja|ko|de|fr|ru|id)(?=\/|$)/, '') || '/'
   return clean === path
 }
 

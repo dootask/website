@@ -125,7 +125,7 @@
           {{ $t('price.compareTitle') }}
         </h2>
         <p class="sm:hidden text-center text-[12px] text-ink-3 mb-6">
-          {{ locale === 'en' ? 'Swipe horizontally to compare all plans →' : '左右滑动对比全部版本 →' }}
+          {{ $t('price.swipeHint') }}
         </p>
 
         <div class="rounded-2xl bg-surface border border-line overflow-x-auto dt-card-shadow">
@@ -213,7 +213,7 @@
 <script setup lang="ts">
 import { Check } from 'lucide-vue-next'
 
-const { t, tm, rt, locale } = useI18n()
+const { t, tm, rt } = useI18n()
 const { demoUrl, docsPath } = useDooSite()
 const { openConsult } = useConsultModal()
 

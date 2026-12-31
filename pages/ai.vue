@@ -128,7 +128,7 @@
 <script setup lang="ts">
 import { ArrowRight, Check, Sparkles } from 'lucide-vue-next'
 
-const { t, tm, rt, locale } = useI18n()
+const { t, tm, rt } = useI18n()
 const { demoUrl, docsPath } = useDooSite()
 const { openAssistant } = useAiAssistant()
 useSeoMeta({
@@ -181,27 +181,5 @@ const pillarMeta: Record<string, { id: string; light: string; dark: string; titl
   },
 }
 
-const modelList = computed(() => locale.value === 'en'
-  ? [
-      'Doo AI (Ready Out of the Box)',
-      'DeepSeek',
-      'OpenAI / GPT',
-      'Claude',
-      'Gemini',
-      'Alibaba Qwen',
-      'Zhipu GLM',
-      'Ollama (Local Private LLMs)',
-      'vLLM / OpenAI-Compatible API',
-    ]
-  : [
-      'Doo AI（开箱即用）',
-      'DeepSeek',
-      'OpenAI / GPT',
-      'Claude',
-      'Gemini',
-      '通义千问 Qwen',
-      '智谱 GLM',
-      'Ollama 本地私有模型',
-      'vLLM / OpenAI 兼容接口',
-    ])
+const modelList = computed(() => (tm('ai.modelList') as unknown[]).map(item => rt(item as string)))
 </script>

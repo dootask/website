@@ -8,9 +8,10 @@
 
 <script setup lang="ts">
 import { marked } from 'marked'
+import { isZhLocale } from '~/utils/locales'
 
 const { t, locale } = useI18n()
-const file = computed(() => (locale.value === 'en' ? '/privacy_en.md' : '/privacy.md'))
+const file = computed(() => (isZhLocale(locale.value) ? '/privacy.md' : '/privacy_en.md'))
 
 const { data: md } = await useFetch<string>(file, {
   responseType: 'text',

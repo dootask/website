@@ -1,0 +1,667 @@
+{
+  "brand": {
+    "name": "DooTask",
+    "tagline": "Ruang kerja kolaborasi self-hosted yang menyatukan proyek, chat, dokumen, dan AI dalam satu platform."
+  },
+  "seo": {
+    "homeTitle": "DooTask — Proyek, Chat, Dokumen & AI dalam Satu Ruang Kerja Self-Hosted",
+    "homeDesc": "Deploy di server perusahaan Anda sendiri dengan lisensi sekali bayar tanpa batas pengguna. Menggabungkan manajemen proyek, pesan instan, kolaborasi dokumen & PPT AI, karyawan AI khusus, persetujuan, dan OKR dengan kendali data penuh.",
+    "productTitle": "Ringkasan Produk — DooTask",
+    "productDesc": "Pelajari manajemen proyek, pesan tim, cloud drive, persetujuan, OKR, CRM, ekosistem aplikasi, dan keamanan self-hosted enterprise DooTask.",
+    "aiTitle": "Kemampuan AI — DooTask",
+    "aiDesc": "Kenali Karyawan AI khusus DooTask, pembuatan PPT bisnis sekali klik, perapian tabel & grafik Excel otomatis, dan Asisten AI di semua perangkat.",
+    "priceTitle": "Harga — DooTask",
+    "priceDesc": "Harga lisensi sekali bayar yang transparan: Open Source ¥0, Basic ¥8,888, Pro ¥18,888 tanpa batas pengguna, mendukung deployment privat dan kustomisasi merek.",
+    "downloadTitle": "Unduh — DooTask",
+    "downloadDesc": "Unduh aplikasi DooTask untuk macOS, Windows, Linux, iOS, dan Android, serta lihat catatan rilis versi terbaru.",
+    "logTitle": "Catatan Rilis — DooTask",
+    "logDesc": "Pantau setiap pembaruan fitur utama dan peningkatan versi terbaru dari DooTask.",
+    "aboutTitle": "Tentang Kami — DooTask",
+    "aboutDesc": "Kenali tim di balik DooTask dan visi kami untuk menghadirkan ruang kerja modern yang aman, privat, dan siap pakai bagi setiap perusahaan.",
+    "privacyTitle": "Kebijakan Privasi — DooTask",
+    "cookieTitle": "Kebijakan Cookie — DooTask"
+  },
+  "nav": {
+    "product": "Produk",
+    "ai": "AI",
+    "appstore": "App Store",
+    "visitAppstore": "Buka App Store",
+    "price": "Harga",
+    "download": "Unduh",
+    "docs": "Dokumen",
+    "saas": "Cloud",
+    "consult": "Minta Demo",
+    "tryFree": "Coba Demo",
+    "switchTheme": "Ganti tema",
+    "switchLang": "Indonesia"
+  },
+  "navMenu": {
+    "workspaceTitle": "Dasbor & Manajemen Proyek",
+    "workspaceDesc": "Tampilan daftar, matriks, papan Kanban, dan linimasa Gantt yang tersinkronisasi real-time",
+    "imTitle": "Pesan Instan Tim",
+    "imDesc": "Grup proyek otomatis, ubah pesan jadi tugas dan pengingat dalam satu klik",
+    "filesTitle": "Cloud Drive & Editor Lengkap",
+    "filesDesc": "Kolaborasi real-time untuk Word, Excel, PPT, peta pikiran, dan diagram alir",
+    "appsTitle": "Ekosistem Aplikasi & Ekstensi",
+    "appsDesc": "100+ aplikasi resmi & komunitas untuk persetujuan, CRM, kontrak, hingga QA",
+    "securityTitle": "Self-Hosting & Keamanan",
+    "securityDesc": "Siap untuk intranet offline, sinkronisasi LDAP/AD, dan kustomisasi white-label",
+    "clientsTitle": "Aplikasi Lintas Platform",
+    "clientsDesc": "Web, macOS, Windows, Linux, iOS, dan Android",
+    "aiEmpTitle": "Tim Karyawan AI",
+    "aiEmpDesc": "Asisten berbasis peran yang proaktif memantau proyek, laporan, dan operasional",
+    "aiPptTitle": "Dokumen & PPT Berbasis AI",
+    "aiPptDesc": "Sempurnakan dokumen, percantik tabel & grafik, serta buat PPT bisnis sekali klik",
+    "aiAsstTitle": "Asisten AI & Ringkasan Pagi",
+    "aiAsstDesc": "Ringkasan harian otomatis dan tanya jawab lintas proyek dengan kartu aksi cepat",
+    "aiModelsTitle": "Bebas Pilih Model AI",
+    "aiModelsDesc": "Siap pakai dengan model bawaan atau hubungkan DeepSeek, OpenAI, Claude & Ollama lokal"
+  },
+  "home": {
+    "announcements": [
+      { "tag": "NEW", "text": "DooTask v1.13 Rilis · Notifikasi Privasi Aplikasi, FCM & Pemanggilan Plugin MCP", "to": "/log" },
+      { "tag": "APPS", "text": "Pembaruan App Store · 100+ Aplikasi Resmi & Komunitas untuk Desktop & Mobile", "to": "/product#apps" },
+      { "tag": "NEW", "text": "Bidang Kustom Tugas · Konfigurasi Tingkat Global & Proyek", "to": "/docs/guide/tasks" },
+      { "tag": "AI", "text": "Kolaborasi Dokumen AI Lengkap & Karyawan AI Khusus", "to": "/ai" }
+    ],
+    "heroTitleLine1": "Kolaborasi Tim & AI,",
+    "heroTitleLine2": "Semua di Satu Tempat.",
+    "heroSub": "Satukan manajemen proyek, pesan tim, dokumen online, dan karyawan AI khusus. Deploy di server Anda sendiri dengan lisensi sekali bayar tanpa batas pengguna.",
+    "ctaPrimary": "Coba Demo Online",
+    "ctaSecondary": "Jadwalkan Demo Privat",
+    "heroFootnote": "Mendukung self-hosting open source · Lisensi Pro sekali bayar tanpa biaya per pengguna · Web / Desktop / Mobile",
+    "heroTabs": {
+      "live": "Tur Otomatis",
+      "dashboard": "Dasbor",
+      "kanban": "Papan Kanban",
+      "gantt": "Gantt",
+      "im": "Chat Tim",
+      "ai": "Pusat AI"
+    },
+    "metrics": [
+      { "val": "10,000+", "label": "Instance self-hosted perusahaan" },
+      { "val": "100+", "label": "Aplikasi resmi & komunitas" },
+      { "val": "5 Platform", "label": "Web / Mac / Win / iOS / Android" },
+      { "val": "100%", "label": "Data tersimpan di server Anda" }
+    ],
+    "trustCaption": "Dipercaya oleh tim manufaktur, R&D, konsultan, pemerintahan, dan perusahaan teknologi",
+    "flowEyebrow": "Alur Kerja Terpadu",
+    "flowTitle": "Dulu butuh 5 aplikasi terpisah,\nkini tuntas dalam satu alur.",
+    "flowSub": "Hubungkan diskusi, penjadwalan, dokumen, dan laporan eksekutif dalam satu garis lurus tanpa salin-tempel antar aplikasi.",
+    "flowSteps": [
+      {
+        "title": "01 · Ubah keputusan di chat jadi tugas dalam satu klik",
+        "desc": "Tak perlu tangkapan layar atau meneruskan ulang. Klik kanan pesan apa pun untuk menjadikannya tugas resmi dengan penanggung jawab atau pengingat terjadwal.",
+        "key": "im"
+      },
+      {
+        "title": "02 · Papan Kanban & jadwal tersinkronisasi otomatis",
+        "desc": "Status tugas, penanggung jawab, dan tenggat waktu selalu sinkron di papan Kanban, linimasa Gantt, dan dasbor tim sehingga progres serta risiko langsung terlihat.",
+        "key": "workflow"
+      },
+      {
+        "title": "03 · Dokumen online & Asisten AI berkolaborasi langsung",
+        "desc": "Buka dokumen proyek dan panggil Asisten AI yang otomatis memahami konteks dokumen untuk meringkas poin penting, memoles tulisan, atau mengekstrak daftar tindak lanjut.",
+        "key": "ppt"
+      }
+    ],
+    "aiEyebrow": "Pusat AI DooTask",
+    "aiTitle": "Hadirkan karyawan AI\nlangsung ke alur kerja Anda.",
+    "aiSub": "Bukan sekadar menyalin teks ke chatbot eksternal. Tempatkan tim AI khusus perusahaan langsung di dalam proyek, chat, dokumen, dan PPT — termasuk dukungan model lokal di intranet.",
+    "aiBtnPrimary": "Jelajahi Kemampuan AI",
+    "aiBtnSecondary": "Baca Panduan AI",
+    "aiTabs": {
+      "ppt": "Dokumen & PPT AI",
+      "employees": "Karyawan AI",
+      "doc": "Tampilan Dokumen",
+      "brief": "Ringkasan Pagi AI",
+      "models": "Multi Model AI"
+    },
+    "aiTabCaptions": {
+      "ppt": "Jendela desktop interaktif 1:1: klik daftar slide di kiri, ganti 4 tema bisnis, atau terapkan diff revisi merah/hijau dari Asisten AI di kanan",
+      "employees": "Panel karyawan Pusat AI: aktifkan spesialis pemantau proyek, ahli dokumen, customer success, hingga agen Ollama lokal sesuai peran",
+      "doc": "Dokumen online + Asisten AI mengambang: otomatis membaca konteks dokumen untuk poles teks, ringkas isi, atau buat tugas & PPT",
+      "brief": "Ringkasan Pagi AI: setiap hari merangkum tugas terlambat, tenggat hari ini, dan tindak lanjut di chat dengan kartu klik langsung",
+      "models": "Manajemen penyedia model: Doo AI siap pakai serta integrasi bebas dengan DeepSeek, ChatGPT, Claude, Gemini & Ollama lokal"
+    },
+    "bentoEyebrow": "Platform Enterprise Lengkap",
+    "bentoTitle": "Satu ruang kerja untuk\nsemua kebutuhan harian tim.",
+    "bentoSub": "Setiap fitur dirancang dari skenario kerja nyata — tanpa tagihan SaaS berlapis, seluruh tim langsung siap bekerja.",
+    "bentoLink": "Lihat tur produk lengkap",
+    "bentoCards": [
+      {
+        "title": "Dasbor Global & Tampilan Multidimensi",
+        "desc": "Beralih instan antara daftar, matriks prioritas, Kanban, Gantt, dan beban kerja departemen tanpa perlu mengecek chat satu per satu.",
+        "tag": "Manajemen Proyek"
+      },
+      {
+        "title": "Cloud Drive & Editor Office Lengkap",
+        "desc": "Kelola file pribadi, bersama, dan kolaborasi dengan editor bawaan Word, Excel, PPT, diagram Draw.io, serta peta pikiran Minder.",
+        "tag": "Dokumen Cloud"
+      },
+      {
+        "title": "Penyelarasan OKR & Evaluasi Berkala",
+        "desc": "Selaraskan sasaran perusahaan, departemen, hingga individu dengan pelacakan KR terukur dan tinjauan capaian tiap periode.",
+        "tag": "Manajemen Target"
+      },
+      {
+        "title": "Pusat Persetujuan Visual",
+        "desc": "Rancang alur cuti, reimburse, pengadaan, kontrak, dan stempel secara fleksibel dengan kartu persetujuan langsung di chat dan ponsel.",
+        "tag": "Otomasi Alur"
+      },
+      {
+        "title": "Pencarian Semantik AI Lintas Ruang Kerja",
+        "desc": "Didukung mesin pencarian vektor Manticore untuk menemukan chat, tugas, anggota, hingga isi dokumen menggunakan bahasa alami dalam hitungan milidetik.",
+        "tag": "Pencarian AI"
+      },
+      {
+        "title": "100+ Aplikasi Bisnis Modular",
+        "desc": "Aktifkan persetujuan, CRM, kontrak, reimburse, HR, perangkat dev, hingga QMS dari App Store — responsif di desktop & mobile, sembunyikan kapan saja.",
+        "tag": "Ekosistem"
+      }
+    ],
+    "ecoEyebrow": "Ekosistem Aplikasi Terbuka",
+    "ecoTitle": "100+ aplikasi resmi & komunitas,\naktifkan sesuai kebutuhan.",
+    "ecoSub": "Mencakup 14 kategori bisnis mulai dari kolaborasi, CRM, HR, keuangan, rekayasa, hingga manufaktur — pasang sekali klik atau kembangkan dengan SDK aplikasi mikro.",
+    "ecoLink": "Lihat Dokumentasi Aplikasi",
+    "storiesEyebrow": "Penerapan Nyata",
+    "storiesTitle": "Bagaimana berbagai tim\nmenjalankan bisnis di DooTask.",
+    "storiesLink": "Lihat Harga",
+    "stories": [
+      {
+        "org": "Tim Produk & Rekayasa",
+        "headline": "Satukan backlog, papan sprint, jadwal rilis Gantt, dan diagram arsitektur dengan keterlacakan penuh.",
+        "metrics": ["Siklus rilis 35% lebih cepat", "Penjadwalan Gantt multi-proyek", "Notifikasi otomatis Git / Webhook"],
+        "tags": "Proyek · Gantt · Draw.io · Alur Tugas"
+      },
+      {
+        "org": "Perusahaan Konsultan & Delivery",
+        "headline": "Peluang CRM klien, milestone proyek, persetujuan biaya, dan dek PPT laporan AI tersimpan rapi di satu sistem.",
+        "metrics": ["Menggantikan 5+ SaaS per pengguna", "File klien terpusat dan aman", "Buat PPT ulasan AI sekali klik"],
+        "tags": "CRM · Persetujuan · Slide AI · Cloud Drive"
+      },
+      {
+        "org": "Enterprise, Kampus & Intranet Privat",
+        "headline": "Berjalan sepenuhnya offline di intranet dengan model Ollama lokal, sinkronisasi LDAP, dan kedaulatan data 100%.",
+        "metrics": ["100% data tetap di jaringan internal", "Kustomisasi logo & domain perusahaan", "Lisensi sekali bayar, pengguna tak terbatas"],
+        "tags": "Docker Self-Host · LLM Lokal · White-Label · Open Source"
+      }
+    ],
+    "priceEyebrow": "Harga Transparan Sekali Bayar",
+    "priceTitle": "Coba online dulu, beli sekali saat cocok.",
+    "priceSub": "Tinggalkan biaya langganan tahunan per pengguna — kembangkan tim Anda tanpa membengkakkan anggaran.",
+    "priceLink": "Bandingkan semua paket",
+    "faqEyebrow": "Pertanyaan Umum",
+    "faqTitle": "Pertanyaan yang paling sering\ndiajukan pimpinan & tim IT.",
+    "faqs": [
+      {
+        "q": "Apakah DooTask ditagih per pengguna setiap tahun, atau lisensi sekali bayar?",
+        "a": "Edisi komersial menggunakan lisensi sekali bayar yang transparan: Basic ¥8,888 (hingga 10 pengguna) dan Pro ¥18,888 tanpa batas pengguna, proyek, maupun tugas — tanpa biaya perpanjangan tahunan per kursi."
+      },
+      {
+        "q": "Apakah semua data benar-benar tersimpan di server kami sendiri? Mendukung intranet offline penuh?",
+        "a": "Ya. Seluruh riwayat chat, data tugas, dokumen cloud, dan catatan persetujuan tersimpan sepenuhnya di server cloud atau ruang server Anda. Mendukung deployment Docker sekali klik serta paket instalasi dan lisensi offline intranet penuh."
+      },
+      {
+        "q": "Apakah fitur AI aman untuk data rahasia? Bisakah menggunakan model AI privat kami sendiri?",
+        "a": "Tentu saja. Pusat AI DooTask mendukung konfigurasi model secara bebas. Anda dapat memakai model terkelola siap pakai, menghubungkan DeepSeek, Qwen, OpenAI, Claude, atau menjalankan model privat Ollama / vLLM di server GPU intranet agar data sensitif tidak pernah keluar jaringan."
+      },
+      {
+        "q": "Apakah instalasi dan pembaruan rutin rumit? Perlu tim DevOps khusus?",
+        "a": "Tidak perlu. Instalasi berbasis kontainer selesai dalam 5 menit lewat perintah resmi, dan pembaruan versi berikutnya dapat dilakukan langsung dari panel admin web dengan pencadangan database otomatis sebelum upgrade."
+      },
+      {
+        "q": "Bisakah kami mencoba seluruh fitur sebelum memutuskan membeli?",
+        "a": "Sangat bisa. Anda dapat langsung membuka Demo Online tanpa instalasi, memasang edisi Open Source gratis (hingga 3 pengguna) di server Anda sendiri, atau meminta lingkungan uji coba 7 hari tanpa instalasi dari tim kami."
+      }
+    ],
+    "ctaTitle": "Berikan tim Anda ruang kerja\nyang benar-benar milik sendiri.",
+    "ctaSub": "Jelajahi demo online dalam 1 menit, atau konsultasikan rencana deployment privat bersama tim kami.",
+    "ctaBtnPrimary": "Coba Demo Online",
+    "ctaBtnSecondary": "Jadwalkan Demo Privat"
+  },
+  "product": {
+    "heroTitle": "Satu Ruang Kerja Terpadu untuk Seluruh Kolaborasi Tim",
+    "heroSub": "Berhenti berpindah-pindah antar aplikasi terpisah. Satukan manajemen proyek, komunikasi harian, dokumen lengkap, ekosistem aplikasi, dan keamanan self-hosted dalam satu platform.",
+    "modules": {
+      "dashboard": {
+        "eyebrow": "Dasbor Global",
+        "title": "Buka Beranda, Langsung Tahu Prioritas Hari Ini",
+        "desc": "Beralih mulus antara tampilan daftar, matriks prioritas, dan ringkasan departemen — dipadukan dengan Ringkasan Pagi AI agar manajer melihat progres serta risiko keterlambatan tanpa menelusuri chat."
+      },
+      "projects": {
+        "eyebrow": "Proyek & Tugas",
+        "title": "Kanban, Gantt & Serah Terima Tugas yang Terlacak Jelas",
+        "desc": "Pindah seketika antara papan Kanban, tabel berkelompok, linimasa Gantt, dan alur kerja kustom; dilengkapi filter multi-kondisi, jejak serah terima, serta templat lintas proyek."
+      },
+      "im": {
+        "eyebrow": "Pesan Instan Tim",
+        "title": "Komunikasi Terhubung Langsung dengan Eksekusi",
+        "desc": "Setiap proyek dan tugas otomatis memiliki grup sendiri. Ubah pesan menjadi pengingat tugas, teruskan gabungan pesan, edit pesan yang ditarik, dan biarkan Karyawan AI merangkum progres langsung di grup."
+      },
+      "files": {
+        "eyebrow": "Cloud Drive & Dokumen",
+        "title": "Pengetahuan Perusahaan Terpusat, Bisa Diedit di Mana Saja",
+        "desc": "Pisahkan file pribadi, bersama, dan kolaborasi dengan unggahan lanjut (resumable) untuk file besar serta mount WebDAV lokal. Dilengkapi OnlyOffice, diagram Draw.io, dan peta pikiran Minder."
+      },
+      "dark": {
+        "eyebrow": "Lintas Perangkat & Tema",
+        "title": "Pengalaman Konsisten dengan Mode Terang & Gelap",
+        "desc": "Dirancang ulang menyeluruh untuk Web, aplikasi desktop multi-tab, dan aplikasi mobile native dengan mode gelap yang nyaman di mata serta notifikasi push instan."
+      }
+    },
+    "appsTitle": "100+ Aplikasi Resmi & Komunitas — Aktifkan yang Anda Butuhkan",
+    "appsSub": "App Store bawaan yang mencakup 14 kategori bisnis untuk desktop dan mobile — pasang sekali klik atau sembunyikan modul yang belum digunakan kapan saja.",
+    "apps": [
+      { "name": "Pusat AI & Basis Pengetahuan", "desc": "Kelola karyawan AI, penyedia model, pengeditan dokumen AI, serta wiki pengetahuan perusahaan." },
+      { "name": "Persetujuan & Target OKR", "desc": "Alur persetujuan cuti, reimburse, dan pengadaan yang fleksibel bersama pelacakan OKR terukur." },
+      { "name": "Pencarian Semantik & Federasi", "desc": "Temukan chat, tugas, isi dokumen, dan data aplikasi terpasang dalam hitungan milidetik." },
+      { "name": "CRM, Kontrak & Tiket Layanan", "desc": "Kelola prospek, penawaran, kontrak, dan tiket purnajual yang terhubung langsung ke proyek delivery." },
+      { "name": "Reimburse, Stempel & Keuangan", "desc": "Klaim biaya, alokasi anggaran, pengajuan stempel, dan langganan tercatat rapi dengan isolasi hak akses ketat." },
+      { "name": "HR, Aset & Operasional Umum", "desc": "Direktori karyawan, rekrutmen, KPI & slip gaji, inventaris aset, kendaraan dinas, dan reservasi ruang rapat." },
+      { "name": "Rekayasa & Kualitas Manufaktur", "desc": "Manajemen pengujian, pelacakan error, debugging API, serta BOM, QMS, pelacakan batch, dan inspeksi lapangan." },
+      { "name": "Diagram, Formulir & Tabel Multi-View", "desc": "Draw.io, peta pikiran Minder, formulir online, dan tabel database fleksibel langsung di dalam ruang kerja." }
+    ],
+    "appShowcases": [
+      { "title": "Manajemen OKR", "desc": "Selaraskan sasaran perusahaan, departemen, dan individu dengan evaluasi capaian KR." },
+      { "title": "Pusat Persetujuan", "desc": "Alur persetujuan cuti, reimburse, stempel, dan kontrak lewat kartu chat dan tanda tangan mobile." },
+      { "title": "Pipeline CRM", "desc": "Pantau prospek, riwayat tindak lanjut, nilai transaksi, dan hubungkan ke tugas proyek dalam satu klik." },
+      { "title": "Manajemen Aset Tetap", "desc": "Kontrol penuh siklus hidup perangkat, status pemakaian, peringatan stok habis pakai, hingga audit rutin." },
+      { "title": "Evaluasi KPI", "desc": "Alur penilaian mandiri, evaluasi atasan, hingga arsip HR secara transparan beserta rekap skor." },
+      { "title": "Pencarian Semantik AI", "desc": "Pencarian vektor & teks penuh lintas tugas, proyek, grup chat, dan isi dokumen dengan ringkasan AI." }
+    ],
+    "securityTitle": "Dikelola di Server Sendiri, Andal untuk Jangka Panjang",
+    "securityItems": [
+      { "title": "Siap Intranet & Offline Penuh", "desc": "Berjalan stabil di cloud privat, ruang server mandiri, atau intranet tanpa internet — data inti tak pernah keluar perusahaan." },
+      { "title": "Upgrade Web Sekali Klik yang Aman", "desc": "Admin dapat memperbarui sistem langsung dari browser dengan pencadangan database otomatis sebelum setiap pembaruan." },
+      { "title": "Branding Perusahaan & Kontrol Akses", "desc": "Ganti logo dan nama sesuai merek perusahaan, integrasikan direktori LDAP / AD, dan cabut akses karyawan keluar seketika." }
+    ]
+  },
+  "ai": {
+    "heroTitle": "Integrasikan AI Langsung ke Proses Bisnis Harian",
+    "heroSub": "Tinggalkan kebiasaan menyalin teks ke chatbot luar. Hadirkan karyawan AI khusus, pembuat PPT otomatis, dan asisten dokumen langsung di dalam ruang kerja Anda.",
+    "pillars": [
+      {
+        "eyebrow": "Karyawan AI Khusus",
+        "title": "Dikonfigurasi per Peran untuk Proaktif Memantau Proyek & Laporan",
+        "desc": "Buat karyawan AI khusus untuk tim pengembangan, delivery, customer success, atau administrasi. Ia mengingat aturan tim Anda, mengirim ringkasan pagi dan peringatan keterlambatan tepat waktu, serta membantu memecah tugas di dalam proyek.",
+        "points": [
+          "Tiga tingkat batas izin (Hanya Baca / Konfirmasi Otomatis / Akses Penuh) agar tetap terkendali",
+          "Statistik penggunaan harian dan kuota per anggota yang transparan",
+          "Notifikasi proaktif terjadwal dan kartu saran yang bisa diterapkan sekali klik"
+        ],
+        "imgKey": "employee"
+      },
+      {
+        "eyebrow": "PPT & Revisi Dokumen AI Sekali Klik",
+        "title": "Buat PPT Bisnis, Edit Word & Excel Langsung di Tempat",
+        "desc": "Ubah catatan proyek dan rapat menjadi dek PPT bisnis multi-slide dalam sekali klik; buka Word atau Excel untuk merapikan tabel, menyisipkan grafik, dan meninjau perubahan merah/hijau tanpa ekspor ulang.",
+        "points": [
+          "Buat presentasi bisnis (PPTX) multi-slide dengan 7+ tema siap edit ulang",
+          "Edit Word / Excel langsung tanpa merusak format, buat grafik otomatis, dan dukung Ctrl+Z",
+          "Pilih node di diagram Draw.io atau peta pikiran Minder agar AI memperluas alur & cabang"
+        ],
+        "imgKey": "ppt"
+      },
+      {
+        "eyebrow": "Kebebasan Model & AI Privat Intranet",
+        "title": "Kelola Model Cloud & Ollama Lokal dalam Satu Pusat",
+        "desc": "Admin dapat mengatur Doo AI siap pakai bersama DeepSeek, ChatGPT, Claude, Gemini, Qwen, atau model privat Ollama di jaringan internal dengan pengaturan visibilitas per departemen.",
+        "points": [
+          "Gunakan API Key sendiri dan pilihkan model paling tepat untuk tiap karyawan AI",
+          "Model privat Ollama / vLLM di intranet menjaga dokumen dan chat sensitif 100% tetap internal",
+          "Pantau konsumsi token dan kuota seluruh tim secara real-time"
+        ],
+        "imgKey": "excel"
+      },
+      {
+        "eyebrow": "Asisten AI Siaga & Ringkasan Pagi",
+        "title": "Paham Bisnis & Progres, Menyajikan Prioritas Setiap Hari",
+        "desc": "Dilengkapi basis pengetahuan produk dan pencarian lintas proyek. Kirim “Ringkasan Pagi” terjadwal berisi tugas terlambat serta tenggat dekat, atau panggil dari halaman mana pun untuk tanya jawab dan pemecahan tugas.",
+        "points": [
+          "Kartu tugas terstruktur untuk langsung menuju proyek atau membuat tugas baru",
+          "Mendukung model siap pakai, model cloud komersial, maupun model privat internal",
+          "Kontrol granular oleh admin atas ketersediaan tiap model bagi anggota"
+        ],
+        "imgKey": "assistant"
+      }
+    ],
+    "modelsTitle": "Kebebasan Model: Praktis Dipakai Sekaligus Menjaga Privasi",
+    "modelsSub": "Langsung mulai dengan model terkelola tanpa konfigurasi rumit, atau hubungkan model cloud populer dan Ollama / vLLM privat di jaringan perusahaan.",
+    "modelList": [
+      "Doo AI (Siap Pakai)",
+      "DeepSeek",
+      "OpenAI / GPT",
+      "Claude",
+      "Gemini",
+      "Alibaba Qwen",
+      "Zhipu GLM",
+      "Ollama (LLM Privat Lokal)",
+      "vLLM / API Kompatibel OpenAI"
+    ]
+  },
+  "price": {
+    "heroTitle": "Skema Lisensi Sekali Bayar yang Jelas",
+    "heroSub": "Coba online dulu dan bayar sekali saat Anda yakin. Bebas biaya tahunan per pengguna — makin besar tim Anda, makin hemat biayanya.",
+    "recommended": "Pilihan Populer",
+    "plans": {
+      "open": {
+        "name": "Open Source",
+        "price": "¥0",
+        "unit": "Gratis selamanya · Hingga 3 pengguna",
+        "desc": "Ideal untuk individu atau tim kecil yang ingin mencoba self-hosting tanpa biaya.",
+        "cta": "Baca Panduan Deploy",
+        "features": [
+          "Mendukung deployment self-hosted privat",
+          "Fitur inti proyek, chat & cloud drive lengkap",
+          "Dukungan penuh Web / Desktop / Mobile",
+          "Kode sumber terbuka & dukungan komunitas"
+        ]
+      },
+      "basic": {
+        "name": "Basic",
+        "price": "¥8,888",
+        "unit": "Sekali bayar · Hingga 10 pengguna",
+        "desc": "Cocok untuk startup yang memerlukan panduan instalasi 1-on-1 dan dukungan resmi.",
+        "cta": "Hubungi Penjualan",
+        "features": [
+          "Semua fitur edisi Open Source",
+          "Mendukung server lokal privat & cloud pribadi",
+          "Dukungan teknis resmi 1-on-1 & bantuan deployment",
+          "Manajer akun khusus, mudah upgrade ke Pro dengan selisih harga"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "¥18,888",
+        "unit": "Sekali bayar · Pengguna tak terbatas",
+        "desc": "Pilihan utama perusahaan berkembang & enterprise — fitur penuh tanpa biaya tambahan per anggota.",
+        "cta": "Dapatkan Lisensi Pro",
+        "features": [
+          "Semua fitur edisi Basic",
+          "Jumlah pengguna, proyek & tugas tanpa batas",
+          "Seluruh aplikasi enterprise & ekosistem AI terbuka penuh",
+          "Akses kode sumber untuk kustomisasi & integrasi sistem internal",
+          "Manajer akun khusus + bonus 1 tahun layanan prioritas"
+        ]
+      }
+    },
+    "customTitle": "Butuh Kustomisasi Merek, Integrasi ERP/OA, atau Uji Coba Tanpa Instalasi?",
+    "customSub": "Kami menyediakan solusi white-label enterprise, integrasi sistem pihak ketiga, serta uji coba online 7 hari tanpa instalasi.",
+    "customTrial": "Uji Coba 7 Hari",
+    "customConsult": "Minta Penawaran Kustom",
+    "compareTitle": "Perbandingan Paket",
+    "compareCols": ["Modul Fitur", "Open Source", "Basic", "Pro", "Kustom"],
+    "compareGroups": [
+      {
+        "title": "Deployment, Kapasitas & Lisensi",
+        "rows": [
+          ["Jumlah pengguna", "Hingga 3", "Hingga 10", "Tak terbatas", "Tak terbatas"],
+          ["Jumlah proyek, tugas & pesan", "Tak terbatas", "Tak terbatas", "Tak terbatas", "Tak terbatas"],
+          ["Deployment privat Docker sekali klik", "Termasuk", "Termasuk", "Termasuk", "Termasuk"],
+          ["Deployment intranet offline penuh", "Termasuk", "Termasuk", "Termasuk", "Termasuk"],
+          ["Manajemen lisensi online & offline intranet", "—", "Termasuk", "Termasuk", "Termasuk"],
+          ["Upgrade sekali klik via web & backup otomatis", "Termasuk", "Termasuk", "Termasuk", "Termasuk"],
+          ["Kustomisasi logo & nama halaman login", "—", "—", "Termasuk", "White-Label Penuh"]
+        ]
+      },
+      {
+        "title": "Manajemen Proyek & Kolaborasi Tim",
+        "rows": [
+          ["Proyek multi-tampilan (Daftar / Kanban / Gantt / Kalender / Matriks)", "Termasuk", "Termasuk", "Termasuk", "Termasuk"],
+          ["Subtugas, dependensi, alur kerja & penugasan departemen", "Termasuk", "Termasuk", "Termasuk", "Termasuk"],
+          ["Pesan tim (Grup / DM / To-Do dari Chat / Suara & Video)", "Termasuk", "Termasuk", "Termasuk", "Termasuk"],
+          ["Cloud Drive, unggah lanjut >1GB & mount lokal WebDAV", "Termasuk", "Termasuk", "Termasuk", "Termasuk"],
+          ["Dokumen kolaboratif (Rich Text / OnlyOffice / Draw.io / Peta Pikiran)", "Termasuk", "Termasuk", "Termasuk", "Termasuk"],
+          ["Struktur departemen, hak akses peran, laporan kerja & absensi", "Termasuk", "Termasuk", "Termasuk", "Termasuk"]
+        ]
+      },
+      {
+        "title": "Pusat AI & Agen",
+        "rows": [
+          ["Asisten AI (Tanya jawab lintas proyek / Pecah tugas / Edit Diff)", "Termasuk", "Termasuk", "Akses Penuh", "Integrasi Kustom"],
+          ["Karyawan AI Khusus (Memori peran / 3 tingkat izin / Ringkasan pagi)", "Termasuk", "Termasuk", "Akses Penuh", "Integrasi Kustom"],
+          ["Pembuatan PPT bisnis AI sekali klik (7+ tema & kustom)", "Termasuk", "Termasuk", "Akses Penuh", "Templat Kustom"],
+          ["Konfigurasi multi-model (DeepSeek / OpenAI / Claude / Ollama lokal)", "Termasuk", "Termasuk", "Akses Penuh", "Penyesuaian Privat"],
+          ["Integrasi alat MCP, pemanggilan plugin & statistik kuota anggota", "Termasuk", "Termasuk", "Akses Penuh", "Toolchain Kustom"]
+        ]
+      },
+      {
+        "title": "Aplikasi Enterprise & Ekstensi Terbuka",
+        "rows": [
+          ["App Store & 100+ aplikasi modular (Persetujuan / OKR / CRM / Kontrak / QMS)", "Dasar", "Termasuk", "Akses Penuh", "Aplikasi Kustom"],
+          ["Pencarian semantik vektor Manticore seluruh situs", "Termasuk", "Termasuk", "Termasuk", "Termasuk"],
+          ["Sinkronisasi direktori SSO LDAP / AD", "Termasuk", "Termasuk", "Termasuk", "SSO / OIDC Kustom"],
+          ["Notifikasi push multi-vendor & FCM dengan mode privasi", "Termasuk", "Termasuk", "Termasuk", "Termasuk"],
+          ["REST API terbuka, Personal Access Token (PAT) & SDK Aplikasi Mikro", "Termasuk", "Termasuk", "Akses Penuh", "Pendampingan"],
+          ["Kode sumber terbuka untuk pengembangan lanjutan", "Termasuk", "Termasuk", "Akses Penuh", "Dukungan Khusus"]
+        ]
+      },
+      {
+        "title": "Aplikasi Klien & Dukungan Layanan",
+        "rows": [
+          ["Semua platform (Web / macOS / Windows / Linux / iOS / Android)", "Termasuk", "Termasuk", "Termasuk", "Build & Sign Mandiri"],
+          ["Aplikasi desktop multi-tab & jendela aplikasi mikro terpisah", "Termasuk", "Termasuk", "Termasuk", "Termasuk"],
+          ["Dukungan teknis 1-on-1 & manajer akun khusus", "Komunitas", "Termasuk", "Termasuk + 1 Thn VIP", "Tim Khusus"],
+          ["Integrasi mendalam ERP / OA / HR & pengembangan kustom", "—", "—", "Sesuai Evaluasi", "Delivery Turnkey"]
+        ]
+      }
+    ],
+    "welfareTitle": "Program Dukungan Pendidikan, Nirlaba & Kreator",
+    "welfareSub": "Kami berkomitmen mendukung civitas akademika, organisasi nirlaba, dan kreator konten berkualitas.",
+    "welfareItems": [
+      {
+        "title": "Diskon Pendidikan · 50%",
+        "desc": "Mahasiswa dan pengajar terverifikasi dengan email akademik atau kartu identitas berhak atas diskon 50% untuk DooTask Pro.",
+        "cta": "Ajukan Diskon Pendidikan"
+      },
+      {
+        "title": "Organisasi Nirlaba · 50%",
+        "desc": "Organisasi nirlaba terdaftar berhak mendapatkan potongan 50% lisensi Pro untuk mendukung kolaborasi sosial.",
+        "cta": "Ajukan Diskon Nirlaba"
+      },
+      {
+        "title": "Kreator · Lisensi Pro Gratis",
+        "desc": "Bagikan konten berkualitas dengan tagar #DooTask (≥ 40 suka & dipertahankan 3 bulan) untuk menukar akses Pro hingga lisensi seumur hidup.",
+        "cta": "Kirim Konten"
+      }
+    ],
+    "swipeHint": "Geser ke kanan/kiri untuk membandingkan semua paket →"
+  },
+  "download": {
+    "heroTitle": "Unduh Aplikasi DooTask",
+    "heroSub": "Tetap tersinkronisasi real-time di web, komputer, dan ponsel untuk kolaborasi lancar di mana saja.",
+    "detectedPrefix": "Perangkat Anda terdeteksi:",
+    "recommendedBtn": "Unduh Versi Rekomendasi",
+    "platforms": {
+      "mac": { "name": "macOS", "desc": "Ruang kerja multi-tab & jendela aplikasi terpisah, lengkap dengan tangkapan layar & ekspor PDF" },
+      "win": { "name": "Windows", "desc": "Aplikasi desktop native dengan notifikasi instan dan pintasan file lokal" },
+      "linux": { "name": "Linux", "desc": "Paket ringan dan stabil untuk arsitektur desktop x64 dan ARM64" },
+      "ios": { "name": "iOS", "desc": "Rilis resmi App Store dengan gestur mulus dan notifikasi push native" },
+      "android": { "name": "Android", "desc": "Aplikasi native generasi baru dengan notifikasi latar belakang lintas vendor yang andal" }
+    },
+    "macArm": "Apple Silicon (ARM64)",
+    "macIntel": "Intel (x64)",
+    "winX64": "Windows x64",
+    "winArm": "Windows ARM64",
+    "linuxX64": "Linux x64",
+    "linuxArm": "Linux ARM64",
+    "iosStore": "Buka App Store",
+    "iosScan": "Pindai QR iOS",
+    "androidApk": "Unduh APK Langsung",
+    "allReleases": "Lihat semua rilis di GitHub",
+    "serverCardTitle": "Ingin Deploy Server untuk Perusahaan?",
+    "serverCardDesc": "Mendukung instalasi Docker sekali klik dan paket offline intranet — aktif di server Anda dalam 5 menit.",
+    "serverCardBtn": "Baca Panduan Deployment",
+    "changelogTitle": "Pembaruan Terbaru",
+    "changelogMore": "Lihat catatan rilis lengkap"
+  },
+  "log": {
+    "title": "Catatan Rilis",
+    "sub": "Setiap peningkatan fitur dan tonggak pembaruan penting di DooTask.",
+    "loading": "Memuat catatan rilis...",
+    "fallbackNote": "Menampilkan rilis inti terbaru. Kunjungi repositori GitHub untuk riwayat rilis lengkap.",
+    "loadMore": "Muat lebih banyak ({count} versi sebelumnya)",
+    "showAll": "Tampilkan semua"
+  },
+  "about": {
+    "heroTitle": "Ruang Kerja Modern yang Benar-Benar Dimiliki Setiap Perusahaan",
+    "heroSub": "DooTask dikembangkan dan dipelihara jangka panjang oleh Guangxi Ajax Network Technology Co., Ltd. Kami percaya perangkat kolaborasi tim yang hebat harus mudah digunakan, siap AI, dan mengembalikan kendali penuh atas data kepada pengguna.",
+    "stats": [
+      { "val": "2020", "label": "Tahun Berdiri" },
+      { "val": "10,000+", "label": "Instance Self-Hosted" },
+      { "val": "Open Source", "label": "Transparan & Berkelanjutan" }
+    ],
+    "beliefTitle": "Prinsip Produk Kami",
+    "beliefs": [
+      { "title": "Sederhana & Langsung Siap Pakai", "desc": "Kami menyembunyikan kompleksitas manajemen proyek dan AI di balik antarmuka bersih agar setiap karyawan langsung nyaman menggunakannya." },
+      { "title": "Kedaulatan Data di Tangan Perusahaan", "desc": "Deployment privat dan offline adalah prioritas utama agar aset pengetahuan perusahaan tetap aman berapa pun ukuran tim Anda." },
+      { "title": "Dibangun untuk Jangka Panjang", "desc": "Lisensi sekali bayar, ekosistem terbuka, dan kode sumber transparan memungkinkan ruang kerja berkembang selaras dengan bisnis Anda." }
+    ],
+    "contactTitle": "Mari Berdiskusi",
+    "contactSub": "Baik untuk demo produk, konsultasi lisensi, integrasi kustom, maupun kerja sama, tim kami siap membantu Anda.",
+    "contactBtn": "Hubungi Konsultan Kami"
+  },
+  "consult": {
+    "titleContact": "Jadwalkan Demo & Konsultasi",
+    "titleBuy": "Konsultasi Lisensi & Deployment",
+    "titleCustom": "Konsultasi Enterprise & Kustomisasi",
+    "titleWelfare": "Pengajuan Pendidikan / Nirlaba / Kreator",
+    "desc": "Pindai QR WeChat atau hubungi email kami untuk demo 1-on-1, penawaran harga, dan pendampingan deployment privat.",
+    "formDesc": "Tinggalkan kontak dan kebutuhan Anda — tim konsultan DooTask akan segera menghubungi Anda pada jam kerja.",
+    "tabQr": "Kontak Langsung",
+    "tabForm": "Kirim Pesan",
+    "wechatLabel": "Pindai QR WeChat untuk terhubung",
+    "emailLabel": "Email Bisnis: service{'@'}hitosea.com",
+    "qqLabel": "Grup QQ Komunitas: 546574618",
+    "fieldName": "Nama / Perusahaan (opsional)",
+    "fieldNamePlaceholder": "cth. Budi Santoso / PT Maju Jaya",
+    "fieldContact": "Info Kontak",
+    "fieldContactPlaceholder": "Email kerja, nomor telepon, atau ID WeChat",
+    "fieldMessage": "Pesan / Kebutuhan",
+    "fieldMessagePlaceholder": "cth. Tim sekitar 80 orang, ingin tahu tentang lisensi Pro sekali bayar dan deployment intranet…",
+    "submitBtn": "Kirim Pesan",
+    "submitting": "Mengirim…",
+    "formPrivacyHint": "Informasi ini hanya digunakan tim DooTask untuk menindaklanjuti pertanyaan Anda.",
+    "successTitle": "Pesan Terkirim",
+    "successDesc": "Pesan Anda telah diteruskan ke tim konsultan DooTask. Kami akan segera menghubungi Anda.",
+    "sendAnother": "Kirim Pesan Lagi",
+    "errorContact": "Harap masukkan email, nomor telepon, atau ID WeChat yang valid.",
+    "errorMessage": "Harap jelaskan singkat pesan atau kebutuhan Anda.",
+    "errorRateLimit": "Terlalu banyak pengiriman. Harap tunggu sebentar lalu coba lagi.",
+    "errorFailed": "Pengiriman gagal. Silakan coba lagi atau kirim email ke service{'@'}hitosea.com.",
+    "close": "Tutup"
+  },
+  "footer": {
+    "statusText": "Semua layanan beroperasi normal",
+    "colProduct": "Produk",
+    "colAi": "Pusat AI",
+    "colResources": "Dokumentasi & Sumber",
+    "colCompany": "Perusahaan & Dukungan",
+    "rights": "Hak cipta dilindungi.",
+    "product": "Produk",
+    "ai": "AI",
+    "price": "Harga",
+    "download": "Unduh",
+    "docs": "Dokumentasi",
+    "log": "Catatan Rilis",
+    "about": "Tentang Kami",
+    "github": "GitHub",
+    "gitee": "Gitee",
+    "privacy": "Kebijakan Privasi",
+    "cookie": "Kebijakan Cookie",
+    "icp": "桂ICP备2021003642号-5",
+    "police": "桂公网安备 45010802000393号"
+  },
+  "cookie": {
+    "text": "Kami menggunakan cookie pihak pertama yang esensial untuk mengingat preferensi bahasa dan tema Anda.",
+    "accept": "Setuju",
+    "decline": "Esensial saja",
+    "policy": "Pelajari selengkapnya"
+  },
+  "aiWidget": {
+    "title": "DooTask AI",
+    "subtitle": "Dokumentasi, API & Basis Pengetahuan",
+    "subtitleWithCount": "Terhubung dengan {count} artikel dokumen & pengetahuan",
+    "launcherTooltip": "Tanya DooTask AI",
+    "welcomeTitle": "Halo! Ada yang bisa saya bantu tentang DooTask?",
+    "welcomeDesc": "Saya dapat menjawab soal fitur, rekomendasi 100+ plugin App Store, Pusat AI, deployment privat Docker, REST API, SDK aplikasi mikro, serta harga lisensi lengkap dengan tautannya.",
+    "suggestionsLabel": "Coba tanyakan",
+    "placeholder": "Ketik pertanyaan apa saja tentang DooTask…",
+    "thinking": "Mencari dokumentasi & basis pengetahuan…",
+    "sourcesLabel": "Sumber Referensi",
+    "tagApp": "Aplikasi",
+    "tagDocs": "Dokumen",
+    "tagKb": "Pengetahuan",
+    "tagSite": "Situs",
+    "actionConsult": "Jadwalkan Demo / Hubungi",
+    "actionDemo": "Coba Demo Online",
+    "leadTitleContact": "Kirim Pesan / Jadwalkan Demo",
+    "leadTitleBuy": "Minta Penawaran & Lisensi",
+    "leadTitleCustom": "Konsultasi Deployment Privat & Kustom",
+    "leadTitleWelfare": "Pengajuan Pendidikan / Nirlaba / Kreator",
+    "leadSwitchQr": "QR WeChat",
+    "leadNamePlaceholder": "Nama (opsional)",
+    "leadContactPlaceholder": "Email / Telepon / WeChat *",
+    "leadSummaryPlaceholder": "Jelaskan singkat ukuran tim atau kebutuhan Anda…",
+    "leadAutoHint": "Dirangkum otomatis dari percakapan — periksa lalu kirim",
+    "leadSubmitBtn": "Kirim ke Tim",
+    "leadSubmittedText": "Terkirim ke tim konsultan DooTask — kami akan segera menghubungi Anda.",
+    "leadChipContact": "Kirim Pesan / Jadwalkan Demo",
+    "leadChipBuy": "Minta Penawaran / Pesan",
+    "leadChipCustom": "Tanya Deployment Privat",
+    "leadChipWelfare": "Pengajuan Pendidikan / Nirlaba",
+    "leadChipSubmitted": "Pesan terkirim · Tambah detail",
+    "newChat": "Obrolan baru",
+    "expand": "Perluas ke panel samping",
+    "collapse": "Perkecil ke jendela mengambang",
+    "close": "Tutup",
+    "send": "Kirim",
+    "stop": "Hentikan",
+    "disclaimer": "Jawaban dihasilkan berdasarkan dokumentasi resmi DooTask sebagai referensi.",
+    "rateLimited": "Permintaan terlalu cepat. Harap tunggu sebentar lalu coba lagi.",
+    "networkError": "Permintaan gagal. Periksa koneksi jaringan Anda lalu coba lagi.",
+    "resizeTitle": "Seret untuk ubah lebar · Klik dua kali untuk reset",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "thinkingPhrases": [
+      "Memahami pertanyaan Anda…",
+      "Mencari dokumentasi resmi…",
+      "Memeriksa basis pengetahuan…",
+      "Menyusun jawaban…",
+      "Memverifikasi detail terkait…"
+    ],
+    "suggestions": {
+      "price": [
+        "Apa perbedaan edisi Open Source dan Pro?",
+        "Apa saja yang termasuk dalam lisensi Pro sekali bayar?",
+        "Apakah mendukung deployment dan lisensi intranet offline?",
+        "Apakah data tetap aman saat upgrade dari Open Source ke Pro?"
+      ],
+      "ai": [
+        "Bagaimana cara menghubungkan Ollama lokal atau DeepSeek?",
+        "Apa saja yang bisa dilakukan Karyawan AI khusus?",
+        "Bagaimana cara mengintegrasikan alat MCP di DooTask?",
+        "Bagaimana cara edit dokumen dan buat PPT dengan AI?"
+      ],
+      "download": [
+        "Bagaimana cara deploy DooTask sekali klik dengan Docker?",
+        "Bagaimana cara upgrade rutin dan backup database?",
+        "Platform desktop dan mobile apa saja yang didukung?",
+        "Bagaimana cara mengatasi kendala sinkronisasi LDAP atau notifikasi?"
+      ],
+      "product": [
+        "Bagaimana cara autentikasi REST API dengan token PAT?",
+        "Bagaimana cara membangun aplikasi internal dengan SDK Aplikasi Mikro?",
+        "Bagaimana cara konfigurasi LDAP dan mount WebDAV?",
+        "Fitur apa saja yang tersedia di OKR, Persetujuan, dan CRM bawaan?"
+      ],
+      "default": [
+        "Bagaimana cara self-host DooTask menggunakan Docker?",
+        "Apa perbedaan lisensi Open Source dan Pro?",
+        "Apakah Pusat AI mendukung Ollama lokal dan DeepSeek?",
+        "Bagaimana cara memakai REST API atau SDK Aplikasi Mikro?"
+      ]
+    }
+  }
+}

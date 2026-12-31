@@ -42,7 +42,7 @@
         <div
           v-if="isExpanded"
           class="hidden sm:flex items-center justify-center absolute inset-y-0 left-0 w-2.5 z-30 cursor-ew-resize group/resize"
-          :title="locale === 'en' ? 'Drag to resize · Double-click to reset' : '拖动调整宽度 · 双击还原默认宽度'"
+          :title="$t('aiWidget.resizeTitle')"
           @pointerdown="startDrawerResize"
           @dblclick="resetDrawerWidth"
         >
@@ -443,7 +443,7 @@ import {
 import type { AiChatMessage, AiCitation, AiLeadDraft } from '~/composables/useAiAssistant'
 
 const route = useRoute()
-const { t, locale } = useI18n()
+const { t, tm, rt, locale } = useI18n()
 const { demoUrl } = useDooSite()
 const { shortcutLabel } = useShortcutHint()
 const { isOpen: isConsultOpen, openConsult } = useConsultModal()
@@ -474,21 +474,13 @@ const DEFAULT_DRAWER_WIDTH = 580
 const MIN_DRAWER_WIDTH = 420
 const MAX_DRAWER_WIDTH = 960
 
-const THINKING_PHRASES_ZH = [
-  '正在理解问题…',
-  '检索官方文档中…',
-  '查阅产品知识库…',
-  '整理回答中…',
-  '核对相关细节…',
-]
-
-const THINKING_PHRASES_EN = [
-  'Understanding your question…',
-  'Searching official docs…',
-  'Checking knowledge base…',
-  'Drafting answer…',
-  'Verifying details…',
-]
+const thinkingPhrases = computed<string[]>(() => {
+  const raw = tm('aiWidget.thinkingPhrases') as unknown
+  if (Array.isArray(raw) && raw.length > 0) {
+    return raw.map((item: unknown) => rt(item as string))
+  }
+  return [t('aiWidget.thinking')]
+})
 
 const draft = ref('')
 const isStreaming = ref(false)
@@ -498,7 +490,7 @@ const kbTotal = ref<number>(0)
 const drawerWidth = ref<number>(DEFAULT_DRAWER_WIDTH)
 const isResizing = ref(false)
 const isDesktopViewport = ref(false)
-const thinkingPhrase = ref(THINKING_PHRASES_ZH[0])
+const thinkingPhrase = ref('')
 let abortCtrl: AbortController | null = null
 let thinkingTimer: ReturnType<typeof setInterval> | null = null
 
@@ -511,11 +503,11 @@ let thinkingStep = 0
 
 function startThinkingTicker() {
   stopThinkingTicker()
-  const list = locale.value === 'en' ? THINKING_PHRASES_EN : THINKING_PHRASES_ZH
+  const list = thinkingPhrases.value
   thinkingStep = 0
   thinkingPhrase.value = list[0] || ''
   thinkingTimer = setInterval(() => {
-    const activeList = locale.value === 'en' ? THINKING_PHRASES_EN : THINKING_PHRASES_ZH
+    const activeList = thinkingPhrases.value
     thinkingStep = (thinkingStep + 1) % activeList.length
     thinkingPhrase.value = activeList[thinkingStep] || ''
   }, 2200)
@@ -585,85 +577,20 @@ const kbSubtitle = computed(() => {
 
 const contextSuggestions = computed(() => {
   const path = route.path.toLowerCase()
-  const isEn = locale.value === 'en'
-
-  if (path.includes('/price')) {
-    return isEn
-      ? [
-          'Open Source vs. Pro differences?',
-          'How does one-time Pro licensing work?',
-          'Is offline air-gapped licensing supported?',
-          'Can I upgrade from Open Source to Pro?',
-        ]
-      : [
-          '开源版和商业专业版有什么区别？',
-          '专业版一次买断包含哪些服务？',
-          '支持纯内网离线部署和授权吗？',
-          '从开源版升级专业版会丢数据吗？',
-        ]
+  const group = path.includes('/price')
+    ? 'price'
+    : path.includes('/ai')
+      ? 'ai'
+      : path.includes('/download')
+        ? 'download'
+        : path.includes('/product')
+          ? 'product'
+          : 'default'
+  const raw = tm(`aiWidget.suggestions.${group}`) as unknown
+  if (Array.isArray(raw)) {
+    return raw.map((item: unknown) => rt(item as string))
   }
-
-  if (path.includes('/ai')) {
-    return isEn
-      ? [
-          'How to connect local Ollama or DeepSeek?',
-          'What can dedicated AI Employees do?',
-          'How does MCP tool integration work?',
-          'How does AI doc & PPT creation work?',
-        ]
-      : [
-          '怎么接入本地 Ollama 或 DeepSeek？',
-          '专属 AI 员工能自动盯项目发晨报吗？',
-          '如何在 DooTask 中接入 MCP 工具？',
-          'AI 写文档和一键生成 PPT 怎么用？',
-        ]
-  }
-
-  if (path.includes('/download')) {
-    return isEn
-      ? [
-          'How to deploy DooTask with Docker?',
-          'How to upgrade and back up DooTask?',
-          'Which desktop & mobile apps are supported?',
-          'How to troubleshoot LDAP or notifications?',
-        ]
-      : [
-          '如何用 Docker 一键部署 DooTask？',
-          '日常升级和数据库备份怎么做？',
-          '支持哪些桌面端和手机端系统？',
-          'LDAP 同步或桌面通知异常怎么排查？',
-        ]
-  }
-
-  if (path.includes('/product')) {
-    return isEn
-      ? [
-          'How does REST API PAT auth work?',
-          'How to build a custom Micro-App?',
-          'How to configure LDAP and WebDAV?',
-          'Which built-in enterprise apps are included?',
-        ]
-      : [
-          '开放 API 怎么用访问令牌鉴权？',
-          '怎么用微应用 SDK 开发内部应用？',
-          'LDAP 同步和 WebDAV 挂载怎么配？',
-          '内置 OKR、审批、CRM 包含哪些功能？',
-        ]
-  }
-
-  return isEn
-    ? [
-        'How to self-host DooTask with Docker?',
-        'Open Source vs. Pro licensing differences?',
-        'Can AI Center use Ollama or DeepSeek?',
-        'How do REST API & Micro-App SDK work?',
-      ]
-    : [
-        '如何用 Docker 私有化部署 DooTask？',
-        '开源版和专业版有什么区别？',
-        'AI 中心支持本地 Ollama 和 DeepSeek 吗？',
-        '怎么调用开放 API 或开发微应用？',
-      ]
+  return []
 })
 
 function sourceTagLabel(source: AiCitation['source']) {
@@ -685,7 +612,7 @@ function escapeHtml(str: string): string {
 const mdRenderer = new marked.Renderer()
 mdRenderer.code = ({ text, lang }) => {
   const safeLang = (lang || '').replace(/[^a-zA-Z0-9_+-]/g, '').slice(0, 20)
-  const copyLabel = locale.value === 'en' ? 'Copy' : '复制'
+  const copyLabel = t('aiWidget.copy')
   return `<div class="dt-code-wrap"><div class="dt-code-head"><span>${safeLang || 'code'}</span><button type="button" class="dt-code-copy" data-copy="${encodeURIComponent(text)}">${copyLabel}</button></div><pre><code>${escapeHtml(text)}</code></pre></div>`
 }
 mdRenderer.table = function (token) {
@@ -802,7 +729,7 @@ function handleMessageAreaClick(e: MouseEvent) {
   const text = decodeURIComponent(encoded)
   navigator.clipboard?.writeText(text).then(() => {
     const prev = copyBtn.textContent
-    copyBtn.textContent = locale.value === 'en' ? 'Copied' : '已复制'
+    copyBtn.textContent = t('aiWidget.copied')
     setTimeout(() => {
       copyBtn.textContent = prev
     }, 1500)
@@ -916,7 +843,7 @@ async function submitAiLead(msg: AiChatMessage) {
         message: form.message.trim(),
         reason: msg.leadDraft?.reason || 'contact',
         source: 'ai',
-        locale: locale.value === 'en' ? 'en' : 'zh',
+        locale: locale.value,
         routePath: route.path,
         website: form.website,
       },
@@ -992,7 +919,7 @@ async function sendQuestion(question: string) {
       signal: abortCtrl.signal,
       body: JSON.stringify({
         messages: historyPayload,
-        locale: locale.value === 'en' ? 'en' : 'zh',
+        locale: locale.value,
         routePath: route.path,
       }),
     })

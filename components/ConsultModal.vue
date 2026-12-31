@@ -76,7 +76,7 @@
               </p>
               <div class="text-[12.5px] text-ink-2 space-y-1">
                 <p>{{ $t('consult.emailLabel') }}</p>
-                <p v-if="locale === 'zh'">
+                <p v-if="isZhLocale(locale)">
                   {{ $t('consult.qqLabel') }}
                 </p>
               </div>
@@ -215,6 +215,7 @@
 <script setup lang="ts">
 import { Check, Loader2, MessageSquareText, QrCode, X } from 'lucide-vue-next'
 import type { ConsultTab } from '~/composables/useConsultModal'
+import { isZhLocale } from '~/utils/locales'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -252,7 +253,7 @@ watch(isOpen, (open) => {
   if (!open) return
   submitted.value = false
   errorMsg.value = ''
-  activeTab.value = requestedTab.value ?? (locale.value === 'en' ? 'form' : 'qr')
+  activeTab.value = requestedTab.value ?? (isZhLocale(locale.value) ? 'qr' : 'form')
   if (prefill.value) {
     form.name = prefill.value.name || ''
     form.contact = prefill.value.contact || ''
@@ -285,7 +286,7 @@ async function submitForm() {
         message: form.message.trim(),
         reason: reason.value,
         source: form.source,
-        locale: locale.value === 'en' ? 'en' : 'zh',
+        locale: locale.value,
         routePath: route.path,
         website: form.website,
       },

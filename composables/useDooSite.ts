@@ -1,3 +1,5 @@
+import { isZhLocale } from '~/utils/locales'
+
 export function useDooSite() {
   const config = useRuntimeConfig()
   const { locale } = useI18n()
@@ -8,12 +10,12 @@ export function useDooSite() {
   const docsBase = computed(() => (config.public.docsUrl || '/docs').replace(/\/+$/, ''))
 
   const docsUrl = computed(() => {
-    return locale.value === 'en' ? `${docsBase.value}/en/` : `${docsBase.value}/`
+    return isZhLocale(locale.value) ? `${docsBase.value}/` : `${docsBase.value}/en/`
   })
 
   function docsPath(slug: string) {
     const clean = slug.replace(/^\/+/, '')
-    return locale.value === 'en' ? `${docsBase.value}/en/${clean}` : `${docsBase.value}/${clean}`
+    return isZhLocale(locale.value) ? `${docsBase.value}/${clean}` : `${docsBase.value}/en/${clean}`
   }
 
   return {

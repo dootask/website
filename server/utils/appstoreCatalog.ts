@@ -1,4 +1,5 @@
 import type { KbChunk } from '~/server/utils/aiKb'
+import { getSiteLocaleMeta, normalizeSiteLocale, type SiteLocaleCode } from '~/utils/locales'
 
 interface RawAppstoreItem {
   id: string
@@ -120,14 +121,15 @@ function categoryName(slug: string, lang: 'zh' | 'en'): string {
   return slug
 }
 
-async function fetchAppList(origin: string, lang: 'zh' | 'en'): Promise<RawAppstoreItem[]> {
+async function fetchAppList(origin: string, lang: string): Promise<RawAppstoreItem[]> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
+  const meta = getSiteLocaleMeta(lang)
   try {
     const res = await fetch(`${origin}/api/v1/list?include=all`, {
       headers: {
-        'Language': lang,
-        'Accept-Language': lang === 'zh' ? 'zh-CN,zh;q=0.9' : 'en-US,en;q=0.9',
+        'Language': meta.code,
+        'Accept-Language': `${meta.language},${meta.code};q=0.9`,
         'Accept': 'application/json',
       },
       signal: controller.signal,
@@ -363,4 +365,83 @@ export async function getAppstoreCatalog(): Promise<AppstoreCatalogSnapshot> {
     })
   }
   return inflight
+}
+
+export interface LocalizedAppstoreHighlight extends AppstoreHighlightItem {
+  name: string
+  desc: string
+}
+
+const langListCache = new Map<SiteLocaleCode, { fetchedAtMs: number, map: Map<string, { name: string, desc: string }> }>()
+const langListInflight = new Map<SiteLocaleCode, Promise<Map<string, { name: string, desc: string }>>>()
+
+async function getLocalizedAppMetaMap(lang: SiteLocaleCode): Promise<Map<string, { name: string, desc: string }>> {
+  const now = Date.now()
+  const cached = langListCache.get(lang)
+  if (cached && now - cached.fetchedAtMs < CACHE_TTL_MS) {
+    return cached.map
+  }
+
+  const running = langListInflight.get(lang)
+  if (running) return running
+
+  const task = (async () => {
+    const list = await fetchAppList(getAppstoreOrigin(), lang)
+    const map = new Map<string, { name: string, desc: string }>()
+    for (const item of list) {
+      if (!item?.id) continue
+      const name = String(item.name || '').trim()
+      const desc = String(item.description || '').trim()
+      if (name || desc) {
+        map.set(item.id, { name, desc })
+      }
+    }
+    if (map.size > 0) {
+      langListCache.set(lang, { fetchedAtMs: Date.now(), map })
+      return map
+    }
+    return cached?.map || map
+  })().finally(() => {
+    langListInflight.delete(lang)
+  })
+
+  langListInflight.set(lang, task)
+  return task
+}
+
+export async function getLocalizedAppstoreHighlights(rawLang?: string): Promise<{
+  total: number
+  fetchedAt: string
+  apps: LocalizedAppstoreHighlight[]
+}> {
+  const lang = normalizeSiteLocale(rawLang)
+  const catalog = await getAppstoreCatalog()
+
+  if (lang === 'zh' || lang === 'en') {
+    return {
+      total: catalog.total,
+      fetchedAt: catalog.fetchedAt,
+      apps: catalog.highlights.map(item => ({
+        ...item,
+        name: lang === 'zh' ? item.zhName : item.enName,
+        desc: lang === 'zh' ? item.zhDesc : item.enDesc,
+      })),
+    }
+  }
+
+  const locMap = await getLocalizedAppMetaMap(lang)
+  return {
+    total: catalog.total,
+    fetchedAt: catalog.fetchedAt,
+    apps: catalog.highlights.map((item) => {
+      const loc = locMap.get(item.id)
+      const fallbackName = lang === 'zh-CHT' ? item.zhName : item.enName
+      const fallbackDesc = lang === 'zh-CHT' ? item.zhDesc : item.enDesc
+      return {
+        ...item,
+        name: loc?.name || fallbackName,
+        desc: loc?.desc || fallbackDesc,
+      }
+    }),
+  }
 }
