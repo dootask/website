@@ -616,33 +616,6 @@
         </div>
       </div>
     </Teleport>
-
-    <!-- Screenshot Lightbox Modal -->
-    <Teleport to="body">
-      <div
-        v-if="lightboxSrc"
-        class="fixed inset-0 z-50 bg-black/82 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-8 cursor-zoom-out"
-        @click="lightboxSrc = ''"
-      >
-        <button
-          type="button"
-          class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
-          aria-label="Close"
-          @click.stop="lightboxSrc = ''"
-        >
-          <X class="w-5 h-5" />
-        </button>
-        <img
-          :src="lightboxSrc"
-          :alt="lightboxAlt"
-          class="max-w-full max-h-[86vh] rounded-xl shadow-2xl border border-white/15 object-contain"
-          @click.stop
-        >
-        <p v-if="lightboxAlt" class="mt-3 text-[13.5px] text-white/80 text-center max-w-2xl">
-          {{ lightboxAlt }}
-        </p>
-      </div>
-    </Teleport>
   </div>
 </template>
 
@@ -889,8 +862,7 @@ const selectedResultIdx = ref(0)
 const searchInputRef = ref<HTMLInputElement | null>(null)
 const articleRef = ref<HTMLElement | null>(null)
 const activeHeadingId = ref('')
-const lightboxSrc = ref('')
-const lightboxAlt = ref('')
+const { openLightbox } = useImageLightbox()
 
 const POPULAR_SLUGS_ZH = ['quickstart', 'ai/employees', 'ai/documents', 'deploy/quickstart', 'apps/search', 'guide/projects']
 const POPULAR_SLUGS_EN = ['en/quickstart', 'en/ai/employees', 'en/ai/documents', 'en/deploy/quickstart', 'en/apps/search', 'en/guide/projects']
@@ -1038,9 +1010,9 @@ function onArticleClick(e: MouseEvent) {
 
   const zoomImg = target.closest<HTMLImageElement>('img[data-doc-zoomable="true"]')
   if (zoomImg && zoomImg.src) {
-    lightboxSrc.value = zoomImg.src
     const fig = zoomImg.closest('figure')
-    lightboxAlt.value = fig?.querySelector('figcaption')?.textContent?.trim() || zoomImg.alt || ''
+    const caption = fig?.querySelector('figcaption')?.textContent?.trim() || zoomImg.alt || ''
+    openLightbox(zoomImg.src, caption, { mobileOnly: false })
     return
   }
 
@@ -1094,7 +1066,6 @@ function onGlobalKeydown(e: KeyboardEvent) {
   }
   else if (e.key === 'Escape') {
     if (copyMenuOpen.value) copyMenuOpen.value = false
-    else if (lightboxSrc.value) lightboxSrc.value = ''
     else if (searchOpen.value) closeSearch()
     else if (mobileSidebarOpen.value) mobileSidebarOpen.value = false
   }

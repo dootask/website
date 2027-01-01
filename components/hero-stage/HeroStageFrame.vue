@@ -145,17 +145,31 @@
       </template>
     </div>
 
-    <!-- Mobile (<sm): Crisp Retina Screenshot Fallback -->
-    <img
-      :src="activeImgSrc"
-      :alt="alt"
-      :loading="eager ? 'eager' : 'lazy'"
-      class="sm:hidden w-full h-full object-cover object-top block select-none"
+    <!-- Mobile (<sm): Crisp Retina Screenshot Fallback (tap to zoom fullscreen) -->
+    <button
+      type="button"
+      class="sm:hidden relative block w-full h-full p-0 border-0 bg-transparent text-left cursor-zoom-in"
+      :aria-label="alt"
+      @click="openLightbox(activeImgSrc, alt, { mobileOnly: true })"
     >
+      <img
+        :src="activeImgSrc"
+        :alt="alt"
+        :loading="eager ? 'eager' : 'lazy'"
+        class="w-full h-full object-cover object-top block select-none"
+      >
+      <span
+        class="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/48 text-white/92 backdrop-blur-xs shadow-sm"
+        aria-hidden="true"
+      >
+        <ZoomIn class="w-3.5 h-3.5" :stroke-width="2" />
+      </span>
+    </button>
   </div>
 </template>
 
 <script setup lang="ts">
+import { ZoomIn } from 'lucide-vue-next'
 import { isZhLocale } from '~/utils/locales'
 import HeroAiCenterView from './HeroAiCenterView.vue'
 import HeroAiModelsView from './HeroAiModelsView.vue'
@@ -220,6 +234,7 @@ const props = withDefaults(
 const { locale } = useI18n()
 const { isDark } = useThemeMode()
 const { resolveScreenshot } = useLocalizedScreenshot()
+const { openLightbox } = useImageLightbox()
 
 const isDarkFrame = computed(() => props.forceDark || isDark.value)
 const isEnStage = computed(() => !isZhLocale(locale.value))

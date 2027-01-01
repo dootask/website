@@ -153,9 +153,12 @@
           </div>
 
           <div class="sm:hidden">
-            <div
-              class="w-full aspect-[16/10] rounded-[10px] overflow-hidden transition-shadow"
+            <button
+              type="button"
+              class="relative block w-full aspect-[16/10] rounded-[10px] overflow-hidden transition-shadow p-0 border-0 text-left cursor-zoom-in"
               :class="isDark ? 'dt-app-window-dark bg-[#141518]' : 'dt-app-window-light bg-surface'"
+              :aria-label="isZhLocale(locale) ? currentHeroMedia.title : currentHeroMedia.enTitle"
+              @click="openLightbox(resolveScreenshot(currentHeroMedia.light, currentHeroMedia.dark), isZhLocale(locale) ? currentHeroMedia.title : currentHeroMedia.enTitle, { mobileOnly: true })"
             >
               <img
                 :src="resolveScreenshot(currentHeroMedia.light, currentHeroMedia.dark)"
@@ -163,7 +166,13 @@
                 loading="eager"
                 class="w-full h-full object-cover object-top block select-none"
               />
-            </div>
+              <span
+                class="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/48 text-white/92 backdrop-blur-xs shadow-sm"
+                aria-hidden="true"
+              >
+                <ZoomIn class="w-3.5 h-3.5" :stroke-width="2" />
+              </span>
+            </button>
             <div class="mt-4 h-9 flex items-center justify-center">
               <span class="text-[12.5px] text-ink-3">
                 {{ isZhLocale(locale) ? currentHeroMedia.title : currentHeroMedia.enTitle }}
@@ -388,13 +397,22 @@
             class="dt-bento-card overflow-hidden flex flex-col"
             :class="idx === 0 || idx === 3 ? 'lg:col-span-4' : idx === 1 || idx === 2 ? 'lg:col-span-2' : 'lg:col-span-3'"
           >
-            <div class="bg-bg-subtle border-b border-line overflow-hidden aspect-[16/10] lg:aspect-auto lg:h-[268px]">
+            <div
+              class="relative bg-bg-subtle border-b border-line overflow-hidden aspect-[16/10] lg:aspect-auto lg:h-[268px] max-sm:cursor-zoom-in"
+              @click="openLightbox(resolveScreenshot(card.lightImg, card.darkImg), card.title, { mobileOnly: true })"
+            >
               <img
                 :src="resolveScreenshot(card.lightImg, card.darkImg)"
                 :alt="card.title"
                 loading="lazy"
                 class="w-full h-full object-cover object-left-top block"
               />
+              <span
+                class="sm:hidden pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/48 text-white/92 backdrop-blur-xs shadow-sm"
+                aria-hidden="true"
+              >
+                <ZoomIn class="w-3.5 h-3.5" :stroke-width="2" />
+              </span>
             </div>
 
             <div class="px-6 py-5 flex-1 flex flex-col">
@@ -752,6 +770,7 @@ import {
   Sparkles,
   Target,
   Workflow,
+  ZoomIn,
 } from 'lucide-vue-next'
 
 import HeroAiCenterView from '~/components/hero-stage/HeroAiCenterView.vue'
@@ -784,6 +803,7 @@ const { demoUrl, docsPath, appstoreUrl } = useDooSite()
 const { openConsult } = useConsultModal()
 const { isDark } = useThemeMode()
 const { resolveScreenshot } = useLocalizedScreenshot()
+const { openLightbox } = useImageLightbox()
 
 useSeoMeta({
   title: () => t('seo.homeTitle'),

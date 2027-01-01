@@ -97,13 +97,22 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
           <div v-for="shot in appShowcases" :key="shot.lightImg" class="dt-bento-card overflow-hidden flex flex-col">
-            <div class="bg-bg-subtle border-b border-line overflow-hidden aspect-[16/10]">
+            <div
+              class="relative bg-bg-subtle border-b border-line overflow-hidden aspect-[16/10] max-sm:cursor-zoom-in"
+              @click="openLightbox(resolveScreenshot(shot.lightImg, shot.darkImg), shot.title, { mobileOnly: true })"
+            >
               <img
                 :src="resolveScreenshot(shot.lightImg, shot.darkImg)"
                 :alt="shot.title"
                 loading="lazy"
                 class="w-full h-full object-cover object-left-top block"
               />
+              <span
+                class="sm:hidden pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/48 text-white/92 backdrop-blur-xs shadow-sm"
+                aria-hidden="true"
+              >
+                <ZoomIn class="w-3.5 h-3.5" :stroke-width="2" />
+              </span>
             </div>
             <div class="px-5 py-4 flex-1">
               <h3 class="text-[16px] font-semibold text-ink mb-1">{{ shot.title }}</h3>
@@ -188,6 +197,7 @@ import {
   Server,
   Sparkles,
   Target,
+  ZoomIn,
 } from 'lucide-vue-next'
 import HeroStageFrame, { type HeroStageViewKey } from '~/components/hero-stage/HeroStageFrame.vue'
 
@@ -195,6 +205,7 @@ const { t, tm, rt } = useI18n()
 const { demoUrl, appstoreUrl } = useDooSite()
 const { openConsult } = useConsultModal()
 const { resolveScreenshot } = useLocalizedScreenshot()
+const { openLightbox } = useImageLightbox()
 
 useSeoMeta({
   title: () => t('seo.productTitle'),
