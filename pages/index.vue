@@ -109,12 +109,52 @@
           </div>
         </div>
 
-        <!-- Hero Product Stage Content: Full-Width 1:1 Interactive Desktop Window + Real Retina App Views -->
+        <!-- Hero Product Stage Content: Full-Width 1:1 Interactive Desktop DOM Views (sm+) + Mobile Retina Screenshots (<sm) -->
         <div ref="heroContentRef">
-          <HeroLiveDesktop v-if="activeHeroTab === 'live'" class="hidden sm:block" />
-          <div :class="activeHeroTab === 'live' ? 'sm:hidden' : ''">
+          <div class="hidden sm:block">
+            <HeroLiveDesktop v-if="activeHeroTab === 'live'" />
+            <template v-else>
+              <HeroDashboardView
+                v-if="activeHeroTab === 'dashboard'"
+                :is-dark="isDark"
+                :is-en="!isZhLocale(locale)"
+                @switch-tab="selectHeroTab"
+              />
+              <HeroKanbanView
+                v-else-if="activeHeroTab === 'kanban'"
+                :is-dark="isDark"
+                :is-en="!isZhLocale(locale)"
+                @switch-tab="selectHeroTab"
+              />
+              <HeroGanttView
+                v-else-if="activeHeroTab === 'gantt'"
+                :is-dark="isDark"
+                :is-en="!isZhLocale(locale)"
+                @switch-tab="selectHeroTab"
+              />
+              <HeroImView
+                v-else-if="activeHeroTab === 'im'"
+                :is-dark="isDark"
+                :is-en="!isZhLocale(locale)"
+                @switch-tab="selectHeroTab"
+              />
+              <HeroAiCenterView
+                v-else-if="activeHeroTab === 'ai'"
+                :is-dark="isDark"
+                :is-en="!isZhLocale(locale)"
+                @switch-tab="selectHeroTab"
+              />
+              <div class="mt-4 h-9 flex items-center justify-center">
+                <span class="text-[12.5px] text-ink-3">
+                  {{ isZhLocale(locale) ? currentHeroMedia.title : currentHeroMedia.enTitle }}
+                </span>
+              </div>
+            </template>
+          </div>
+
+          <div class="sm:hidden">
             <div
-              class="w-full aspect-[16/10] rounded-[10px] sm:rounded-[14px] lg:rounded-[16px] overflow-hidden transition-shadow"
+              class="w-full aspect-[16/10] rounded-[10px] overflow-hidden transition-shadow"
               :class="isDark ? 'dt-app-window-dark bg-[#141518]' : 'dt-app-window-light bg-surface'"
             >
               <img
@@ -715,6 +755,11 @@ import {
   Workflow,
 } from 'lucide-vue-next'
 
+import HeroAiCenterView from '~/components/hero-stage/HeroAiCenterView.vue'
+import HeroDashboardView from '~/components/hero-stage/HeroDashboardView.vue'
+import HeroGanttView from '~/components/hero-stage/HeroGanttView.vue'
+import HeroImView from '~/components/hero-stage/HeroImView.vue'
+import HeroKanbanView from '~/components/hero-stage/HeroKanbanView.vue'
 import { isZhLocale } from '~/utils/locales'
 
 const { t, tm, rt, locale } = useI18n()
