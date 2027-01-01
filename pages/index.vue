@@ -848,9 +848,15 @@ function selectHeroTab(key: (typeof heroTabs)[number]['key']) {
 
     if (!stageEl) return
     const stageRect = stageEl.getBoundingClientRect()
+    const availableHeight = window.innerHeight - headerBottom
+
+    // Tab 栏已经位于导航栏下方可视区的上半屏时，原地切换不主动滚动定位
+    if (stageRect.top < headerBottom + availableHeight * 0.5) {
+      return
+    }
+
     const contentBottom = contentEl ? contentEl.getBoundingClientRect().bottom : stageRect.bottom
     const totalStageHeight = Math.max(stageRect.height, contentBottom - stageRect.top)
-    const availableHeight = window.innerHeight - headerBottom
     if (availableHeight > totalStageHeight) {
       const stageTopInDoc = stageRect.top + window.scrollY
       const centeredTop = stageTopInDoc - headerBottom - (availableHeight - totalStageHeight) / 2

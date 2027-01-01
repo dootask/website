@@ -1,8 +1,10 @@
 <template>
   <div
     ref="outerRef"
-    class="relative w-full aspect-[16/10] rounded-[10px] sm:rounded-[14px] lg:rounded-[16px] overflow-hidden select-none transition-shadow"
-    :class="isDark ? 'dt-app-window-dark bg-[#0F0F11]' : 'dt-app-window-light bg-white'"
+    class="relative w-full overflow-hidden select-none"
+    :class="embedded
+      ? 'h-full'
+      : ['aspect-[16/10] rounded-[10px] sm:rounded-[14px] lg:rounded-[16px] transition-shadow', isDark ? 'dt-app-window-dark bg-[#0F0F11]' : 'dt-app-window-light bg-white']"
     :style="stageVars"
   >
     <div
@@ -13,6 +15,7 @@
     >
       <!-- Left App Sidebar (1:1 scaled tokens & structure from Sidebar.vue / UserMenu.vue / SideNav.vue / ProjectList.vue) -->
       <aside
+        v-if="showSidebar"
         class="w-[232px] shrink-0 flex flex-col items-center"
         :class="isDark ? 'bg-[#151518]' : 'bg-[#F2F3F5]'"
       >
@@ -70,11 +73,13 @@
             v-for="item in primaryNav"
             :key="item.key"
             type="button"
+            :data-demo-target="item.key === 'file' ? 'nav-files' : undefined"
             class="relative flex h-[33px] w-full shrink-0 items-center rounded-[4px] px-[7.5px] transition-colors text-left"
             :class="[
               activeNav === item.key
                 ? (isDark ? 'bg-[#1C1C1E] text-[#AEAEB2]' : 'bg-white text-[#646A73]')
                 : (isDark ? 'text-[#AEAEB2] hover:bg-white/[0.04]' : 'text-[#646A73] hover:bg-[rgba(8,20,56,0.04)]'),
+              item.key === 'file' && demoHoverTarget === 'nav-files' ? 'ring-1 ring-inset ring-(--hs-primary) bg-(--hs-primary-soft)' : '',
               item.tabTarget ? 'cursor-pointer' : 'cursor-default',
             ]"
             @click="item.tabTarget && emit('switchTab', item.tabTarget)"
@@ -111,10 +116,14 @@
           <div
             v-for="(proj, idx) in projects"
             :key="proj.id"
+            :data-demo-target="proj.id === 'v2' ? 'proj-v2' : undefined"
             class="relative flex h-[35px] items-center justify-between rounded-[4px] pr-[9.5px] pl-[26px] cursor-pointer transition-colors"
-            :class="activeProject && idx === 0
-              ? (isDark ? 'bg-[#1C1C1E]' : 'bg-white')
-              : (isDark ? 'hover:bg-white/[0.04]' : 'hover:bg-[rgba(8,20,56,0.04)]')"
+            :class="[
+              activeProject && idx === 0
+                ? (isDark ? 'bg-[#1C1C1E]' : 'bg-white')
+                : (isDark ? 'hover:bg-white/[0.04]' : 'hover:bg-[rgba(8,20,56,0.04)]'),
+              proj.id === 'v2' && demoHoverTarget === 'proj-v2' ? 'ring-1 ring-inset ring-(--hs-primary) bg-(--hs-primary-soft)' : '',
+            ]"
             @click="emit('switchTab', 'kanban')"
           >
             <span class="absolute top-1/2 left-[3px] flex size-[22px] -translate-y-1/2 items-center justify-center">
@@ -193,14 +202,20 @@
         <button
           v-if="showAiFab"
           type="button"
+          data-demo-target="ai-fab"
           class="absolute right-[20px] w-[40px] h-[40px] rounded-full inline-flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-transform cursor-pointer z-20"
-          :class="isDark ? 'bg-[#5E9E48] shadow-[0_4px_12px_rgba(0,0,0,0.35)]' : 'bg-[#84C56A] shadow-[0_4px_12px_rgba(0,0,0,0.16)]'"
+          :class="[
+            isDark ? 'bg-[#5E9E48] shadow-[0_4px_12px_rgba(0,0,0,0.35)]' : 'bg-[#84C56A] shadow-[0_4px_12px_rgba(0,0,0,0.16)]',
+            demoHoverTarget === 'ai-fab' ? 'scale-110 ring-4 ring-[#84C56A]/35' : '',
+          ]"
           :style="{ bottom: isDark ? '153px' : '90.5px' }"
           :title="isEn ? 'Ask DooTask AI' : '打开 DooTask AI 助手'"
-          @click="openAssistant()"
+          @click="!embedded && openAssistant()"
         >
           <Sparkles class="w-[18px] h-[18px]" :stroke-width="1.9" />
         </button>
+
+        <slot name="overlay" />
       </div>
     </div>
   </div>
@@ -227,14 +242,20 @@ const props = withDefaults(
   defineProps<{
     isDark: boolean
     isEn: boolean
-    activeNav: 'dashboard' | 'im' | 'ai' | 'project'
+    activeNav: 'dashboard' | 'im' | 'ai' | 'project' | 'file'
     activeProject?: boolean
     showAiFab?: boolean
+    showSidebar?: boolean
+    embedded?: boolean
+    demoHoverTarget?: string
     surfaceTone?: 'canvas' | 'project'
   }>(),
   {
     activeProject: false,
     showAiFab: true,
+    showSidebar: true,
+    embedded: false,
+    demoHoverTarget: '',
     surfaceTone: 'canvas',
   },
 )

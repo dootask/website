@@ -2,6 +2,8 @@
   <HeroStageShell
     :is-dark="isDark"
     :is-en="isEn"
+    :embedded="embedded"
+    :demo-hover-target="demoHoverTarget"
     active-nav="dashboard"
     @switch-tab="emit('switchTab', $event)"
   >
@@ -245,9 +247,13 @@
             @click="toggleDone(task.id)"
           >
             <!-- Status circle (TaskMenu.vue: lucide Circle 16px, text-text-4) -->
-            <span class="flex w-[22px] h-[22px] shrink-0 items-center justify-center">
+            <span
+              :data-demo-target="task.id === 1 ? 'task-0' : undefined"
+              class="flex w-[22px] h-[22px] shrink-0 items-center justify-center rounded-full transition-shadow"
+              :class="task.id === 1 && demoHoverTarget === 'task-0' ? 'ring-2 ring-[#84C56A]/55' : ''"
+            >
               <CircleCheck
-                v-if="doneIds.has(task.id)"
+                v-if="isTaskDone(task.id)"
                 class="w-[14.67px] h-[14.67px] text-[var(--hs-primary)]"
                 :stroke-width="1.75"
               />
@@ -259,7 +265,7 @@
             </span>
 
             <!-- Title + Flow tags -->
-            <div class="relative -left-[1px] flex min-w-0 items-center" :class="doneIds.has(task.id) ? 'opacity-50' : ''">
+            <div class="relative -left-[1px] flex min-w-0 items-center" :class="isTaskDone(task.id) ? 'opacity-50' : ''">
               <span
                 v-if="task.badge"
                 class="mr-[3px] inline-flex h-[16.5px] min-w-[18.3px] shrink-0 items-center justify-center rounded-[3px] border border-[var(--hs-primary)] px-[1.8px] text-center text-[11px] leading-none text-[var(--hs-primary)]"
@@ -268,7 +274,7 @@
               </span>
               <span
                 class="min-w-0 truncate text-[var(--hs-text)]"
-                :class="doneIds.has(task.id) ? 'line-through' : ''"
+                :class="isTaskDone(task.id) ? 'line-through' : ''"
               >
                 {{ isEn ? task.en : task.zh }}
               </span>
@@ -358,10 +364,20 @@ import {
 import HeroStageShell from './HeroStageShell.vue'
 import { HERO_EMOJI, HERO_PROJECT_MAP, HERO_V2_TASKS, type HeroProjectEmoji, type HeroViewTab } from './types'
 
-const props = defineProps<{
-  isDark: boolean
-  isEn: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    isDark: boolean
+    isEn: boolean
+    embedded?: boolean
+    demoHoverTarget?: string
+    demoTaskDone?: boolean
+  }>(),
+  {
+    embedded: false,
+    demoHoverTarget: '',
+    demoTaskDone: false,
+  },
+)
 
 const emit = defineEmits<{
   switchTab: [tab: HeroViewTab]
@@ -370,6 +386,10 @@ const emit = defineEmits<{
 const showBriefing = ref(true)
 const activeMode = ref<'list' | 'matrix' | 'team'>('list')
 const doneIds = ref<Set<number>>(new Set())
+
+function isTaskDone(id: number) {
+  return doneIds.value.has(id) || (props.demoTaskDone && id === 1)
+}
 
 function toggleDone(id: number) {
   const next = new Set(doneIds.value)
@@ -472,7 +492,7 @@ const todoTasks = [
   },
 ]
 
-const remainingDueCount = computed(() => dueTasks.filter(t => !doneIds.value.has(t.id)).length)
+const remainingDueCount = computed(() => dueTasks.filter(t => !isTaskDone(t.id)).length)
 const remainingTodoCount = computed(() => Math.max(0, 3 - todoTasks.filter(t => doneIds.value.has(t.id)).length))
 
 const taskGroups = computed(() => [
