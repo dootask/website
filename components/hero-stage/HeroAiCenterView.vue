@@ -2,6 +2,7 @@
   <HeroStageShell
     :is-dark="isDark"
     :is-en="isEn"
+    :embedded="embedded"
     active-nav="ai"
     :show-ai-fab="false"
     @switch-tab="emit('switchTab', $event)"
@@ -163,12 +164,18 @@
 <script setup lang="ts">
 import { Cpu, Plus, Users } from 'lucide-vue-next'
 import HeroStageShell from './HeroStageShell.vue'
-import { HERO_AVATARS, type HeroViewTab } from './types'
+import { HERO_AI_MODELS, HERO_AVATARS, type HeroViewTab } from './types'
 
-defineProps<{
-  isDark: boolean
-  isEn: boolean
-}>()
+withDefaults(
+  defineProps<{
+    isDark: boolean
+    isEn: boolean
+    embedded?: boolean
+  }>(),
+  {
+    embedded: false,
+  },
+)
 
 const emit = defineEmits<{
   switchTab: [tab: HeroViewTab]
@@ -198,8 +205,8 @@ const staffList = [
     descEn: 'Default team assistant for cross-project Q&A, task breakdowns, reports, and quick file lookup.',
     pillsZh: ['使用帮助', '任务', '消息', '汇报', '文件与知识库', '跟进', '系统管理', '全部外部工具'],
     pillsEn: ['Help', 'Tasks', 'Messages', 'Reports', 'Files & knowledge', 'Follow-up', 'System admin', 'All external tools'],
-    modelZh: 'Doo AI · 可切换全部',
-    modelEn: 'Doo AI · all switchable',
+    modelZh: `${HERO_AI_MODELS.dooai} · 可切换全部`,
+    modelEn: `${HERO_AI_MODELS.dooai} · all switchable`,
   },
   {
     id: 'monitor',
@@ -210,8 +217,8 @@ const staffList = [
     descEn: 'Scans project delays and blockers daily, pushing risk alerts and weekly briefings to owners.',
     pillsZh: basePillsZh,
     pillsEn: basePillsEn,
-    modelZh: 'GPT-5.6 Terra · 可切换全部',
-    modelEn: 'GPT-5.6 Terra · all switchable',
+    modelZh: `${HERO_AI_MODELS.openai} · 可切换全部`,
+    modelEn: `${HERO_AI_MODELS.openai} · all switchable`,
   },
   {
     id: 'docs',
@@ -222,8 +229,8 @@ const staffList = [
     descEn: 'Polishes documents in place, formats spreadsheets, and generates executive PPT decks.',
     pillsZh: basePillsZh,
     pillsEn: basePillsEn,
-    modelZh: 'Claude Opus 4.6 · 可切换全部',
-    modelEn: 'Claude Opus 4.6 · all switchable',
+    modelZh: `${HERO_AI_MODELS.claude} · 可切换全部`,
+    modelEn: `${HERO_AI_MODELS.claude} · all switchable`,
   },
   {
     id: 'deepseek',
@@ -234,8 +241,8 @@ const staffList = [
     descEn: 'Excels at requirement breakdowns, architecture reviews, and code docs with private local models.',
     pillsZh: basePillsZh,
     pillsEn: basePillsEn,
-    modelZh: 'DeepSeek V4 Pro · 可切换全部',
-    modelEn: 'DeepSeek V4 Pro · all switchable',
+    modelZh: `${HERO_AI_MODELS.deepseekPro} · 可切换全部`,
+    modelEn: `${HERO_AI_MODELS.deepseekPro} · all switchable`,
   },
   {
     id: 'cs',
@@ -246,8 +253,8 @@ const staffList = [
     descEn: 'Combines CRM deals with project milestones to summarize delivery status and renewals.',
     pillsZh: basePillsZh,
     pillsEn: basePillsEn,
-    modelZh: 'Gemini 2.5 Pro · 可切换全部',
-    modelEn: 'Gemini 2.5 Pro · all switchable',
+    modelZh: `${HERO_AI_MODELS.gemini} · 可切换全部`,
+    modelEn: `${HERO_AI_MODELS.gemini} · all switchable`,
   },
   {
     id: 'hr',
@@ -258,8 +265,8 @@ const staffList = [
     descEn: 'Answers attendance, expense, and policy questions while guiding staff to submit approvals.',
     pillsZh: basePillsZh,
     pillsEn: basePillsEn,
-    modelZh: 'Grok 4.20 Reasoning · 可切换全部',
-    modelEn: 'Grok 4.20 Reasoning · all switchable',
+    modelZh: `${HERO_AI_MODELS.grok} · 可切换全部`,
+    modelEn: `${HERO_AI_MODELS.grok} · all switchable`,
   },
   {
     id: 'ollama',
@@ -270,8 +277,8 @@ const staffList = [
     descEn: 'Runs privately on intranet GPUs so 100% of core business data stays inside your corporate network.',
     pillsZh: basePillsZh,
     pillsEn: basePillsEn,
-    modelZh: 'qwen3.5:9b · 可切换全部',
-    modelEn: 'qwen3.5:9b · all switchable',
+    modelZh: `${HERO_AI_MODELS.ollama} · 可切换全部`,
+    modelEn: `${HERO_AI_MODELS.ollama} · all switchable`,
   },
   {
     id: 'kb',
@@ -282,8 +289,8 @@ const staffList = [
     descEn: 'Searches cloud files, SOPs, and chat history in milliseconds with permission checks and citations.',
     pillsZh: basePillsZh,
     pillsEn: basePillsEn,
-    modelZh: 'GLM-5 · 可切换全部',
-    modelEn: 'GLM-5 · all switchable',
+    modelZh: `${HERO_AI_MODELS.zhipu} · 可切换全部`,
+    modelEn: `${HERO_AI_MODELS.zhipu} · all switchable`,
   },
   {
     id: 'analyst',
@@ -294,8 +301,8 @@ const staffList = [
     descEn: 'Aggregates team workload, OKR progress, and approval cycle times into executive summaries.',
     pillsZh: basePillsZh,
     pillsEn: basePillsEn,
-    modelZh: 'Qwen3 Max · 可切换全部',
-    modelEn: 'Qwen3 Max · all switchable',
+    modelZh: `${HERO_AI_MODELS.qwen} · 可切换全部`,
+    modelEn: `${HERO_AI_MODELS.qwen} · all switchable`,
   },
 ]
 

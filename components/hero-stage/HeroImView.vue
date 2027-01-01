@@ -2,6 +2,7 @@
   <HeroStageShell
     :is-dark="isDark"
     :is-en="isEn"
+    :embedded="embedded"
     active-nav="im"
     @switch-tab="emit('switchTab', $event)"
   >
@@ -609,10 +610,16 @@ import type { HeroMemberId } from './HeroMemberAvatar.vue'
 import HeroStageShell from './HeroStageShell.vue'
 import { HERO_AVATARS, HERO_EMOJI, type HeroProjectEmoji, type HeroViewTab } from './types'
 
-const props = defineProps<{
-  isDark: boolean
-  isEn: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    isDark: boolean
+    isEn: boolean
+    embedded?: boolean
+  }>(),
+  {
+    embedded: false,
+  },
+)
 
 const emit = defineEmits<{
   switchTab: [tab: HeroViewTab]

@@ -9,8 +9,8 @@
   >
     <div
       :data-rendered-theme="isDark ? 'dark' : 'light'"
-      class="dt-theme-sync absolute top-0 left-0 w-[1320px] h-[825px] origin-top-left flex transition-opacity duration-150"
-      :class="canvasClass"
+      class="absolute top-0 left-0 w-[1320px] h-[825px] origin-top-left flex transition-opacity duration-150"
+      :class="[!embedded ? 'dt-theme-sync' : '', canvasClass]"
       :style="{ transform: `scale(${stageScale})` }"
     >
       <!-- Left App Sidebar (1:1 scaled tokens & structure from Sidebar.vue / UserMenu.vue / SideNav.vue / ProjectList.vue) -->
@@ -242,13 +242,14 @@ const props = withDefaults(
   defineProps<{
     isDark: boolean
     isEn: boolean
-    activeNav: 'dashboard' | 'im' | 'ai' | 'project' | 'file'
+    activeNav: 'dashboard' | 'im' | 'ai' | 'project' | 'file' | 'calendar' | 'apply'
     activeProject?: boolean
     showAiFab?: boolean
     showSidebar?: boolean
     embedded?: boolean
     demoHoverTarget?: string
     surfaceTone?: 'canvas' | 'project'
+    applyBadge?: number
   }>(),
   {
     activeProject: false,
@@ -257,6 +258,7 @@ const props = withDefaults(
     embedded: false,
     demoHoverTarget: '',
     surfaceTone: 'canvas',
+    applyBadge: 0,
   },
 )
 
@@ -379,7 +381,7 @@ onUnmounted(() => {
   window.removeEventListener('resize', updateScale)
 })
 
-const primaryNav: Array<{
+const primaryNav = computed<Array<{
   key: string
   zh: string
   en: string
@@ -388,13 +390,22 @@ const primaryNav: Array<{
   badgeEn?: string
   badgeTone?: 'blue' | 'red'
   tabTarget?: HeroViewTab
-}> = [
+}>>(() => [
   { key: 'dashboard', zh: '仪表盘', en: 'Dashboard', icon: Gauge, badge: '2', badgeEn: '2', badgeTone: 'blue', tabTarget: 'dashboard' },
   { key: 'calendar', zh: '日历', en: 'Calendar', icon: CalendarDays },
   { key: 'im', zh: '消息', en: 'Message', icon: MessagesSquare, badge: '@1·待办', badgeEn: '@1·To-Do', badgeTone: 'red', tabTarget: 'im' },
   { key: 'file', zh: '文件', en: 'File', icon: File },
-  { key: 'apply', zh: '应用', en: 'Apply', icon: LayoutGrid, tabTarget: 'ai' },
-]
+  {
+    key: 'apply',
+    zh: '应用',
+    en: 'Apply',
+    icon: LayoutGrid,
+    badge: props.applyBadge > 0 ? String(props.applyBadge) : undefined,
+    badgeEn: props.applyBadge > 0 ? String(props.applyBadge) : undefined,
+    badgeTone: props.applyBadge > 0 ? 'red' : undefined,
+    tabTarget: 'ai',
+  },
+])
 
 const projects = HERO_PROJECTS
 </script>

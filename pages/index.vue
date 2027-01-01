@@ -269,14 +269,13 @@
             </div>
           </div>
 
-          <!-- Right: Clean Borderless DooTask Window (no outer wrapper frame) -->
+          <!-- Right: Clean Borderless DooTask Window (1:1 DOM on sm+, PNG on <sm) -->
           <div class="lg:col-span-7">
-            <AppWindowFrame
+            <HeroStageFrame
+              :view="flowMedia[activeFlowIdx].view"
               :light-src="flowMedia[activeFlowIdx].light"
               :dark-src="flowMedia[activeFlowIdx].dark"
-              compact
               aspect-class="aspect-[16/10]"
-              :window-title="flowMedia[activeFlowIdx].title"
               :alt="flowMedia[activeFlowIdx].title"
             />
           </div>
@@ -343,13 +342,13 @@
             {{ $t(`home.aiTabCaptions.${activeAiTab}`) }}
           </p>
 
-          <!-- Full-Width 100% Real Dark App Window (top 72% crop) -->
-          <AppWindowFrame
+          <!-- Full-Width 100% Real Dark App Window (top 72% crop, 1:1 DOM on sm+) -->
+          <HeroStageFrame
+            :view="currentAiMedia.view"
             :light-src="currentAiMedia.src"
             :dark-src="currentAiMedia.src"
             force-dark
             aspect-class="aspect-[2232/1002]"
-            :window-title="currentAiMedia.title"
             :alt="currentAiMedia.title"
           />
         </div>
@@ -567,14 +566,14 @@
             >
               <div class="overflow-hidden">
                 <div class="px-6 sm:px-8 pb-6 sm:pb-8">
-                  <div class="rounded-[10px] sm:rounded-[14px] overflow-hidden border border-line bg-bg-subtle">
-                    <img
-                      :src="resolveScreenshot(storyImages[idx].light, storyImages[idx].dark)"
-                      :alt="story.org"
-                      loading="lazy"
-                      class="w-full h-[260px] sm:h-[440px] object-cover object-top block"
-                    />
-                  </div>
+                  <HeroStageFrame
+                    :view="storyImages[idx].view"
+                    :light-src="storyImages[idx].light"
+                    :dark-src="storyImages[idx].dark"
+                    :framed="false"
+                    frame-class="h-[260px] sm:h-[440px]"
+                    :alt="story.org"
+                  />
                   <div class="mt-4 pt-4 border-t border-line flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="flex flex-wrap items-center gap-2">
                       <span
@@ -760,6 +759,7 @@ import HeroDashboardView from '~/components/hero-stage/HeroDashboardView.vue'
 import HeroGanttView from '~/components/hero-stage/HeroGanttView.vue'
 import HeroImView from '~/components/hero-stage/HeroImView.vue'
 import HeroKanbanView from '~/components/hero-stage/HeroKanbanView.vue'
+import HeroStageFrame, { type HeroStageViewKey } from '~/components/hero-stage/HeroStageFrame.vue'
 import { isZhLocale } from '~/utils/locales'
 
 const { t, tm, rt, locale } = useI18n()
@@ -918,20 +918,20 @@ const partnerLogos = [
 ] as const
 
 const activeFlowIdx = ref(0)
-const flowMedia = [
-  { light: '/screenshots/im.png', dark: '/screenshots/hero-im-dark.png', title: 'DooTask — 即时通讯与待办' },
-  { light: '/screenshots/kanban.png', dark: '/screenshots/kanban-dark.png', title: 'DooTask — 项目看板与甘特排期' },
-  { light: '/screenshots/flow-doc.png', dark: '/screenshots/flow-doc-dark.png', title: 'DooTask — 在线文档与 AI 助手' },
+const flowMedia: Array<{ view: HeroStageViewKey; light: string; dark: string; title: string }> = [
+  { view: 'im', light: '/screenshots/im.png', dark: '/screenshots/hero-im-dark.png', title: 'DooTask — 即时通讯与待办' },
+  { view: 'kanban', light: '/screenshots/kanban.png', dark: '/screenshots/kanban-dark.png', title: 'DooTask — 项目看板与甘特排期' },
+  { view: 'doc-ai', light: '/screenshots/flow-doc.png', dark: '/screenshots/flow-doc-dark.png', title: 'DooTask — 在线文档与 AI 助手' },
 ]
 
 const aiTabs = ['employees', 'doc', 'brief', 'models'] as const
 const activeAiTab = ref<(typeof aiTabs)[number]>('employees')
-const aiMediaMap = {
-  employees: { src: '/screenshots/hero-ai-dark.png', title: 'DooTask — AI 中心 · 员工团队' },
-  doc: { src: '/screenshots/flow-doc-dark.png', title: 'DooTask — 在线文档协同 · AI 助手' },
-  brief: { src: '/screenshots/hero-assistant-dark.png', title: 'DooTask — AI 助手 · 晨间简报' },
-  models: { src: '/screenshots/story-models-dark.png', title: 'DooTask — AI 中心 · 模型来源' },
-} as const
+const aiMediaMap: Record<(typeof aiTabs)[number], { view: HeroStageViewKey; src: string; title: string }> = {
+  employees: { view: 'ai', src: '/screenshots/hero-ai-dark.png', title: 'DooTask — AI 中心 · 员工团队' },
+  doc: { view: 'doc-ai', src: '/screenshots/flow-doc-dark.png', title: 'DooTask — 在线文档协同 · AI 助手' },
+  brief: { view: 'assistant', src: '/screenshots/hero-assistant-dark.png', title: 'DooTask — AI 助手 · 晨间简报' },
+  models: { view: 'ai-models', src: '/screenshots/story-models-dark.png', title: 'DooTask — AI 中心 · 模型来源' },
+}
 const currentAiMedia = computed(() => aiMediaMap[activeAiTab.value])
 
 const activeStoryIdx = ref(0)
@@ -1004,10 +1004,10 @@ const stories = computed(() =>
   })),
 )
 
-const storyImages = [
-  { light: '/screenshots/gantt.png', dark: '/screenshots/hero-gantt-dark.png' },
-  { light: '/screenshots/story-crm.png', dark: '/screenshots/story-crm-dark.png' },
-  { light: '/screenshots/story-models.png', dark: '/screenshots/story-models-dark.png' },
+const storyImages: Array<{ view: HeroStageViewKey; light: string; dark: string }> = [
+  { view: 'gantt', light: '/screenshots/gantt.png', dark: '/screenshots/hero-gantt-dark.png' },
+  { view: 'crm', light: '/screenshots/story-crm.png', dark: '/screenshots/story-crm-dark.png' },
+  { view: 'ai-models', light: '/screenshots/story-models.png', dark: '/screenshots/story-models-dark.png' },
 ]
 
 const faqs = computed(() =>

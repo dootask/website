@@ -28,10 +28,10 @@
           </p>
         </div>
 
-        <AppWindowFrame
+        <HeroStageFrame
+          view="ai"
           light-src="/screenshots/hero-ai.png"
           dark-src="/screenshots/hero-ai-dark.png"
-          window-title="DooTask — AI 中心 · 员工团队"
           alt="DooTask AI Center"
           eager
         />
@@ -70,10 +70,10 @@
             </div>
 
             <div class="lg:col-span-7" :class="idx % 2 === 1 ? 'lg:order-1' : ''">
-              <AppWindowFrame
+              <HeroStageFrame
+                :view="pillarMeta[pillar.imgKey]?.view || 'ai'"
                 :light-src="pillarMeta[pillar.imgKey]?.light || '/screenshots/hero-ai.png'"
                 :dark-src="pillarMeta[pillar.imgKey]?.dark || '/screenshots/hero-ai-dark.png'"
-                :window-title="pillarMeta[pillar.imgKey]?.title || 'DooTask AI'"
                 :alt="pillar.title"
               />
             </div>
@@ -127,6 +127,7 @@
 
 <script setup lang="ts">
 import { ArrowRight, Check, Sparkles } from 'lucide-vue-next'
+import HeroStageFrame, { type HeroStageViewKey } from '~/components/hero-stage/HeroStageFrame.vue'
 
 const { t, tm, rt } = useI18n()
 const { demoUrl, docsPath } = useDooSite()
@@ -154,27 +155,31 @@ const pillars = computed<AiPillar[]>(() =>
   })),
 )
 
-const pillarMeta: Record<string, { id: string; light: string; dark: string; title: string }> = {
+const pillarMeta: Record<string, { id: string; view: HeroStageViewKey; light: string; dark: string; title: string }> = {
   employee: {
     id: 'employees',
+    view: 'ai',
     light: '/screenshots/hero-ai.png',
     dark: '/screenshots/hero-ai-dark.png',
     title: 'DooTask — AI 中心 · 员工团队',
   },
   ppt: {
     id: 'ppt',
+    view: 'ppt',
     light: '/screenshots/ai-ppt.png',
     dark: '/screenshots/ai-ppt.png',
     title: 'DooTask — AI 一键生成商务 PPT（OnlyOffice 10.0）',
   },
   excel: {
     id: 'models-panel',
+    view: 'ai-models',
     light: '/screenshots/story-models.png',
     dark: '/screenshots/story-models-dark.png',
     title: 'DooTask — AI 中心 · 模型来源',
   },
   assistant: {
     id: 'assistant',
+    view: 'assistant',
     light: '/screenshots/ai-assistant.png',
     dark: '/screenshots/hero-assistant-dark.png',
     title: 'DooTask — AI 助手与晨间简报',

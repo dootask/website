@@ -58,10 +58,10 @@
             </div>
           </div>
 
-          <AppWindowFrame
+          <HeroStageFrame
+            :view="mod.view"
             :light-src="mod.lightImg"
             :dark-src="mod.darkImg"
-            :window-title="`DooTask — ${$t(`product.modules.${mod.key}.eyebrow`)}`"
             :alt="$t(`product.modules.${mod.key}.title`)"
             :eager="idx === 0"
           />
@@ -189,6 +189,7 @@ import {
   Sparkles,
   Target,
 } from 'lucide-vue-next'
+import HeroStageFrame, { type HeroStageViewKey } from '~/components/hero-stage/HeroStageFrame.vue'
 
 const { t, tm, rt } = useI18n()
 const { demoUrl, appstoreUrl } = useDooSite()
@@ -200,12 +201,12 @@ useSeoMeta({
   description: () => t('seo.productDesc'),
 })
 
-const moduleList = [
-  { id: 'workspace', key: 'dashboard', lightImg: '/screenshots/dashboard.png', darkImg: '/screenshots/hero-dashboard-dark.png' },
-  { id: 'projects', key: 'projects', lightImg: '/screenshots/gantt.png', darkImg: '/screenshots/hero-gantt-dark.png' },
-  { id: 'im', key: 'im', lightImg: '/screenshots/im.png', darkImg: '/screenshots/hero-im-dark.png' },
-  { id: 'files', key: 'files', lightImg: '/screenshots/files.png', darkImg: '/screenshots/hero-files-dark.png' },
-  { id: 'themes', key: 'dark', lightImg: '/screenshots/calendar.png', darkImg: '/screenshots/calendar-dark.png' },
+const moduleList: Array<{ id: string; key: string; view: HeroStageViewKey; lightImg: string; darkImg: string }> = [
+  { id: 'workspace', key: 'dashboard', view: 'dashboard', lightImg: '/screenshots/dashboard.png', darkImg: '/screenshots/hero-dashboard-dark.png' },
+  { id: 'projects', key: 'projects', view: 'gantt', lightImg: '/screenshots/gantt.png', darkImg: '/screenshots/hero-gantt-dark.png' },
+  { id: 'im', key: 'im', view: 'im', lightImg: '/screenshots/im.png', darkImg: '/screenshots/hero-im-dark.png' },
+  { id: 'files', key: 'files', view: 'files', lightImg: '/screenshots/files.png', darkImg: '/screenshots/hero-files-dark.png' },
+  { id: 'themes', key: 'dark', view: 'calendar', lightImg: '/screenshots/calendar.png', darkImg: '/screenshots/calendar-dark.png' },
 ]
 
 const appShowcaseImages = [

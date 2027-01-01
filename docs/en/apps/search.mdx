@@ -1,18 +1,20 @@
 ---
-title: "Semantic Search (Manticore Search)"
-description: "Millisecond workspace-wide hybrid semantic and full-text search powered by Manticore Search and Auto Embeddings."
+title: "Semantic & Federated App Search (Manticore Search)"
+description: "Millisecond workspace-wide hybrid semantic, full-text, and federated microapp search powered by Manticore Search and Auto Embeddings."
 ---
 
-DooTask's global search engine runs on **Manticore Search (`v29.9+`)** with **Auto Embeddings**, allowing teams to retrieve chats, tasks, people, and document contents by meaning rather than exact wording.
+DooTask's global search runs on **Manticore Search (`v29.9+`)** with **Auto Embeddings** and a **federated microapp search protocol** — letting you search tasks, projects, chats, files, installed apps, and inside microapp data from a single modal.
 
-<Frame caption="Real Global Search modal (Ctrl + F): filter across All, Tasks, Projects, Messages, People, and Files, or press Tab for AI Search">
-  <img className="block dark:hidden" src="/images/en/app-search.png" alt="DooTask Global AI Semantic Search" />
-  <img className="hidden dark:block" src="/images/en/app-search-dark.png" alt="DooTask Global AI Semantic Search" />
+<Frame caption="Global Search modal (Ctrl + F): instant app matching with 'Search in app', AI Search via Tab, and on-demand microapp search pills at the bottom">
+  <img className="block dark:hidden" src="/images/en/app-search.png" alt="DooTask Global AI & Federated App Search" />
+  <img className="hidden dark:block" src="/images/en/app-search-dark.png" alt="DooTask Global AI & Federated App Search" />
 </Frame>
 
 ## Key Capabilities
 
-- **Hybrid Vector + Full-Text Search**: Matches both exact keywords and semantic intent across chats, tasks, and full document bodies (Word, PDF, Markdown).
-- **One-Key AI Search (`Tab`)**: Press `Ctrl + F` anywhere, type a question, and press `Tab` to have AI synthesize an answer across matching tasks, messages, and files.
-- **Incremental Background Sync**: Automatically keeps vector indices updated as new content arrives without impacting workspace latency.
-- **Visual Index Dashboard**: Admins monitor index coverage and trigger re-indexing directly from the Search Status panel.
+- **Instant App Matching & "Search in app" Drill-Down**: Matches installed microapps in 0ms as you type; click **Search in app** to scope your query directly inside that microapp (or press `⌘ / Ctrl + Enter` on desktop to open it in a detached window).
+- **On-Demand Federated App Search Pills**: At the bottom of results, frequently used searchable microapps (CRM, Approval, Contracts, Helpdesk, Team Wiki, etc.) appear as quick pills — click any app to append its records in place, or click **Search all apps** to query in controlled batches without slowing down core results.
+- **Context-Aware Auto-Inclusion**: Opening global search while working inside a searchable microapp automatically includes that app's records at the top of your results.
+- **Hybrid Vector + Full-Text Search**: Matches both exact keywords and semantic intent across chats, tasks, people, and full document bodies (Word, PDF, Markdown).
+- **One-Key AI Search (`Tab`)**: Press `Ctrl + F` anywhere, type a question, and press `Tab` to have AI synthesize an answer across matching tasks, messages, files, and apps.
+- **Incremental Background Sync & Index Dashboard**: Keeps vector indices continuously updated without impacting workspace latency, with admin visibility into coverage and re-indexing.

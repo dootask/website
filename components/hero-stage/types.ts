@@ -53,6 +53,23 @@ export const HERO_PROJECT_MAP = {
   q4: HERO_PROJECTS[4],
 } as const
 
+/**
+ * Latest flagship AI model display names shown across Hero / AI Center DOM views.
+ * Maintained centrally (updated monthly via scheduled model-refresh task).
+ */
+export const HERO_AI_MODELS = {
+  dooai: 'Doo AI',
+  openai: 'GPT-6.3 Astra',
+  claude: 'Claude Opus 5.6',
+  deepseekPro: 'DeepSeek Flash',
+  deepseekFlash: 'DeepSeek Flash',
+  gemini: 'Gemini 4 Carbon',
+  grok: 'Grok 5',
+  ollama: 'qwen4:35b',
+  zhipu: 'GLM-5.4',
+  qwen: 'Qwen4 Max',
+} as const
+
 /** Canonical 12 tasks of "DooTask v2.0 发布" shared across Dashboard, Kanban, and Gantt */
 export const HERO_V2_TASKS = {
   workspaceSwitcher: { zh: '企业多工作区快速切换方案', en: 'Multi-Workspace Fast Switcher', accent: '#3B82F6' },

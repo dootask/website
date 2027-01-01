@@ -1,18 +1,20 @@
 ---
-title: "智能语义搜索（Manticore Search）"
-description: "基于 Manticore Search 与 Auto Embeddings 自动向量嵌入的毫秒级全站语义与全文检索。"
+title: "智能语义搜索与跨应用检索（Manticore Search）"
+description: "基于 Manticore Search、Auto Embeddings 自动向量嵌入与跨应用联邦搜索协议，毫秒级穿透检索任务、项目、消息、文件与已安装微应用。"
 ---
 
-DooTask 全局搜索已全面升级为 **Manticore Search（v29.9+）**，结合 **Auto Embeddings** 自动向量检索与 AI 问答入口，即使记不清准确措辞也能按意思秒速找回资料。
+DooTask 全局搜索基于 **Manticore Search（v29.9+）** 与 **Auto Embeddings** 自动向量检索，并全面接入 **跨应用联邦搜索协议**——在同一个搜索框内即可同时检索核心数据、已安装微应用，并按需穿透查询各业务应用内部记录。
 
-<Frame caption="全局搜索实机界面（Ctrl + F）：支持全部、任务、项目、消息、联系人与文件分类检索，顶部按 Tab 键直达 AI 语义搜索">
-  <img className="block dark:hidden" src="/images/app-search.png" alt="DooTask Global AI Semantic Search" />
-  <img className="hidden dark:block" src="/images/app-search-dark.png" alt="DooTask Global AI Semantic Search" />
+<Frame caption="全局搜索实机界面（Ctrl + F）：支持 AI 搜索、即时匹配应用与「搜应用内」钻取，底部可直接点选应用胶囊继续跨应用检索">
+  <img className="block dark:hidden" src="/images/app-search.png" alt="DooTask Global AI & Federated App Search" />
+  <img className="hidden dark:block" src="/images/app-search-dark.png" alt="DooTask Global AI & Federated App Search" />
 </Frame>
 
 ## 核心特性
 
+- **即时应用检索与「搜应用内」钻取**：输入关键词 0ms 即时匹配已安装微应用，点击应用项右侧的 **「搜应用内」** 即可直接进入该应用定向单搜（桌面端支持 `⌘ / Ctrl + Enter` 独立窗口打开应用）。
+- **底部跨应用联邦搜索胶囊**：结果列表底部自动展示按常用频次排序的支持搜索微应用（如客户关系管理、审批中心、合同台账、工单中心、团队知识库等），单击任意胶囊即可原地追加该应用内的匹配数据，也可点击 **「搜索全部应用」** 按并发池分批展开检索，不拖慢主搜索速度。
+- **当前所在应用自动纳入**：当你正处于某款支持搜索的微应用内打开全局搜索时，系统会自动把当前应用纳入本次搜索并前置展示结果，无需手动切换范围。
 - **语义 + 全文混合检索**：同时理解字面关键词与语义相关性，毫秒级检索聊天记录、项目与任务、成员以及云盘文档（含 Word / PDF / Markdown 等正文内容）。
-- **一键切换 AI 语义整理**：在任意页面按 `Ctrl + F`（macOS 为 `Cmd + K` / 点击搜索栏）输入关键词，按 `Tab` 键即可切换为 **AI 搜索**，由 AI 跨任务、消息与文件帮你归纳出结构化答案。
-- **增量自动同步**：内容新增或更新时在后台异步保持向量索引同步，不阻塞日常业务操作。
-- **可视化索引监控**：管理员可在「搜索状态」仪表盘直观查看各类数据的索引覆盖率、同步进度与一键重灌状态。
+- **一键切换 AI 语义整理**：在任意页面按 `Ctrl + F`（macOS 为 `Cmd + K` / 点击搜索栏）输入关键词，按 `Tab` 键即可切换为 **AI 搜索**，由 AI 跨任务、消息、文件与应用帮你归纳出结构化答案。
+- **增量自动同步与可视化索引监控**：内容新增或更新时在后台异步保持向量索引同步，管理员可在「搜索状态」仪表盘直观查看索引覆盖率与一键重灌状态。

@@ -179,7 +179,7 @@
                   class="mt-2 flex min-h-7 flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-4"
                   :style="{ color: p.text3 }"
                 >
-                  <span>DeepSeek Flash</span>
+                  <span>{{ HERO_AI_MODELS.deepseekFlash }}</span>
                 </div>
                 <div class="mt-1 flex items-center gap-0.5 text-xs leading-4" :style="{ color: p.text3 }">
                   <span class="flex size-7 items-center justify-center rounded-md">
@@ -404,7 +404,7 @@
               class="flex h-7 min-w-0 max-w-60 cursor-pointer items-center gap-1 rounded-full pr-2 pl-3 text-[13px]"
               :style="{ background: p.pillBg, color: p.text2 }"
             >
-              <span class="truncate">DeepSeek Flash</span>
+              <span class="truncate">{{ HERO_AI_MODELS.deepseekFlash }}</span>
               <span class="size-[3px] shrink-0 rounded-full" :style="{ background: p.text3 }" />
               <span class="shrink-0" :style="{ color: p.text3 }">{{ isEn ? 'Auto' : '自动' }}</span>
               <ChevronDown class="size-[13px] shrink-0" :stroke-width="1.75" :style="{ color: p.text3 }" />
@@ -464,7 +464,7 @@ import {
   X,
 } from 'lucide-vue-next'
 import HeroMemberAvatar from './HeroMemberAvatar.vue'
-import { HERO_EMOJI, HERO_V2_TASKS } from './types'
+import { HERO_AI_MODELS, HERO_EMOJI, HERO_V2_TASKS } from './types'
 
 type MemberId = 'lin' | 'su' | 'chen' | 'xu' | 'lu' | 'wen'
 type SceneKey = 'kanban' | 'doc' | 'ppt'

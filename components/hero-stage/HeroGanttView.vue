@@ -2,6 +2,7 @@
   <HeroStageShell
     :is-dark="isDark"
     :is-en="isEn"
+    :embedded="embedded"
     active-nav="project"
     surface-tone="project"
     :active-project="true"
@@ -181,10 +182,16 @@ import HeroProjectHeader from './HeroProjectHeader.vue'
 import HeroStageShell from './HeroStageShell.vue'
 import { HERO_V2_TASKS, type HeroViewTab } from './types'
 
-defineProps<{
-  isDark: boolean
-  isEn: boolean
-}>()
+withDefaults(
+  defineProps<{
+    isDark: boolean
+    isEn: boolean
+    embedded?: boolean
+  }>(),
+  {
+    embedded: false,
+  },
+)
 
 const emit = defineEmits<{
   switchTab: [tab: HeroViewTab]
